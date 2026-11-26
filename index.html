@@ -1,623 +1,751 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Lista de presentes de Arthur e Ana. Sua presença é o nosso maior presente!">
+    <meta name="theme-color" content="#111111">
 
-    <title>Arthur & Ana | Lista de Presentes</title>
+    <title>Arthur &amp; Ana | Lista de Presentes</title>
 
     <style>
+        :root {
+            color-scheme: light;
+            font-synthesis: none;
+            text-rendering: optimizeLegibility;
 
-        *{
-            margin:0;
-            padding:0;
-            box-sizing:border-box;
+            --color-text: #333333;
+            --color-heading: #111111;
+            --color-muted: #666666;
+            --color-background: #f8f8f8;
+            --color-surface: #ffffff;
+            --color-border: #e5e5e5;
+            --color-button: #111111;
+            --color-button-hover: #444444;
+
+            --content-width: 80rem;
+            --page-gutter: clamp(1rem, 4vw, 2rem);
+            --card-radius: 1.25rem;
+            --soft-shadow: 0 0.625rem 1.5625rem rgb(0 0 0 / 5%);
+            --strong-shadow: 0 0.75rem 2rem rgb(0 0 0 / 14%);
         }
 
-        body{
-            font-family:'Segoe UI',sans-serif;
-            background:#f8f8f8;
-            color:#333;
-            line-height:1.6;
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
         }
 
-        .hero{
-            background:linear-gradient(135deg,#000000,#494949);
-            color:white;
-            text-align:center;
-            padding:80px 20px;
+        html {
+            min-width: 320px;
+            scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
+            text-size-adjust: 100%;
         }
 
-        .hero h1{
-            font-size:3rem;
-            margin-bottom:15px;
+        body {
+            min-width: 320px;
+            margin: 0;
+            background: var(--color-background);
+            color: var(--color-text);
+            font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            font-size: 1rem;
+            line-height: 1.6;
+            overflow-wrap: break-word;
+            hyphens: auto;
         }
 
-        .hero p{
-            max-width:700px;
-            margin:auto;
-            font-size:1.1rem;
+        img {
+            display: block;
+            max-width: 100%;
         }
 
-        .foto-casal{
-            max-width:900px;
-            margin:-40px auto 0;
-            padding:0 20px;
-            position:relative;
-            z-index:10;
+        a {
+            color: inherit;
         }
 
-        .foto-casal img{
-            width:100%;
-            aspect-ratio:16/9;
-            object-fit:cover;
-            border-radius:24px;
-            box-shadow:0 10px 30px rgba(0,0,0,.15);
+        a:focus-visible {
+            outline: 3px solid #777777;
+            outline-offset: 4px;
         }
 
-        .nome-casal{
-            display:flex;
-            flex-direction:column;
-            align-items:center;
-            gap:5px;
-            margin-bottom:20px;
-            line-height:1;
+        .hero {
+            padding: clamp(3.5rem, 8vw, 6rem) var(--page-gutter)
+                clamp(5rem, 9vw, 7rem);
+            background: linear-gradient(135deg, #000000, #494949);
+            color: #ffffff;
+            text-align: center;
         }
 
-        .nome-casal span:first-child,
-        .nome-casal span:last-child{
-            font-size:3.5rem;
-            font-weight:700;
+        .hero__inner {
+            width: min(100%, 68rem);
+            margin-inline: auto;
         }
 
-        .e-comercial{
-            font-size:2rem;
-            opacity:.8;
+        .hero__title {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            justify-content: center;
+            column-gap: 0.28em;
+            row-gap: 0.08em;
+            margin: 0 0 clamp(1rem, 2.5vw, 1.5rem);
+            font-size: clamp(2.35rem, 6.5vw, 4.25rem);
+            font-weight: 700;
+            letter-spacing: -0.035em;
+            line-height: 1.08;
+            text-wrap: balance;
         }
 
-        @media(max-width:768px){
-
-            .nome-casal span:first-child,
-            .nome-casal span:last-child{
-            font-size:2.5rem;
+        .hero__ampersand {
+            font-size: 0.58em;
+            font-weight: 500;
+            opacity: 0.82;
         }
 
-            .e-comercial{
-            font-size:1.5rem;
-        }
-        }
-
-        .container{
-            width:90%;
-            max-width:1300px;
-            margin:60px auto;
+        .hero__description {
+            max-width: 60ch;
+            margin: 0 auto;
+            font-size: clamp(1rem, 1.7vw, 1.15rem);
+            line-height: 1.75;
+            text-wrap: pretty;
         }
 
-        .titulo{
-            text-align:center;
-            margin-bottom:15px;
-            color:#000000;
+        .couple-photo {
+            position: relative;
+            z-index: 1;
+            width: min(calc(100% - var(--page-gutter) - var(--page-gutter)), 56.25rem);
+            margin: clamp(-3.5rem, -5vw, -2rem) auto 0;
         }
 
-        .subtitulo{
-            text-align:center;
-            margin-bottom:50px;
-            color:#666;
+        .couple-photo img {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            border-radius: clamp(1rem, 2vw, 1.5rem);
+            box-shadow: 0 0.625rem 1.875rem rgb(0 0 0 / 15%);
+            object-fit: cover;
         }
 
-        .grid{
-            display:grid;
-            grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
-            gap:25px;
+        .container {
+            width: min(calc(100% - var(--page-gutter) - var(--page-gutter)), var(--content-width));
+            margin-inline: auto;
+            padding-block: clamp(3rem, 6vw, 5rem);
         }
 
-        .card{
-            background:white;
-            border:1px solid #e5e5e5;
-            border-radius:20px;
-            overflow:hidden;
-            box-shadow:0 10px 25px rgba(0,0,0,.05);
-            display:flex;
-            flex-direction:column;
-            transition:.3s;
+        .section-header {
+            margin-block-end: clamp(2rem, 5vw, 3.125rem);
+            text-align: center;
         }
 
-        .card:hover{
-            transform:translateY(-5px);
+        .section-title {
+            margin: 0 0 0.75rem;
+            color: var(--color-heading);
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            line-height: 1.2;
+            text-wrap: balance;
         }
 
-        .imagem{
-            width:100%;
-            height:250px;
-            overflow:hidden;
-            background:#f2f2f2;
+        .section-description {
+            max-width: 60ch;
+            margin: 0 auto;
+            color: var(--color-muted);
+            text-wrap: pretty;
         }
 
-        .imagem img{
-            width:100%;
-            height:100%;
-            object-fit:cover;
-            transition:.4s;
+        .gift-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 16.5rem), 1fr));
+            align-items: stretch;
+            gap: clamp(1rem, 2.3vw, 1.5rem);
+            margin: 0;
+            padding: 0;
+            list-style: none;
         }
 
-        .card:hover .imagem img{
-            transform:scale(1.04);
+        .gift-grid__item {
+            min-width: 0;
         }
 
-        .conteudo{
-            padding:20px;
-            text-align:center;
-            display:flex;
-            flex-direction:column;
-            justify-content:space-between;
-            flex-grow:1;
+        .gift-card {
+            display: flex;
+            min-width: 0;
+            height: 100%;
+            flex-direction: column;
+            overflow: hidden;
+            border: 1px solid var(--color-border);
+            border-radius: var(--card-radius);
+            background: var(--color-surface);
+            box-shadow: var(--soft-shadow);
         }
 
-        .conteudo h3{
-            margin-bottom:20px;
-            min-height:50px;
+        .gift-card__media {
+            width: 100%;
+            aspect-ratio: 5 / 4;
+            overflow: hidden;
+            background: #f0f0f0;
         }
 
-        .preco{
-            font-size:1.6rem;
-            font-weight:700;
-            color:#111;
-            margin-bottom:20px;
+        .gift-card__media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
         }
 
-        .btn{
-            text-decoration:none;
-            background:#111;
-            color:white;
-            padding:14px 18px;
-            border-radius:10px;
-            font-weight:600;
-            display:block;
-            width:100%;
-            transition:.25s;
+        .gift-card__body {
+            display: flex;
+            flex: 1;
+            flex-direction: column;
+            align-items: center;
+            padding: clamp(1rem, 2.5vw, 1.35rem);
+            text-align: center;
         }
 
-        .btn:hover{
-            background:#444;
+        .gift-card__title {
+            display: grid;
+            min-height: 2.6em;
+            place-items: center;
+            margin: 0 0 1rem;
+            color: var(--color-heading);
+            font-size: clamp(1.05rem, 1.5vw, 1.2rem);
+            line-height: 1.3;
+            text-wrap: balance;
         }
 
-        .lua-mel{
-            margin-top:100px;
-            padding-top:60px;
-            border-top:1px solid #ddd;
+        .gift-card__price {
+            margin: 0 0 1.25rem;
+            color: var(--color-heading);
+            font-size: clamp(1.35rem, 2.5vw, 1.6rem);
+            font-weight: 700;
+            line-height: 1.2;
+            font-variant-numeric: tabular-nums;
         }
 
-        .lua-mel h2{
-            text-align:center;
-            color:#000000;
-            margin-bottom:10px;
+        .gift-card__button {
+            display: inline-flex;
+            width: 100%;
+            min-height: 3.15rem;
+            align-items: center;
+            justify-content: center;
+            margin-block-start: auto;
+            padding: 0.85rem 1rem;
+            border: 0;
+            border-radius: 0.625rem;
+            background: var(--color-button);
+            color: #ffffff;
+            font: inherit;
+            font-weight: 600;
+            line-height: 1.25;
+            text-align: center;
+            text-decoration: none;
+            transition: background-color 0.25s ease, transform 0.25s ease;
         }
 
-        .lua-mel p{
-            text-align:center;
-            margin-bottom:40px;
-            color:#666;
+        .honeymoon {
+            margin-block-start: clamp(4.5rem, 9vw, 7rem);
+            padding-block-start: clamp(2.5rem, 5vw, 4rem);
+            border-block-start: 1px solid #dddddd;
         }
 
-        .valor{
-            color:#000000;
-            font-size:1.4rem;
-            font-weight:bold;
-            margin-bottom:20px;
+        .contribution-card {
+            min-height: 15rem;
         }
 
-        footer{
-            margin-top:100px;
-            background:#111;
-            color:white;
-            text-align:center;
-            padding:70px 20px;
+        .contribution-card .gift-card__body {
+            justify-content: space-between;
+            gap: 1rem;
         }
 
-        footer h2{
-            margin-bottom:15px;
+        .contribution-card .gift-card__title {
+            margin-block: 0;
         }
 
-        @media(max-width:768px){
+        .contribution-card .gift-card__price {
+            margin: 0;
+            color: var(--color-heading);
+            font-size: clamp(1.35rem, 2.5vw, 1.6rem);
+            font-weight: 700;
+        }
 
-            .hero h1{
-                font-size:2.3rem;
+        .site-footer {
+            margin-block-start: clamp(3rem, 7vw, 6.25rem);
+            padding: clamp(3rem, 7vw, 4.375rem) var(--page-gutter);
+            background: #111111;
+            color: #ffffff;
+            text-align: center;
+        }
+
+        .site-footer__title {
+            margin: 0 0 0.75rem;
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            line-height: 1.2;
+            text-wrap: balance;
+        }
+
+        .site-footer__message {
+            max-width: 55ch;
+            margin: 0 auto;
+            color: #eeeeee;
+            text-wrap: pretty;
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .gift-card {
+                transition: transform 0.3s ease, box-shadow 0.3s ease;
             }
 
-            .imagem{
-                height:220px;
+            .gift-card:hover {
+                transform: translateY(-5px);
+                box-shadow: var(--strong-shadow);
+            }
+
+            .gift-card:hover .gift-card__media img {
+                transform: scale(1.04);
+            }
+
+            .gift-card__button:hover {
+                background: var(--color-button-hover);
             }
         }
-        @media(max-width:600px){
 
-            .grid{
-            grid-template-columns:1fr;
+        @media (max-width: 600px) {
+            .hero__title {
+                flex-direction: column;
+                align-items: center;
+                gap: 0.02em;
+                font-size: clamp(2.3rem, 12vw, 3.5rem);
             }
 
-}
+            .hero__description {
+                line-height: 1.65;
+            }
+
+            .gift-grid {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 1.1rem;
+            }
+
+            .gift-card__media {
+                aspect-ratio: 16 / 10;
+            }
+
+            .gift-card__body {
+                padding: 1.15rem;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .hero {
+                padding-inline: 1rem;
+            }
+
+            .container {
+                width: calc(100% - 2rem);
+            }
+
+            .couple-photo {
+                width: calc(100% - 2rem);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+            }
+        }
     </style>
 </head>
 
 <body>
+    <header class="hero">
+        <div class="hero__inner">
+            <h1 class="hero__title" aria-label="Arthur e Ana">
+                <span>❤️ Arthur</span>
+                <span class="hero__ampersand" aria-hidden="true">&amp;</span>
+                <span>Ana ❤️</span>
+            </h1>
 
-    <section class="hero">
-
-        <h1 class="nome-casal">
-            <span>❤️ Arthur</span>
-            <span class="e-comercial">&</span>
-            <span>Ana ❤️</span>
-        </h1>
-
-        <p>
-            Sua presença já é o nosso maior presente.
-            Caso queira nos presentear, escolhemos alguns itens que irão nos ajudar
-            a construir nosso novo lar e criar memórias inesquecíveis.
-        </p>
-
-    </section>
-
-    <section class="foto-casal">
-
-        <!-- TROQUE A IMAGEM ABAIXO -->
-        <img src="images/casal.jpg" alt="Arthur e Ana">
-
-    </section>
-
-    <div class="container">
-
-        <h2 class="titulo">Lista de Presentes</h2>
-
-        <p class="subtitulo">
-            Clique em qualquer item para ser redirecionado ao pagamento.
-        </p>
-
-        <div class="grid">
-
-            <!-- MODELO DOS PRESENTES -->
-
-            <div class="card">
-                <div class="imagem">
-                    <img src="images/facas.jpg" alt="Jogo de Facas">
-                </div>
-                <div class="conteudo">
-                    <h3>Jogo de Facas</h3>
-                    <div class="preco">
-                        R$ 450,00
-                    </div>
-                    <a href="LINK_FACAS" target="_blank" class="btn">Presentear</a>
-                </div>
-            </div>
-
-            <div class="card">
-                <div class="imagem">
-                    <img src="images/assadeira.jpg" alt="Assadeira de Vidro">
-                </div>
-                <div class="conteudo">
-                    <h3>Assadeira de Vidro</h3>
-                    <div class="preco">
-                        R$ 450,00
-                    </div>
-                    <a href="LINK_ASSADEIRA" target="_blank" class="btn">Presentear</a>
-                </div>
-            </div>
-
-            <div class="card">
-                <div class="imagem">
-                    <img src="images/cesto.jpg" alt="Cesto de Roupa">
-                </div>
-                <div class="conteudo">
-                    <h3>Cesto de Roupa</h3>
-                    <div class="preco">
-                        R$ 450,00
-                    </div>
-                    <a href="LINK_CESTO" target="_blank" class="btn">Presentear</a>
-                </div>
-            </div>
-
-            <div class="card">
-                <div class="imagem">
-                    <img src="images/copos.jpg" alt="Jogo de Copos">
-                </div>
-                <div class="conteudo">
-                    <h3>Jogo de Copos</h3>
-                    <div class="preco">
-                        R$ 450,00
-                    </div>
-                    <a href="LINK_COPOS" target="_blank" class="btn">Presentear</a>
-                </div>
-            </div>
-
-            <div class="card">
-                <div class="imagem">
-                    <img src="images/jogo-americano.jpg" alt="Jogo Americano">
-                </div>
-                <div class="conteudo">
-                    <h3>Jogo Americano</h3>
-                    <div class="preco">
-                        R$ 450,00
-                    </div>
-                    <a href="LINK_AMERICANO" target="_blank" class="btn">Presentear</a>
-                </div>
-            </div>
-
-            <div class="card">
-                <div class="imagem">
-                    <img src="images/boleira.jpg" alt="Boleira de Vidro">
-                </div>
-                <div class="conteudo">
-                    <h3>Boleira de Vidro</h3>
-                    <div class="preco">
-                        R$ 450,00
-                    </div>
-                    <a href="LINK_BOLEIRA" target="_blank" class="btn">Presentear</a>
-                </div>
-            </div>
-
-            <div class="card">
-                <div class="imagem">
-                    <img src="images/sanduicheira.jpg" alt="Sanduicheira">
-                </div>
-                <div class="conteudo">
-                    <h3>Sanduicheira</h3>
-                    <div class="preco">
-                        R$ 450,00
-                    </div>
-                    <a href="LINK_SANDUICHEIRA" target="_blank" class="btn">Presentear</a>
-                </div>
-            </div>
-
-            <div class="card">
-                <div class="imagem">
-                    <img src="images/tabua-passar.jpg" alt="Tábua de Passar">
-                </div>
-                <div class="conteudo">
-                    <h3>Tábua de Passar Roupa</h3>
-                    <div class="preco">
-                        R$ 450,00
-                    </div>
-                    <a href="LINK_TABUA" target="_blank" class="btn">Presentear</a>
-                </div>
-            </div>
-
-            <div class="card">
-                <div class="imagem">
-                    <img src="images/liquidificador.jpg" alt="Liquidificador">
-                </div>
-                <div class="conteudo">
-                    <h3>Liquidificador Compacto</h3>
-                    <div class="preco">
-                        R$ 450,00
-                    </div>
-                    <a href="LINK_LIQUIDIFICADOR" target="_blank" class="btn">Presentear</a>
-                </div>
-            </div>
-
-            <div class="card">
-                <div class="imagem">
-                    <img src="images/cortina.jpg" alt="Cortina">
-                </div>
-                <div class="conteudo">
-                    <h3>Cortina</h3>
-                    <div class="preco">
-                        R$ 450,00
-                    </div>
-                    <a href="LINK_CORTINA" target="_blank" class="btn">Presentear</a>
-                </div>
-            </div>
-
-            <div class="card">
-                <div class="imagem">
-                    <img src="images/varao.jpg" alt="Varão">
-                </div>
-                <div class="conteudo">
-                    <h3>Varão de Cortina</h3>
-                    <div class="preco">
-                        R$ 450,00
-                    </div>
-                    <a href="LINK_VARAO" target="_blank" class="btn">Presentear</a>
-                </div>
-            </div>
-
-            <div class="card">
-                <div class="imagem">
-                    <img src="images/estante.jpg" alt="Estante">
-                </div>
-                <div class="conteudo">
-                    <h3>Estante de Canto Pequena</h3>
-                    <div class="preco">
-                        R$ 450,00
-                    </div>
-                    <a href="LINK_ESTANTE" target="_blank" class="btn">Presentear</a>
-                </div>
-            </div>
-
-            <div class="card">
-                <div class="imagem">
-                    <img src="images/pratos.jpg" alt="Jogo de Pratos">
-                </div>
-                <div class="conteudo">
-                    <h3>Jogo de Pratos</h3>
-                    <div class="preco">
-                        R$ 450,00
-                    </div>
-                    <a href="LINK_PRATOS" target="_blank" class="btn">Presentear</a>
-                </div>
-            </div>
-
-            <div class="card">
-                <div class="imagem">
-                    <img src="images/talheres.jpg" alt="Talheres">
-                </div>
-                <div class="conteudo">
-                    <h3>Jogo de Talheres</h3>
-                    <div class="preco">
-                        R$ 450,00
-                    </div>
-                    <a href="LINK_TALHERES" target="_blank" class="btn">Presentear</a>
-                </div>
-            </div>
-
-            <div class="card">
-                <div class="imagem">
-                    <img src="images/toalhas.jpg" alt="Toalhas">
-                </div>
-                <div class="conteudo">
-                    <h3>Jogo de Toalhas de Banho</h3>
-                    <div class="preco">
-                        R$ 450,00
-                    </div>
-                    <a href="LINK_TOALHAS" target="_blank" class="btn">Presentear</a>
-                </div>
-            </div>
-
-            <div class="card">
-                <div class="imagem">
-                    <img src="images/mop.jpg" alt="Mop">
-                </div>
-                <div class="conteudo">
-                    <h3>Mop Giratório</h3>
-                    <div class="preco">
-                        R$ 450,00
-                    </div>
-                    <a href="LINK_MOP" target="_blank" class="btn">Presentear</a>
-                </div>
-            </div>
-
-            <div class="card">
-                <div class="imagem">
-                    <img src="images/varal.jpg" alt="Varal">
-                </div>
-                <div class="conteudo">
-                    <h3>Varal de Chão Vertical</h3>
-                    <div class="preco">
-                        R$ 450,00
-                    </div>
-                    <a href="LINK_VARAL" target="_blank" class="btn">Presentear</a>
-                </div>
-            </div>
-
-            <div class="card">
-                <div class="imagem">
-                    <img src="images/guarda-roupa.jpg" alt="Guarda-Roupa">
-                </div>
-                <div class="conteudo">
-                    <h3>Guarda-Roupa</h3>
-                    <div class="preco">
-                        R$ 450,00
-                    </div>
-                    <a href="LINK_GUARDAROUPA" target="_blank" class="btn">Presentear</a>
-                </div>
-            </div>
-
-            <div class="card">
-                <div class="imagem">
-                    <img src="images/airfryer.jpg" alt="Air Fryer">
-                </div>
-                <div class="conteudo">
-                    <h3>Air Fryer</h3>
-                    <div class="preco">
-                        R$ 450,00
-                    </div>
-                    <a href="LINK_AIRFRYER" target="_blank" class="btn">Presentear</a>
-                </div>
-            </div>
-
-            <div class="card">
-                <div class="imagem">
-                    <img src="images/batedeira.jpg" alt="Batedeira">
-                </div>
-                <div class="conteudo">
-                    <h3>Batedeira</h3>
-                    <div class="preco">
-                        R$ 450,00
-                    </div>
-                    <a href="LINK_BATEDEIRA" target="_blank" class="btn">Presentear</a>
-                </div>
-            </div>
-
-            <div class="card">
-                <div class="imagem">
-                    <img src="images/torneira.jpg" alt="Torneira">
-                </div>
-                <div class="conteudo">
-                    <h3>Torneira com Filtro</h3>
-                    <div class="preco">
-                        R$ 450,00
-                    </div>
-                    <a href="LINK_TORNEIRA" target="_blank" class="btn">Presentear</a>
-                </div>
-            </div>
-
-            <div class="card">
-                <div class="imagem">
-                    <img src="images/parafusadeira.jpg" alt="Parafusadeira">
-                </div>
-                <div class="conteudo">
-                    <h3>Parafusadeira</h3>
-                    <div class="preco">
-                        R$ 450,00
-                    </div>
-                    <a href="LINK_PARAFUSADEIRA" target="_blank" class="btn">Presentear</a>
-                </div>
-            </div>
-
-        </div>
-
-        <section class="lua-mel">
-
-            <h2>✈️ Lua de Mel</h2>
-
-            <p>
-                Caso prefira, você também pode contribuir com nossa lua de mel.
+            <p class="hero__description">
+                Sua presença já é o nosso maior presente. Caso queira nos presentear,
+                escolhemos alguns itens que irão nos ajudar a construir nosso novo lar
+                e criar memórias inesquecíveis.
             </p>
+        </div>
+    </header>
 
-            <div class="grid">
+    <figure class="couple-photo">
+        <img
+            src="images/casal.jpg"
+            alt="Arthur e Ana"
+            fetchpriority="high"
+            decoding="async"
+        >
+    </figure>
 
-                <div class="card">
-                    <div class="conteudo">
-                        <h3>Contribuição Lua de Mel</h3>
-                        <div class="valor">R$ 50</div>
-                        <a href="LINK_LUA_MEL_50" target="_blank" class="btn">Contribuir</a>
-                    </div>
-                </div>
+    <main class="container">
+        <section class="gift-section" aria-labelledby="gift-section-title">
+            <header class="section-header">
+                <h2 class="section-title" id="gift-section-title">Lista de Presentes</h2>
+                <p class="section-description">
+                    Clique em qualquer item para ser redirecionado ao pagamento.
+                </p>
+            </header>
 
-                <div class="card">
-                    <div class="conteudo">
-                        <h3>Contribuição Lua de Mel</h3>
-                        <div class="valor">R$ 100</div>
-                        <a href="LINK_LUA_MEL_100" target="_blank" class="btn">Contribuir</a>
-                    </div>
-                </div>
+            <ul class="gift-grid" aria-label="Presentes para o novo lar">
+                <li class="gift-grid__item">
+                    <article class="gift-card">
+                        <div class="gift-card__media">
+                            <img src="images/facas.jpg" alt="Jogo de facas" loading="lazy" decoding="async">
+                        </div>
+                        <div class="gift-card__body">
+                            <h3 class="gift-card__title">Jogo de Facas</h3>
+                            <p class="gift-card__price"><data value="450.00">R$ 450,00</data></p>
+                            <a href="LINK_FACAS" target="_blank" rel="noopener noreferrer" class="gift-card__button" aria-label="Presentear com Jogo de Facas">Presentear</a>
+                        </div>
+                    </article>
+                </li>
 
-                <div class="card">
-                    <div class="conteudo">
-                        <h3>Contribuição Lua de Mel</h3>
-                        <div class="valor">R$ 200</div>
-                        <a href="LINK_LUA_MEL_200" target="_blank" class="btn">Contribuir</a>
-                    </div>
-                </div>
+                <li class="gift-grid__item">
+                    <article class="gift-card">
+                        <div class="gift-card__media">
+                            <img src="images/assadeira.jpg" alt="Assadeira de vidro" loading="lazy" decoding="async">
+                        </div>
+                        <div class="gift-card__body">
+                            <h3 class="gift-card__title">Assadeira de Vidro</h3>
+                            <p class="gift-card__price"><data value="450.00">R$ 450,00</data></p>
+                            <a href="LINK_ASSADEIRA" target="_blank" rel="noopener noreferrer" class="gift-card__button" aria-label="Presentear com Assadeira de Vidro">Presentear</a>
+                        </div>
+                    </article>
+                </li>
 
-                <div class="card">
-                    <div class="conteudo">
-                        <h3>Contribuição Lua de Mel</h3>
-                        <div class="valor">R$ 500</div>
-                        <a href="LINK_LUA_MEL_500" target="_blank" class="btn">Contribuir</a>
-                    </div>
-                </div>
+                <li class="gift-grid__item">
+                    <article class="gift-card">
+                        <div class="gift-card__media">
+                            <img src="images/cesto.jpg" alt="Cesto de roupa" loading="lazy" decoding="async">
+                        </div>
+                        <div class="gift-card__body">
+                            <h3 class="gift-card__title">Cesto de Roupa</h3>
+                            <p class="gift-card__price"><data value="450.00">R$ 450,00</data></p>
+                            <a href="LINK_CESTO" target="_blank" rel="noopener noreferrer" class="gift-card__button" aria-label="Presentear com Cesto de Roupa">Presentear</a>
+                        </div>
+                    </article>
+                </li>
 
-            </div>
+                <li class="gift-grid__item">
+                    <article class="gift-card">
+                        <div class="gift-card__media">
+                            <img src="images/copos.jpg" alt="Jogo de copos" loading="lazy" decoding="async">
+                        </div>
+                        <div class="gift-card__body">
+                            <h3 class="gift-card__title">Jogo de Copos</h3>
+                            <p class="gift-card__price"><data value="450.00">R$ 450,00</data></p>
+                            <a href="LINK_COPOS" target="_blank" rel="noopener noreferrer" class="gift-card__button" aria-label="Presentear com Jogo de Copos">Presentear</a>
+                        </div>
+                    </article>
+                </li>
 
+                <li class="gift-grid__item">
+                    <article class="gift-card">
+                        <div class="gift-card__media">
+                            <img src="images/jogo-americano.jpg" alt="Jogo americano" loading="lazy" decoding="async">
+                        </div>
+                        <div class="gift-card__body">
+                            <h3 class="gift-card__title">Jogo Americano</h3>
+                            <p class="gift-card__price"><data value="450.00">R$ 450,00</data></p>
+                            <a href="LINK_AMERICANO" target="_blank" rel="noopener noreferrer" class="gift-card__button" aria-label="Presentear com Jogo Americano">Presentear</a>
+                        </div>
+                    </article>
+                </li>
+
+                <li class="gift-grid__item">
+                    <article class="gift-card">
+                        <div class="gift-card__media">
+                            <img src="images/boleira.jpg" alt="Boleira de vidro" loading="lazy" decoding="async">
+                        </div>
+                        <div class="gift-card__body">
+                            <h3 class="gift-card__title">Boleira de Vidro</h3>
+                            <p class="gift-card__price"><data value="450.00">R$ 450,00</data></p>
+                            <a href="LINK_BOLEIRA" target="_blank" rel="noopener noreferrer" class="gift-card__button" aria-label="Presentear com Boleira de Vidro">Presentear</a>
+                        </div>
+                    </article>
+                </li>
+
+                <li class="gift-grid__item">
+                    <article class="gift-card">
+                        <div class="gift-card__media">
+                            <img src="images/sanduicheira.jpg" alt="Sanduicheira" loading="lazy" decoding="async">
+                        </div>
+                        <div class="gift-card__body">
+                            <h3 class="gift-card__title">Sanduicheira</h3>
+                            <p class="gift-card__price"><data value="450.00">R$ 450,00</data></p>
+                            <a href="LINK_SANDUICHEIRA" target="_blank" rel="noopener noreferrer" class="gift-card__button" aria-label="Presentear com Sanduicheira">Presentear</a>
+                        </div>
+                    </article>
+                </li>
+
+                <li class="gift-grid__item">
+                    <article class="gift-card">
+                        <div class="gift-card__media">
+                            <img src="images/tabua-passar.jpg" alt="Tábua de passar roupa" loading="lazy" decoding="async">
+                        </div>
+                        <div class="gift-card__body">
+                            <h3 class="gift-card__title">Tábua de Passar Roupa</h3>
+                            <p class="gift-card__price"><data value="450.00">R$ 450,00</data></p>
+                            <a href="LINK_TABUA" target="_blank" rel="noopener noreferrer" class="gift-card__button" aria-label="Presentear com Tábua de Passar Roupa">Presentear</a>
+                        </div>
+                    </article>
+                </li>
+
+                <li class="gift-grid__item">
+                    <article class="gift-card">
+                        <div class="gift-card__media">
+                            <img src="images/liquidificador.jpg" alt="Liquidificador compacto" loading="lazy" decoding="async">
+                        </div>
+                        <div class="gift-card__body">
+                            <h3 class="gift-card__title">Liquidificador Compacto</h3>
+                            <p class="gift-card__price"><data value="450.00">R$ 450,00</data></p>
+                            <a href="LINK_LIQUIDIFICADOR" target="_blank" rel="noopener noreferrer" class="gift-card__button" aria-label="Presentear com Liquidificador Compacto">Presentear</a>
+                        </div>
+                    </article>
+                </li>
+
+                <li class="gift-grid__item">
+                    <article class="gift-card">
+                        <div class="gift-card__media">
+                            <img src="images/cortina.jpg" alt="Cortina" loading="lazy" decoding="async">
+                        </div>
+                        <div class="gift-card__body">
+                            <h3 class="gift-card__title">Cortina</h3>
+                            <p class="gift-card__price"><data value="450.00">R$ 450,00</data></p>
+                            <a href="LINK_CORTINA" target="_blank" rel="noopener noreferrer" class="gift-card__button" aria-label="Presentear com Cortina">Presentear</a>
+                        </div>
+                    </article>
+                </li>
+
+                <li class="gift-grid__item">
+                    <article class="gift-card">
+                        <div class="gift-card__media">
+                            <img src="images/varao.jpg" alt="Varão de cortina" loading="lazy" decoding="async">
+                        </div>
+                        <div class="gift-card__body">
+                            <h3 class="gift-card__title">Varão de Cortina</h3>
+                            <p class="gift-card__price"><data value="450.00">R$ 450,00</data></p>
+                            <a href="LINK_VARAO" target="_blank" rel="noopener noreferrer" class="gift-card__button" aria-label="Presentear com Varão de Cortina">Presentear</a>
+                        </div>
+                    </article>
+                </li>
+
+                <li class="gift-grid__item">
+                    <article class="gift-card">
+                        <div class="gift-card__media">
+                            <img src="images/estante.jpg" alt="Estante de canto pequena" loading="lazy" decoding="async">
+                        </div>
+                        <div class="gift-card__body">
+                            <h3 class="gift-card__title">Estante de Canto Pequena</h3>
+                            <p class="gift-card__price"><data value="450.00">R$ 450,00</data></p>
+                            <a href="LINK_ESTANTE" target="_blank" rel="noopener noreferrer" class="gift-card__button" aria-label="Presentear com Estante de Canto Pequena">Presentear</a>
+                        </div>
+                    </article>
+                </li>
+
+                <li class="gift-grid__item">
+                    <article class="gift-card">
+                        <div class="gift-card__media">
+                            <img src="images/pratos.jpg" alt="Jogo de pratos" loading="lazy" decoding="async">
+                        </div>
+                        <div class="gift-card__body">
+                            <h3 class="gift-card__title">Jogo de Pratos</h3>
+                            <p class="gift-card__price"><data value="450.00">R$ 450,00</data></p>
+                            <a href="LINK_PRATOS" target="_blank" rel="noopener noreferrer" class="gift-card__button" aria-label="Presentear com Jogo de Pratos">Presentear</a>
+                        </div>
+                    </article>
+                </li>
+
+                <li class="gift-grid__item">
+                    <article class="gift-card">
+                        <div class="gift-card__media">
+                            <img src="images/talheres.jpg" alt="Jogo de talheres" loading="lazy" decoding="async">
+                        </div>
+                        <div class="gift-card__body">
+                            <h3 class="gift-card__title">Jogo de Talheres</h3>
+                            <p class="gift-card__price"><data value="450.00">R$ 450,00</data></p>
+                            <a href="LINK_TALHERES" target="_blank" rel="noopener noreferrer" class="gift-card__button" aria-label="Presentear com Jogo de Talheres">Presentear</a>
+                        </div>
+                    </article>
+                </li>
+
+                <li class="gift-grid__item">
+                    <article class="gift-card">
+                        <div class="gift-card__media">
+                            <img src="images/toalhas.jpg" alt="Jogo de toalhas de banho" loading="lazy" decoding="async">
+                        </div>
+                        <div class="gift-card__body">
+                            <h3 class="gift-card__title">Jogo de Toalhas de Banho</h3>
+                            <p class="gift-card__price"><data value="450.00">R$ 450,00</data></p>
+                            <a href="LINK_TOALHAS" target="_blank" rel="noopener noreferrer" class="gift-card__button" aria-label="Presentear com Jogo de Toalhas de Banho">Presentear</a>
+                        </div>
+                    </article>
+                </li>
+
+                <li class="gift-grid__item">
+                    <article class="gift-card">
+                        <div class="gift-card__media">
+                            <img src="images/mop.jpg" alt="Mop giratório" loading="lazy" decoding="async">
+                        </div>
+                        <div class="gift-card__body">
+                            <h3 class="gift-card__title">Mop Giratório</h3>
+                            <p class="gift-card__price"><data value="450.00">R$ 450,00</data></p>
+                            <a href="LINK_MOP" target="_blank" rel="noopener noreferrer" class="gift-card__button" aria-label="Presentear com Mop Giratório">Presentear</a>
+                        </div>
+                    </article>
+                </li>
+
+                <li class="gift-grid__item">
+                    <article class="gift-card">
+                        <div class="gift-card__media">
+                            <img src="images/varal.jpg" alt="Varal de chão vertical" loading="lazy" decoding="async">
+                        </div>
+                        <div class="gift-card__body">
+                            <h3 class="gift-card__title">Varal de Chão Vertical</h3>
+                            <p class="gift-card__price"><data value="450.00">R$ 450,00</data></p>
+                            <a href="LINK_VARAL" target="_blank" rel="noopener noreferrer" class="gift-card__button" aria-label="Presentear com Varal de Chão Vertical">Presentear</a>
+                        </div>
+                    </article>
+                </li>
+
+                <li class="gift-grid__item">
+                    <article class="gift-card">
+                        <div class="gift-card__media">
+                            <img src="images/guarda-roupa.jpg" alt="Guarda-roupa" loading="lazy" decoding="async">
+                        </div>
+                        <div class="gift-card__body">
+                            <h3 class="gift-card__title">Guarda-Roupa</h3>
+                            <p class="gift-card__price"><data value="450.00">R$ 450,00</data></p>
+                            <a href="LINK_GUARDAROUPA" target="_blank" rel="noopener noreferrer" class="gift-card__button" aria-label="Presentear com Guarda-Roupa">Presentear</a>
+                        </div>
+                    </article>
+                </li>
+
+                <li class="gift-grid__item">
+                    <article class="gift-card">
+                        <div class="gift-card__media">
+                            <img src="images/airfryer.jpg" alt="Air fryer" loading="lazy" decoding="async">
+                        </div>
+                        <div class="gift-card__body">
+                            <h3 class="gift-card__title">Air Fryer</h3>
+                            <p class="gift-card__price"><data value="450.00">R$ 450,00</data></p>
+                            <a href="LINK_AIRFRYER" target="_blank" rel="noopener noreferrer" class="gift-card__button" aria-label="Presentear com Air Fryer">Presentear</a>
+                        </div>
+                    </article>
+                </li>
+
+                <li class="gift-grid__item">
+                    <article class="gift-card">
+                        <div class="gift-card__media">
+                            <img src="images/batedeira.jpg" alt="Batedeira" loading="lazy" decoding="async">
+                        </div>
+                        <div class="gift-card__body">
+                            <h3 class="gift-card__title">Batedeira</h3>
+                            <p class="gift-card__price"><data value="450.00">R$ 450,00</data></p>
+                            <a href="LINK_BATEDEIRA" target="_blank" rel="noopener noreferrer" class="gift-card__button" aria-label="Presentear com Batedeira">Presentear</a>
+                        </div>
+                    </article>
+                </li>
+
+                <li class="gift-grid__item">
+                    <article class="gift-card">
+                        <div class="gift-card__media">
+                            <img src="images/torneira.jpg" alt="Torneira com filtro" loading="lazy" decoding="async">
+                        </div>
+                        <div class="gift-card__body">
+                            <h3 class="gift-card__title">Torneira com Filtro</h3>
+                            <p class="gift-card__price"><data value="450.00">R$ 450,00</data></p>
+                            <a href="LINK_TORNEIRA" target="_blank" rel="noopener noreferrer" class="gift-card__button" aria-label="Presentear com Torneira com Filtro">Presentear</a>
+                        </div>
+                    </article>
+                </li>
+
+                <li class="gift-grid__item">
+                    <article class="gift-card">
+                        <div class="gift-card__media">
+                            <img src="images/parafusadeira.jpg" alt="Parafusadeira" loading="lazy" decoding="async">
+                        </div>
+                        <div class="gift-card__body">
+                            <h3 class="gift-card__title">Parafusadeira</h3>
+                            <p class="gift-card__price"><data value="450.00">R$ 450,00</data></p>
+                            <a href="LINK_PARAFUSADEIRA" target="_blank" rel="noopener noreferrer" class="gift-card__button" aria-label="Presentear com Parafusadeira">Presentear</a>
+                        </div>
+                    </article>
+                </li>
+            </ul>
         </section>
 
-    </div>
+        <section class="honeymoon" aria-labelledby="honeymoon-title">
+            <header class="section-header">
+                <h2 class="section-title" id="honeymoon-title">✈️ Lua de Mel</h2>
+                <p class="section-description">
+                    Caso prefira, você também pode contribuir com nossa lua de mel.
+                </p>
+            </header>
 
-    <footer>
-        <h2>❤️Arthur & Ana ❤️</h2>
-        <p>
+            <ul class="gift-grid" aria-label="Contribuições para a lua de mel">
+                <li class="gift-grid__item">
+                    <article class="gift-card contribution-card">
+                        <div class="gift-card__body">
+                            <h3 class="gift-card__title">Contribuição Lua de Mel</h3>
+                            <p class="gift-card__price"><data value="50.00">R$ 50,00</data></p>
+                            <a href="LINK_LUA_MEL_50" target="_blank" rel="noopener noreferrer" class="gift-card__button" aria-label="Contribuir com R$ 50 para a lua de mel">Contribuir</a>
+                        </div>
+                    </article>
+                </li>
+
+                <li class="gift-grid__item">
+                    <article class="gift-card contribution-card">
+                        <div class="gift-card__body">
+                            <h3 class="gift-card__title">Contribuição Lua de Mel</h3>
+                            <p class="gift-card__price"><data value="100.00">R$ 100,00</data></p>
+                            <a href="LINK_LUA_MEL_100" target="_blank" rel="noopener noreferrer" class="gift-card__button" aria-label="Contribuir com R$ 100 para a lua de mel">Contribuir</a>
+                        </div>
+                    </article>
+                </li>
+
+                <li class="gift-grid__item">
+                    <article class="gift-card contribution-card">
+                        <div class="gift-card__body">
+                            <h3 class="gift-card__title">Contribuição Lua de Mel</h3>
+                            <p class="gift-card__price"><data value="200.00">R$ 200,00</data></p>
+                            <a href="LINK_LUA_MEL_200" target="_blank" rel="noopener noreferrer" class="gift-card__button" aria-label="Contribuir com R$ 200 para a lua de mel">Contribuir</a>
+                        </div>
+                    </article>
+                </li>
+
+                <li class="gift-grid__item">
+                    <article class="gift-card contribution-card">
+                        <div class="gift-card__body">
+                            <h3 class="gift-card__title">Contribuição Lua de Mel</h3>
+                            <p class="gift-card__price"><data value="500.00">R$ 500,00</data></p>
+                            <a href="LINK_LUA_MEL_500" target="_blank" rel="noopener noreferrer" class="gift-card__button" aria-label="Contribuir com R$ 500 para a lua de mel">Contribuir</a>
+                        </div>
+                    </article>
+                </li>
+            </ul>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <h2 class="site-footer__title">❤️ Arthur &amp; Ana ❤️</h2>
+        <p class="site-footer__message">
             Obrigado por fazer parte deste momento tão especial em nossas vidas.
         </p>
     </footer>
-
 </body>
 </html>
