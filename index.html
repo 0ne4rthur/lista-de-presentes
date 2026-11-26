@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Arthur & Ana | Lista de Presentes</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            font-family:'Segoe UI',sans-serif;
+            background:#f8f8f8;
+            color:#333;
+            line-height:1.6;
+        }
+
+        .hero{
+            background:linear-gradient(135deg,#d4af37,#b8860b);
+            color:white;
+            text-align:center;
+            padding:80px 20px;
+        }
+
+        .hero h1{
+            font-size:3rem;
+            margin-bottom:15px;
+        }
+
+        .hero p{
+            max-width:700px;
+            margin:auto;
+            font-size:1.1rem;
+        }
+
+        .foto-casal{
+            max-width:900px;
+            margin:40px auto 0;
+            padding:0 20px;
+        }
+
+        .foto-casal img{
+            width:100%;
+            height:450px;
+            object-fit:cover;
+            border-radius:20px;
+            box-shadow:0 10px 30px rgba(0,0,0,.15);
+        }
+
+        .container{
+            width:90%;
+            max-width:1300px;
+            margin:60px auto;
+        }
+
+        .titulo{
+            text-align:center;
+            margin-bottom:15px;
+            color:#b8860b;
+        }
+
+        .subtitulo{
+            text-align:center;
+            margin-bottom:50px;
+            color:#666;
+        }
+
+        .grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+            gap:25px;
+        }
+
+        .card{
+            background:white;
+            border-radius:18px;
+            overflow:hidden;
+            box-shadow:0 4px 15px rgba(0,0,0,.08);
+            display:flex;
+            flex-direction:column;
+            transition:.3s;
+        }
+
+        .card:hover{
+            transform:translateY(-5px);
+        }
+
+        .imagem{
+            width:100%;
+            height:250px;
+            overflow:hidden;
+            background:#eee;
+        }
+
+        .imagem img{
+            width:100%;
+            height:100%;
+            object-fit:cover;
+        }
+
+        .conteudo{
+            padding:20px;
+            text-align:center;
+            display:flex;
+            flex-direction:column;
+            justify-content:space-between;
+            flex-grow:1;
+        }
+
+        .conteudo h3{
+            margin-bottom:20px;
+            min-height:50px;
+        }
+
+        .btn{
+            text-decoration:none;
+            background:#d4af37;
+            color:white;
+            padding:12px 18px;
+            border-radius:8px;
+            font-weight:bold;
+            transition:.3s;
+        }
+
+        .btn:hover{
+            background:#b8860b;
+        }
+
+        .lua-mel{
+            margin-top:80px;
+        }
+
+        .lua-mel h2{
+            text-align:center;
+            color:#b8860b;
+            margin-bottom:10px;
+        }
+
+        .lua-mel p{
+            text-align:center;
+            margin-bottom:40px;
+            color:#666;
+        }
+
+        .valor{
+            color:#b8860b;
+            font-size:1.4rem;
+            font-weight:bold;
+            margin-bottom:20px;
+        }
+
+        footer{
+            margin-top:80px;
+            background:#222;
+            color:white;
+            text-align:center;
+            padding:50px 20px;
+        }
+
+        footer h3{
+            margin-bottom:15px;
+        }
+
+        @media(max-width:768px){
+
+            .hero h1{
+                font-size:2.3rem;
+            }
+
+            .foto-casal img{
+                height:300px;
+            }
+
+            .imagem{
+                height:220px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <section class="hero">
+
+        <h1>❤️ Arthur & Ana ❤️</h1>
+
+        <p>
+            Sua presença já é o nosso maior presente.
+            Caso queira nos presentear, escolhemos alguns itens que irão nos ajudar
+            a construir nosso novo lar e criar memórias inesquecíveis.
+        </p>
+
+    </section>
+
+    <section class="foto-casal">
+
+        <!-- TROQUE A IMAGEM ABAIXO -->
+        <img src="images/casal.jpg" alt="Arthur e Ana">
+
+    </section>
+
+    <div class="container">
+
+        <h2 class="titulo">Lista de Presentes</h2>
+
+        <p class="subtitulo">
+            Clique em qualquer item para ser redirecionado ao pagamento.
+        </p>
+
+        <div class="grid">
+
+            <!-- MODELO DOS PRESENTES -->
+
+            <div class="card">
+                <div class="imagem">
+                    <img src="images/facas.jpg" alt="Jogo de Facas">
+                </div>
+                <div class="conteudo">
+                    <h3>Jogo de Facas</h3>
+                    <a href="LINK_FACAS" target="_blank" class="btn">Presentear</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="imagem">
+                    <img src="images/assadeira.jpg" alt="Assadeira de Vidro">
+                </div>
+                <div class="conteudo">
+                    <h3>Assadeira de Vidro</h3>
+                    <a href="LINK_ASSADEIRA" target="_blank" class="btn">Presentear</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="imagem">
+                    <img src="images/cesto.jpg" alt="Cesto de Roupa">
+                </div>
+                <div class="conteudo">
+                    <h3>Cesto de Roupa</h3>
+                    <a href="LINK_CESTO" target="_blank" class="btn">Presentear</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="imagem">
+                    <img src="images/copos.jpg" alt="Jogo de Copos">
+                </div>
+                <div class="conteudo">
+                    <h3>Jogo de Copos</h3>
+                    <a href="LINK_COPOS" target="_blank" class="btn">Presentear</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="imagem">
+                    <img src="images/jogo-americano.jpg" alt="Jogo Americano">
+                </div>
+                <div class="conteudo">
+                    <h3>Jogo Americano</h3>
+                    <a href="LINK_AMERICANO" target="_blank" class="btn">Presentear</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="imagem">
+                    <img src="images/boleira.jpg" alt="Boleira de Vidro">
+                </div>
+                <div class="conteudo">
+                    <h3>Boleira de Vidro</h3>
+                    <a href="LINK_BOLEIRA" target="_blank" class="btn">Presentear</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="imagem">
+                    <img src="images/sanduicheira.jpg" alt="Sanduicheira">
+                </div>
+                <div class="conteudo">
+                    <h3>Sanduicheira</h3>
+                    <a href="LINK_SANDUICHEIRA" target="_blank" class="btn">Presentear</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="imagem">
+                    <img src="images/tabua-passar.jpg" alt="Tábua de Passar">
+                </div>
+                <div class="conteudo">
+                    <h3>Tábua de Passar Roupa</h3>
+                    <a href="LINK_TABUA" target="_blank" class="btn">Presentear</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="imagem">
+                    <img src="images/liquidificador.jpg" alt="Liquidificador">
+                </div>
+                <div class="conteudo">
+                    <h3>Liquidificador Compacto</h3>
+                    <a href="LINK_LIQUIDIFICADOR" target="_blank" class="btn">Presentear</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="imagem">
+                    <img src="images/cortina.jpg" alt="Cortina">
+                </div>
+                <div class="conteudo">
+                    <h3>Cortina</h3>
+                    <a href="LINK_CORTINA" target="_blank" class="btn">Presentear</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="imagem">
+                    <img src="images/varao.jpg" alt="Varão">
+                </div>
+                <div class="conteudo">
+                    <h3>Varão de Cortina</h3>
+                    <a href="LINK_VARAO" target="_blank" class="btn">Presentear</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="imagem">
+                    <img src="images/estante.jpg" alt="Estante">
+                </div>
+                <div class="conteudo">
+                    <h3>Estante de Canto Pequena</h3>
+                    <a href="LINK_ESTANTE" target="_blank" class="btn">Presentear</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="imagem">
+                    <img src="images/pratos.jpg" alt="Jogo de Pratos">
+                </div>
+                <div class="conteudo">
+                    <h3>Jogo de Pratos</h3>
+                    <a href="LINK_PRATOS" target="_blank" class="btn">Presentear</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="imagem">
+                    <img src="images/talheres.jpg" alt="Talheres">
+                </div>
+                <div class="conteudo">
+                    <h3>Jogo de Talheres</h3>
+                    <a href="LINK_TALHERES" target="_blank" class="btn">Presentear</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="imagem">
+                    <img src="images/toalhas.jpg" alt="Toalhas">
+                </div>
+                <div class="conteudo">
+                    <h3>Jogo de Toalhas de Banho</h3>
+                    <a href="LINK_TOALHAS" target="_blank" class="btn">Presentear</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="imagem">
+                    <img src="images/mop.jpg" alt="Mop">
+                </div>
+                <div class="conteudo">
+                    <h3>Mop Giratório</h3>
+                    <a href="LINK_MOP" target="_blank" class="btn">Presentear</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="imagem">
+                    <img src="images/varal.jpg" alt="Varal">
+                </div>
+                <div class="conteudo">
+                    <h3>Varal de Chão Vertical</h3>
+                    <a href="LINK_VARAL" target="_blank" class="btn">Presentear</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="imagem">
+                    <img src="images/guarda-roupa.jpg" alt="Guarda-Roupa">
+                </div>
+                <div class="conteudo">
+                    <h3>Guarda-Roupa</h3>
+                    <a href="LINK_GUARDAROUPA" target="_blank" class="btn">Presentear</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="imagem">
+                    <img src="images/airfryer.jpg" alt="Air Fryer">
+                </div>
+                <div class="conteudo">
+                    <h3>Air Fryer</h3>
+                    <a href="LINK_AIRFRYER" target="_blank" class="btn">Presentear</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="imagem">
+                    <img src="images/batedeira.jpg" alt="Batedeira">
+                </div>
+                <div class="conteudo">
+                    <h3>Batedeira</h3>
+                    <a href="LINK_BATEDEIRA" target="_blank" class="btn">Presentear</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="imagem">
+                    <img src="images/torneira.jpg" alt="Torneira">
+                </div>
+                <div class="conteudo">
+                    <h3>Torneira com Filtro</h3>
+                    <a href="LINK_TORNEIRA" target="_blank" class="btn">Presentear</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="imagem">
+                    <img src="images/parafusadeira.jpg" alt="Parafusadeira">
+                </div>
+                <div class="conteudo">
+                    <h3>Parafusadeira</h3>
+                    <a href="LINK_PARAFUSADEIRA" target="_blank" class="btn">Presentear</a>
+                </div>
+            </div>
+
+        </div>
+
+        <section class="lua-mel">
+
+            <h2>✈️ Lua de Mel</h2>
+
+            <p>
+                Caso prefira, você também pode contribuir com nossa lua de mel.
+            </p>
+
+            <div class="grid">
+
+                <div class="card">
+                    <div class="conteudo">
+                        <h3>Contribuição Lua de Mel</h3>
+                        <div class="valor">R$ 50</div>
+                        <a href="LINK_LUA_MEL_50" target="_blank" class="btn">Contribuir</a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="conteudo">
+                        <h3>Contribuição Lua de Mel</h3>
+                        <div class="valor">R$ 100</div>
+                        <a href="LINK_LUA_MEL_100" target="_blank" class="btn">Contribuir</a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="conteudo">
+                        <h3>Contribuição Lua de Mel</h3>
+                        <div class="valor">R$ 200</div>
+                        <a href="LINK_LUA_MEL_200" target="_blank" class="btn">Contribuir</a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="conteudo">
+                        <h3>Contribuição Lua de Mel</h3>
+                        <div class="valor">R$ 500</div>
+                        <a href="LINK_LUA_MEL_500" target="_blank" class="btn">Contribuir</a>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <footer>
+        <h3>Arthur & Ana ❤️</h3>
+        <p>
+            Obrigado por fazer parte deste momento tão especial em nossas vidas.
+        </p>
+    </footer>
+
+</body>
+</html>
