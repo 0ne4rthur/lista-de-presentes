@@ -54,6 +54,38 @@
             box-shadow:0 10px 30px rgba(0,0,0,.15);
         }
 
+        .nome-casal{
+            display:flex;
+            flex-direction:column;
+            align-items:center;
+            gap:5px;
+            margin-bottom:20px;
+            line-height:1;
+        }
+
+        .nome-casal span:first-child,
+        .nome-casal span:last-child{
+            font-size:3.5rem;
+            font-weight:700;
+        }
+
+        .e-comercial{
+            font-size:2rem;
+            opacity:.8;
+        }
+
+        @media(max-width:768px){
+
+            .nome-casal span:first-child,
+            .nome-casal span:last-child{
+                font-size:2.5rem;
+        }
+
+        .e-comercial{
+            font-size:1.5rem;
+        }
+        }
+
         .container{
             width:90%;
             max-width:1300px;
@@ -197,7 +229,11 @@
 
     <section class="hero">
 
-        <h1>❤️ Arthur & Ana ❤️</h1>
+        <h1 class="nome-casal">
+            <span>❤️ Arthur</span>
+            <span class="e-comercial">&</span>
+            <span>Ana ❤️</span>
+        </h1>
 
         <p>
             Sua presença já é o nosso maior presente.
