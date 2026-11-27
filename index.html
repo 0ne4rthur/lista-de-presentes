@@ -1,14 +1,13 @@
 <!DOCTYPE html>
+
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Lista de presentes de Arthur e Ana. Sua presença é o nosso maior presente!">
-    <meta name="theme-color" content="#111111">
-
-    <title>Arthur &amp; Ana | Lista de Presentes</title>
-
-    <style>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="Lista de presentes de Arthur e Ana. Sua presença é o nosso maior presente!" name="description"/>
+<meta content="#111111" name="theme-color"/>
+<title>Arthur &amp; Ana | Lista de Presentes</title>
+<style>
         :root {
             color-scheme: light;
             font-synthesis: none;
@@ -411,390 +410,1492 @@
                 animation-iteration-count: 1 !important;
             }
         }
-    </style>
+    
+
+        /* Ações de pagamento: dois botões alinhados e de altura consistente. */
+        .gift-card__body {
+            align-items: stretch;
+            gap: 0.35rem;
+        }
+
+        .gift-card__title {
+            width: 100%;
+            min-width: 0;
+            overflow-wrap: anywhere;
+            hyphens: auto;
+        }
+
+        .gift-card__actions {
+            display: grid;
+            width: 100%;
+            gap: 0.65rem;
+            margin-block-start: auto;
+        }
+
+        .gift-card__button {
+            min-width: 0;
+            min-height: 3.1rem;
+            margin: 0;
+            padding: 0.8rem 1rem;
+            overflow-wrap: anywhere;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .gift-card__button--pix {
+            border: 1px solid #171717;
+            background: linear-gradient(135deg, #171717 0%, #343434 100%);
+            color: #ffffff;
+        }
+
+        .gift-card__button--external {
+            border: 1px solid #252525;
+            background: #ffffff;
+            color: #171717;
+        }
+
+        .gift-card__button--external:hover {
+            background: #f1f1f1;
+            color: #111111;
+        }
+
+        .gift-card__button:focus-visible,
+        .pix-modal button:focus-visible,
+        .pix-modal textarea:focus-visible {
+            outline: 3px solid #777777;
+            outline-offset: 3px;
+        }
+
+        /* Modal Pix: painel responsivo, com fundo desfocado e animações suaves. */
+        .pix-modal {
+            width: min(35rem, calc(100vw - 2rem));
+            max-width: none;
+            max-height: min(92dvh, 56rem);
+            margin: auto;
+            padding: 0;
+            overflow: visible;
+            border: 0;
+            border-radius: 1.4rem;
+            background: transparent;
+            color: var(--color-text);
+            box-shadow: none;
+            transform-origin: center center;
+            will-change: transform, opacity;
+        }
+
+        .pix-modal::backdrop {
+            background: rgb(12 12 12 / 64%);
+            -webkit-backdrop-filter: blur(0);
+            backdrop-filter: blur(0);
+            animation: pix-backdrop-in 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        .pix-modal[open] {
+            animation: pix-modal-in 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        .pix-modal.is-closing {
+            animation: pix-modal-out 340ms cubic-bezier(0.4, 0, 1, 1) both;
+            pointer-events: none;
+        }
+
+        .pix-modal.is-closing::backdrop {
+            animation: pix-backdrop-out 340ms ease-in both;
+        }
+
+        .pix-modal__panel {
+            max-height: min(92dvh, 56rem);
+            padding: clamp(1.15rem, 4vw, 2rem);
+            overflow-x: hidden;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: thin;
+            scrollbar-color: #9b9b9b #f3f3f3;
+            border: 1px solid rgb(255 255 255 / 70%);
+            border-radius: inherit;
+            background: #ffffff;
+            box-shadow: 0 1.5rem 4rem rgb(0 0 0 / 28%);
+        }
+
+        .pix-modal__header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-block-end: 0.75rem;
+        }
+
+        .pix-modal__eyebrow {
+            margin: 0 0 0.25rem;
+            color: #777777;
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 0.13em;
+            text-transform: uppercase;
+        }
+
+        .pix-modal__title {
+            margin: 0;
+            color: #111111;
+            font-size: clamp(1.35rem, 4.5vw, 1.8rem);
+            line-height: 1.2;
+            text-wrap: balance;
+        }
+
+        .pix-modal__close {
+            display: grid;
+            width: 2.65rem;
+            height: 2.65rem;
+            flex: 0 0 auto;
+            place-items: center;
+            border: 1px solid #e5e5e5;
+            border-radius: 50%;
+            background: #f7f7f7;
+            color: #181818;
+            font: inherit;
+            font-size: 1.7rem;
+            line-height: 1;
+            cursor: pointer;
+            transition:
+                background-color 260ms ease,
+                border-color 260ms ease,
+                color 260ms ease,
+                transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .pix-modal__close:active {
+            transform: scale(0.94);
+        }
+
+        .pix-modal__description {
+            margin: 0 0 1.2rem;
+            color: #656565;
+            font-size: 0.95rem;
+            line-height: 1.55;
+            text-wrap: pretty;
+        }
+
+        .pix-modal__summary {
+            padding: 1rem 1.05rem;
+            border: 1px solid #e9e9e9;
+            border-radius: 0.95rem;
+            background: #fafafa;
+        }
+
+        .pix-modal__gift-name {
+            margin: 0 0 0.8rem;
+            color: #171717;
+            font-size: 1.08rem;
+            line-height: 1.35;
+            overflow-wrap: anywhere;
+            text-wrap: balance;
+        }
+
+        .pix-modal__details {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            gap: 0.65rem 1rem;
+            margin: 0;
+        }
+
+        .pix-modal__details div {
+            display: contents;
+        }
+
+        .pix-modal__details dt {
+            color: #6b6b6b;
+            font-size: 0.88rem;
+        }
+
+        .pix-modal__details dd {
+            min-width: 0;
+            margin: 0;
+            color: #252525;
+            font-size: 0.9rem;
+            font-weight: 650;
+            text-align: right;
+            overflow-wrap: anywhere;
+        }
+
+        .pix-modal__details .pix-modal__amount {
+            font-size: 1.12rem;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .pix-modal__qr-section {
+            display: grid;
+            justify-items: center;
+            gap: 0.65rem;
+            padding-block: 1.3rem 1.1rem;
+        }
+
+        .pix-modal__qr-frame {
+            display: grid;
+            width: min(100%, 18rem);
+            aspect-ratio: 1;
+            place-items: center;
+            padding: clamp(0.55rem, 2.2vw, 0.85rem);
+            border: 1px solid #e8e8e8;
+            border-radius: 1rem;
+            background: #ffffff;
+            box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 6%);
+        }
+
+        .pix-modal__qr-frame svg {
+            display: block;
+            width: 100%;
+            height: 100%;
+            max-width: 100%;
+            object-fit: contain;
+            image-rendering: pixelated;
+        }
+
+        .pix-modal__qr-placeholder {
+            max-width: 25ch;
+            padding: 1rem;
+            color: #666666;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            text-align: center;
+            text-wrap: balance;
+        }
+
+        .pix-modal__qr-caption {
+            max-width: 36ch;
+            margin: 0;
+            color: #777777;
+            font-size: 0.82rem;
+            line-height: 1.4;
+            text-align: center;
+        }
+
+        .pix-modal__code-section {
+            display: grid;
+            gap: 0.45rem;
+        }
+
+        .pix-modal__label {
+            color: #222222;
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+
+        .pix-modal__code {
+            display: block;
+            width: 100%;
+            min-height: 5.25rem;
+            resize: vertical;
+            padding: 0.8rem;
+            border: 1px solid #dedede;
+            border-radius: 0.75rem;
+            background: #f8f8f8;
+            color: #333333;
+            font: 0.78rem/1.5 ui-monospace, SFMono-Regular, Consolas, monospace;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            word-break: break-all;
+        }
+
+        .pix-modal__help {
+            margin: 0;
+            color: #777777;
+            font-size: 0.78rem;
+            line-height: 1.45;
+        }
+
+        .pix-modal__config-notice {
+            margin: 0.85rem 0 0;
+            padding: 0.75rem 0.85rem;
+            border: 1px solid #eadfc7;
+            border-radius: 0.7rem;
+            background: #fffaf0;
+            color: #6f5428;
+            font-size: 0.82rem;
+            line-height: 1.45;
+        }
+
+        .pix-modal__config-notice[hidden] {
+            display: none;
+        }
+
+        .pix-modal__copy,
+        .pix-modal__done {
+            display: flex;
+            width: 100%;
+            min-height: 3.15rem;
+            align-items: center;
+            justify-content: center;
+            margin-block-start: 0.85rem;
+            padding: 0.85rem 1rem;
+            border: 1px solid #171717;
+            border-radius: 0.75rem;
+            background: #171717;
+            color: #ffffff;
+            font: inherit;
+            font-weight: 700;
+            line-height: 1.25;
+            cursor: pointer;
+            transition:
+                background-color 260ms ease,
+                border-color 260ms ease,
+                color 260ms ease,
+                box-shadow 300ms ease,
+                transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 220ms ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .pix-modal__copy:active:not(:disabled),
+        .pix-modal__done:active {
+            transform: scale(0.985);
+        }
+
+        .pix-modal__copy:disabled {
+            cursor: not-allowed;
+            opacity: 0.45;
+        }
+
+        .pix-modal__copy-status {
+            min-height: 1.35em;
+            margin: 0.55rem 0 0;
+            color: #187044;
+            font-size: 0.85rem;
+            font-weight: 650;
+            line-height: 1.35;
+            text-align: center;
+        }
+
+        .pix-modal__copy-status.is-error {
+            color: #a12d2d;
+        }
+
+        .pix-modal__done {
+            margin-block-start: 0.35rem;
+            border-color: #dedede;
+            background: #ffffff;
+            color: #242424;
+        }
+
+        .pix-modal__done:hover {
+            background: #f2f2f2;
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .pix-modal__close:hover {
+                transform: rotate(90deg);
+                border-color: #d7d7d7;
+                background: #ededed;
+            }
+
+            .pix-modal__copy:hover:not(:disabled),
+            .pix-modal__done:hover {
+                transform: translateY(-2px);
+                background: #3c3c3c;
+                box-shadow: 0 0.5rem 1.2rem rgb(0 0 0 / 12%);
+            }
+
+            .pix-modal__done:hover {
+                border-color: #cfcfcf;
+                background: #f2f2f2;
+                color: #111111;
+            }
+        }
+
+        @keyframes pix-modal-in {
+            0% {
+                opacity: 0;
+                transform: translate3d(0, 1.2rem, 0) scale(0.965);
+            }
+            65% {
+                opacity: 1;
+                transform: translate3d(0, -0.12rem, 0) scale(1.004);
+            }
+            100% {
+                opacity: 1;
+                transform: translate3d(0, 0, 0) scale(1);
+            }
+        }
+
+        @keyframes pix-modal-out {
+            from {
+                opacity: 1;
+                transform: translate3d(0, 0, 0) scale(1);
+            }
+            to {
+                opacity: 0;
+                transform: translate3d(0, 0.8rem, 0) scale(0.985);
+            }
+        }
+
+        @keyframes pix-modal-mobile-in {
+            0% {
+                opacity: 0;
+                transform: translate3d(0, 2.25rem, 0) scale(0.99);
+            }
+            72% {
+                opacity: 1;
+                transform: translate3d(0, -0.15rem, 0) scale(1);
+            }
+            100% {
+                opacity: 1;
+                transform: translate3d(0, 0, 0) scale(1);
+            }
+        }
+
+        @keyframes pix-modal-mobile-out {
+            from {
+                opacity: 1;
+                transform: translate3d(0, 0, 0) scale(1);
+            }
+            to {
+                opacity: 0;
+                transform: translate3d(0, 1.35rem, 0) scale(0.99);
+            }
+        }
+
+        @keyframes pix-backdrop-in {
+            from {
+                opacity: 0;
+                -webkit-backdrop-filter: blur(0);
+                backdrop-filter: blur(0);
+            }
+            to {
+                opacity: 1;
+                -webkit-backdrop-filter: blur(5px);
+                backdrop-filter: blur(5px);
+            }
+        }
+
+        @keyframes pix-backdrop-out {
+            from {
+                opacity: 1;
+                -webkit-backdrop-filter: blur(5px);
+                backdrop-filter: blur(5px);
+            }
+            to {
+                opacity: 0;
+                -webkit-backdrop-filter: blur(0);
+                backdrop-filter: blur(0);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .gift-card__actions {
+                gap: 0.6rem;
+            }
+
+            .gift-card__button {
+                min-height: 3rem;
+                padding-inline: 0.8rem;
+                font-size: 0.94rem;
+            }
+
+            .pix-modal {
+                width: min(calc(100vw - 1rem), 34rem);
+                max-width: none;
+                max-height: calc(100dvh - max(env(safe-area-inset-top), 0.5rem) - max(env(safe-area-inset-bottom), 0.5rem));
+                margin: auto auto max(0.5rem, env(safe-area-inset-bottom));
+                border-radius: 1.25rem;
+                transform-origin: center bottom;
+            }
+
+            .pix-modal[open] {
+                animation: pix-modal-mobile-in 390ms cubic-bezier(0.22, 1, 0.36, 1) both;
+            }
+
+            .pix-modal.is-closing {
+                animation: pix-modal-mobile-out 280ms cubic-bezier(0.4, 0, 1, 1) both;
+            }
+
+            .pix-modal.is-closing::backdrop {
+                animation: pix-backdrop-out 280ms ease-in both;
+            }
+
+            .pix-modal__panel {
+                max-height: calc(100dvh - max(env(safe-area-inset-top), 0.5rem) - max(env(safe-area-inset-bottom), 0.5rem));
+                padding: clamp(0.95rem, 4vw, 1.2rem);
+                padding-bottom: max(1rem, env(safe-area-inset-bottom));
+                border-radius: inherit;
+            }
+
+            .pix-modal__header {
+                gap: 0.65rem;
+                margin-block-end: 0.65rem;
+            }
+
+            .pix-modal__close {
+                width: 2.8rem;
+                height: 2.8rem;
+                font-size: 1.55rem;
+            }
+
+            .pix-modal__description {
+                margin-block-end: 0.95rem;
+                font-size: 0.9rem;
+            }
+
+            .pix-modal__summary {
+                padding: 0.85rem 0.9rem;
+            }
+
+            .pix-modal__qr-section {
+                gap: 0.55rem;
+                padding-block: 1rem 0.85rem;
+            }
+
+            .pix-modal__qr-frame {
+                width: min(68vw, 15.5rem);
+                padding: 0.55rem;
+                border-radius: 0.85rem;
+            }
+
+            .pix-modal__code {
+                min-height: 4.6rem;
+                font-size: 0.74rem;
+            }
+
+            .pix-modal__copy,
+            .pix-modal__done {
+                min-height: 3.2rem;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .pix-modal__details {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 0.2rem;
+            }
+
+            .pix-modal__details dd {
+                text-align: left;
+            }
+        }
+
+        @media (max-width: 760px) and (max-height: 520px) {
+            .pix-modal {
+                max-height: calc(100dvh - 0.5rem);
+            }
+
+            .pix-modal__panel {
+                max-height: calc(100dvh - 0.5rem);
+                padding: 0.8rem 1rem;
+            }
+
+            .pix-modal__qr-section {
+                padding-block: 0.65rem;
+            }
+
+            .pix-modal__qr-frame {
+                width: min(34vw, 10.5rem);
+            }
+
+            .pix-modal__description {
+                margin-block-end: 0.65rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .pix-modal[open],
+            .pix-modal::backdrop,
+            .pix-modal.is-closing,
+            .pix-modal.is-closing::backdrop {
+                animation: none;
+            }
+        }
+</style>
 </head>
-
 <body>
-    <header class="hero">
-        <div class="hero__inner">
-            <h1 class="hero__title" aria-label="Arthur e Ana">
-                <span>❤️ Arthur</span>
-                <span class="hero__ampersand" aria-hidden="true">&amp;</span>
-                <span>Ana ❤️</span>
-            </h1>
-
-            <p class="hero__description">
+<header class="hero">
+<div class="hero__inner">
+<h1 aria-label="Arthur e Ana" class="hero__title">
+<span>❤️ Arthur</span>
+<span aria-hidden="true" class="hero__ampersand">&amp;</span>
+<span>Ana ❤️</span>
+</h1>
+<p class="hero__description">
                 Sua presença já é o nosso maior presente. Caso queira nos presentear,
                 escolhemos alguns itens que irão nos ajudar a construir nosso novo lar
                 e criar memórias inesquecíveis.
             </p>
-        </div>
-    </header>
-
-    <figure class="couple-photo">
-        <img
-            src="images/casal.jpg"
-            alt="Arthur e Ana"
-            fetchpriority="high"
-            decoding="async"
-        >
-    </figure>
-
-    <main class="container">
-        <section class="gift-section" aria-labelledby="gift-section-title">
-            <header class="section-header">
-                <h2 class="section-title" id="gift-section-title">Lista de Presentes</h2>
-                <p class="section-description">
-                    Clique em qualquer item para ser redirecionado ao pagamento.
-                </p>
-            </header>
-
-            <ul class="gift-grid" aria-label="Presentes para o novo lar">
-                <li class="gift-grid__item">
-                    <article class="gift-card">
-                        <div class="gift-card__media">
-                            <img src="images/facas.jpg" alt="Jogo de facas" loading="lazy" decoding="async">
-                        </div>
-                        <div class="gift-card__body">
-                            <h3 class="gift-card__title">Jogo de Facas</h3>
-                            <p class="gift-card__price"><data value="450.00">R$ 450,00</data></p>
-                            <a href="LINK_FACAS" target="_blank" rel="noopener noreferrer" class="gift-card__button" aria-label="Presentear com Jogo de Facas">Presentear</a>
-                        </div>
-                    </article>
-                </li>
-
-                <li class="gift-grid__item">
-                    <article class="gift-card">
-                        <div class="gift-card__media">
-                            <img src="images/assadeira.jpg" alt="Assadeira de vidro" loading="lazy" decoding="async">
-                        </div>
-                        <div class="gift-card__body">
-                            <h3 class="gift-card__title">Assadeira de Vidro</h3>
-                            <p class="gift-card__price"><data value="450.00">R$ 450,00</data></p>
-                            <a href="LINK_ASSADEIRA" target="_blank" rel="noopener noreferrer" class="gift-card__button" aria-label="Presentear com Assadeira de Vidro">Presentear</a>
-                        </div>
-                    </article>
-                </li>
-
-                <li class="gift-grid__item">
-                    <article class="gift-card">
-                        <div class="gift-card__media">
-                            <img src="images/cesto.jpg" alt="Cesto de roupa" loading="lazy" decoding="async">
-                        </div>
-                        <div class="gift-card__body">
-                            <h3 class="gift-card__title">Cesto de Roupa</h3>
-                            <p class="gift-card__price"><data value="450.00">R$ 450,00</data></p>
-                            <a href="LINK_CESTO" target="_blank" rel="noopener noreferrer" class="gift-card__button" aria-label="Presentear com Cesto de Roupa">Presentear</a>
-                        </div>
-                    </article>
-                </li>
-
-                <li class="gift-grid__item">
-                    <article class="gift-card">
-                        <div class="gift-card__media">
-                            <img src="images/copos.jpg" alt="Jogo de copos" loading="lazy" decoding="async">
-                        </div>
-                        <div class="gift-card__body">
-                            <h3 class="gift-card__title">Jogo de Copos</h3>
-                            <p class="gift-card__price"><data value="450.00">R$ 450,00</data></p>
-                            <a href="LINK_COPOS" target="_blank" rel="noopener noreferrer" class="gift-card__button" aria-label="Presentear com Jogo de Copos">Presentear</a>
-                        </div>
-                    </article>
-                </li>
-
-                <li class="gift-grid__item">
-                    <article class="gift-card">
-                        <div class="gift-card__media">
-                            <img src="images/jogo-americano.jpg" alt="Jogo americano" loading="lazy" decoding="async">
-                        </div>
-                        <div class="gift-card__body">
-                            <h3 class="gift-card__title">Jogo Americano</h3>
-                            <p class="gift-card__price"><data value="450.00">R$ 450,00</data></p>
-                            <a href="LINK_AMERICANO" target="_blank" rel="noopener noreferrer" class="gift-card__button" aria-label="Presentear com Jogo Americano">Presentear</a>
-                        </div>
-                    </article>
-                </li>
-
-                <li class="gift-grid__item">
-                    <article class="gift-card">
-                        <div class="gift-card__media">
-                            <img src="images/boleira.jpg" alt="Boleira de vidro" loading="lazy" decoding="async">
-                        </div>
-                        <div class="gift-card__body">
-                            <h3 class="gift-card__title">Boleira de Vidro</h3>
-                            <p class="gift-card__price"><data value="450.00">R$ 450,00</data></p>
-                            <a href="LINK_BOLEIRA" target="_blank" rel="noopener noreferrer" class="gift-card__button" aria-label="Presentear com Boleira de Vidro">Presentear</a>
-                        </div>
-                    </article>
-                </li>
-
-                <li class="gift-grid__item">
-                    <article class="gift-card">
-                        <div class="gift-card__media">
-                            <img src="images/sanduicheira.jpg" alt="Sanduicheira" loading="lazy" decoding="async">
-                        </div>
-                        <div class="gift-card__body">
-                            <h3 class="gift-card__title">Sanduicheira</h3>
-                            <p class="gift-card__price"><data value="450.00">R$ 450,00</data></p>
-                            <a href="LINK_SANDUICHEIRA" target="_blank" rel="noopener noreferrer" class="gift-card__button" aria-label="Presentear com Sanduicheira">Presentear</a>
-                        </div>
-                    </article>
-                </li>
-
-                <li class="gift-grid__item">
-                    <article class="gift-card">
-                        <div class="gift-card__media">
-                            <img src="images/tabua-passar.jpg" alt="Tábua de passar roupa" loading="lazy" decoding="async">
-                        </div>
-                        <div class="gift-card__body">
-                            <h3 class="gift-card__title">Tábua de Passar Roupa</h3>
-                            <p class="gift-card__price"><data value="450.00">R$ 450,00</data></p>
-                            <a href="LINK_TABUA" target="_blank" rel="noopener noreferrer" class="gift-card__button" aria-label="Presentear com Tábua de Passar Roupa">Presentear</a>
-                        </div>
-                    </article>
-                </li>
-
-                <li class="gift-grid__item">
-                    <article class="gift-card">
-                        <div class="gift-card__media">
-                            <img src="images/liquidificador.jpg" alt="Liquidificador compacto" loading="lazy" decoding="async">
-                        </div>
-                        <div class="gift-card__body">
-                            <h3 class="gift-card__title">Liquidificador Compacto</h3>
-                            <p class="gift-card__price"><data value="450.00">R$ 450,00</data></p>
-                            <a href="LINK_LIQUIDIFICADOR" target="_blank" rel="noopener noreferrer" class="gift-card__button" aria-label="Presentear com Liquidificador Compacto">Presentear</a>
-                        </div>
-                    </article>
-                </li>
-
-                <li class="gift-grid__item">
-                    <article class="gift-card">
-                        <div class="gift-card__media">
-                            <img src="images/cortina.jpg" alt="Cortina" loading="lazy" decoding="async">
-                        </div>
-                        <div class="gift-card__body">
-                            <h3 class="gift-card__title">Cortina</h3>
-                            <p class="gift-card__price"><data value="450.00">R$ 450,00</data></p>
-                            <a href="LINK_CORTINA" target="_blank" rel="noopener noreferrer" class="gift-card__button" aria-label="Presentear com Cortina">Presentear</a>
-                        </div>
-                    </article>
-                </li>
-
-                <li class="gift-grid__item">
-                    <article class="gift-card">
-                        <div class="gift-card__media">
-                            <img src="images/varao.jpg" alt="Varão de cortina" loading="lazy" decoding="async">
-                        </div>
-                        <div class="gift-card__body">
-                            <h3 class="gift-card__title">Varão de Cortina</h3>
-                            <p class="gift-card__price"><data value="450.00">R$ 450,00</data></p>
-                            <a href="LINK_VARAO" target="_blank" rel="noopener noreferrer" class="gift-card__button" aria-label="Presentear com Varão de Cortina">Presentear</a>
-                        </div>
-                    </article>
-                </li>
-
-                <li class="gift-grid__item">
-                    <article class="gift-card">
-                        <div class="gift-card__media">
-                            <img src="images/estante.jpg" alt="Estante de canto pequena" loading="lazy" decoding="async">
-                        </div>
-                        <div class="gift-card__body">
-                            <h3 class="gift-card__title">Estante de Canto Pequena</h3>
-                            <p class="gift-card__price"><data value="450.00">R$ 450,00</data></p>
-                            <a href="LINK_ESTANTE" target="_blank" rel="noopener noreferrer" class="gift-card__button" aria-label="Presentear com Estante de Canto Pequena">Presentear</a>
-                        </div>
-                    </article>
-                </li>
-
-                <li class="gift-grid__item">
-                    <article class="gift-card">
-                        <div class="gift-card__media">
-                            <img src="images/pratos.jpg" alt="Jogo de pratos" loading="lazy" decoding="async">
-                        </div>
-                        <div class="gift-card__body">
-                            <h3 class="gift-card__title">Jogo de Pratos</h3>
-                            <p class="gift-card__price"><data value="450.00">R$ 450,00</data></p>
-                            <a href="LINK_PRATOS" target="_blank" rel="noopener noreferrer" class="gift-card__button" aria-label="Presentear com Jogo de Pratos">Presentear</a>
-                        </div>
-                    </article>
-                </li>
-
-                <li class="gift-grid__item">
-                    <article class="gift-card">
-                        <div class="gift-card__media">
-                            <img src="images/talheres.jpg" alt="Jogo de talheres" loading="lazy" decoding="async">
-                        </div>
-                        <div class="gift-card__body">
-                            <h3 class="gift-card__title">Jogo de Talheres</h3>
-                            <p class="gift-card__price"><data value="450.00">R$ 450,00</data></p>
-                            <a href="LINK_TALHERES" target="_blank" rel="noopener noreferrer" class="gift-card__button" aria-label="Presentear com Jogo de Talheres">Presentear</a>
-                        </div>
-                    </article>
-                </li>
-
-                <li class="gift-grid__item">
-                    <article class="gift-card">
-                        <div class="gift-card__media">
-                            <img src="images/toalhas.jpg" alt="Jogo de toalhas de banho" loading="lazy" decoding="async">
-                        </div>
-                        <div class="gift-card__body">
-                            <h3 class="gift-card__title">Jogo de Toalhas de Banho</h3>
-                            <p class="gift-card__price"><data value="450.00">R$ 450,00</data></p>
-                            <a href="LINK_TOALHAS" target="_blank" rel="noopener noreferrer" class="gift-card__button" aria-label="Presentear com Jogo de Toalhas de Banho">Presentear</a>
-                        </div>
-                    </article>
-                </li>
-
-                <li class="gift-grid__item">
-                    <article class="gift-card">
-                        <div class="gift-card__media">
-                            <img src="images/mop.jpg" alt="Mop giratório" loading="lazy" decoding="async">
-                        </div>
-                        <div class="gift-card__body">
-                            <h3 class="gift-card__title">Mop Giratório</h3>
-                            <p class="gift-card__price"><data value="450.00">R$ 450,00</data></p>
-                            <a href="LINK_MOP" target="_blank" rel="noopener noreferrer" class="gift-card__button" aria-label="Presentear com Mop Giratório">Presentear</a>
-                        </div>
-                    </article>
-                </li>
-
-                <li class="gift-grid__item">
-                    <article class="gift-card">
-                        <div class="gift-card__media">
-                            <img src="images/varal.jpg" alt="Varal de chão vertical" loading="lazy" decoding="async">
-                        </div>
-                        <div class="gift-card__body">
-                            <h3 class="gift-card__title">Varal de Chão Vertical</h3>
-                            <p class="gift-card__price"><data value="450.00">R$ 450,00</data></p>
-                            <a href="LINK_VARAL" target="_blank" rel="noopener noreferrer" class="gift-card__button" aria-label="Presentear com Varal de Chão Vertical">Presentear</a>
-                        </div>
-                    </article>
-                </li>
-
-                <li class="gift-grid__item">
-                    <article class="gift-card">
-                        <div class="gift-card__media">
-                            <img src="images/guarda-roupa.jpg" alt="Guarda-roupa" loading="lazy" decoding="async">
-                        </div>
-                        <div class="gift-card__body">
-                            <h3 class="gift-card__title">Guarda-Roupa</h3>
-                            <p class="gift-card__price"><data value="450.00">R$ 450,00</data></p>
-                            <a href="LINK_GUARDAROUPA" target="_blank" rel="noopener noreferrer" class="gift-card__button" aria-label="Presentear com Guarda-Roupa">Presentear</a>
-                        </div>
-                    </article>
-                </li>
-
-                <li class="gift-grid__item">
-                    <article class="gift-card">
-                        <div class="gift-card__media">
-                            <img src="images/airfryer.jpg" alt="Air fryer" loading="lazy" decoding="async">
-                        </div>
-                        <div class="gift-card__body">
-                            <h3 class="gift-card__title">Air Fryer</h3>
-                            <p class="gift-card__price"><data value="450.00">R$ 450,00</data></p>
-                            <a href="LINK_AIRFRYER" target="_blank" rel="noopener noreferrer" class="gift-card__button" aria-label="Presentear com Air Fryer">Presentear</a>
-                        </div>
-                    </article>
-                </li>
-
-                <li class="gift-grid__item">
-                    <article class="gift-card">
-                        <div class="gift-card__media">
-                            <img src="images/batedeira.jpg" alt="Batedeira" loading="lazy" decoding="async">
-                        </div>
-                        <div class="gift-card__body">
-                            <h3 class="gift-card__title">Batedeira</h3>
-                            <p class="gift-card__price"><data value="450.00">R$ 450,00</data></p>
-                            <a href="LINK_BATEDEIRA" target="_blank" rel="noopener noreferrer" class="gift-card__button" aria-label="Presentear com Batedeira">Presentear</a>
-                        </div>
-                    </article>
-                </li>
-
-                <li class="gift-grid__item">
-                    <article class="gift-card">
-                        <div class="gift-card__media">
-                            <img src="images/torneira.jpg" alt="Torneira com filtro" loading="lazy" decoding="async">
-                        </div>
-                        <div class="gift-card__body">
-                            <h3 class="gift-card__title">Torneira com Filtro</h3>
-                            <p class="gift-card__price"><data value="450.00">R$ 450,00</data></p>
-                            <a href="LINK_TORNEIRA" target="_blank" rel="noopener noreferrer" class="gift-card__button" aria-label="Presentear com Torneira com Filtro">Presentear</a>
-                        </div>
-                    </article>
-                </li>
-
-                <li class="gift-grid__item">
-                    <article class="gift-card">
-                        <div class="gift-card__media">
-                            <img src="images/parafusadeira.jpg" alt="Parafusadeira" loading="lazy" decoding="async">
-                        </div>
-                        <div class="gift-card__body">
-                            <h3 class="gift-card__title">Parafusadeira</h3>
-                            <p class="gift-card__price"><data value="450.00">R$ 450,00</data></p>
-                            <a href="LINK_PARAFUSADEIRA" target="_blank" rel="noopener noreferrer" class="gift-card__button" aria-label="Presentear com Parafusadeira">Presentear</a>
-                        </div>
-                    </article>
-                </li>
-            </ul>
-        </section>
-
-        <section class="honeymoon" aria-labelledby="honeymoon-title">
-            <header class="section-header">
-                <h2 class="section-title" id="honeymoon-title">✈️ Lua de Mel</h2>
-                <p class="section-description">
+</div>
+</header>
+<figure class="couple-photo">
+<img alt="Arthur e Ana" decoding="async" fetchpriority="high" src="images/casal.jpg"/>
+</figure>
+<main class="container">
+<section aria-labelledby="gift-section-title" class="gift-section">
+<header class="section-header">
+<h2 class="section-title" id="gift-section-title">Lista de Presentes</h2>
+<p class="section-description">Escolha a forma de pagamento que for mais conveniente para você.</p>
+</header>
+<ul aria-label="Presentes para o novo lar" class="gift-grid">
+<li class="gift-grid__item">
+<article class="gift-card">
+<div class="gift-card__media">
+<img alt="Jogo de facas" decoding="async" loading="lazy" src="images/facas.jpg"/>
+</div>
+<div class="gift-card__body">
+<h3 class="gift-card__title">Jogo de Facas</h3>
+<p class="gift-card__price"><data value="450.00">R$ 450,00</data></p>
+<div class="gift-card__actions"><button aria-label="Pagar Jogo de Facas via Pix sem taxa" class="gift-card__button gift-card__button--pix" data-amount="450.00" data-gift-name="Jogo de Facas" data-pix-open="" type="button">PIX sem taxa</button><a aria-label="Pagar Jogo de Facas com cartão ou boleto" class="gift-card__button gift-card__button--external" href="LINK_FACAS" rel="noopener noreferrer" target="_blank">Cartão ou Boleto</a></div>
+</div>
+</article>
+</li>
+<li class="gift-grid__item">
+<article class="gift-card">
+<div class="gift-card__media">
+<img alt="Assadeira de vidro" decoding="async" loading="lazy" src="images/assadeira.jpg"/>
+</div>
+<div class="gift-card__body">
+<h3 class="gift-card__title">Assadeira de Vidro</h3>
+<p class="gift-card__price"><data value="450.00">R$ 450,00</data></p>
+<div class="gift-card__actions"><button aria-label="Pagar Assadeira de Vidro via Pix sem taxa" class="gift-card__button gift-card__button--pix" data-amount="450.00" data-gift-name="Assadeira de Vidro" data-pix-open="" type="button">PIX sem taxa</button><a aria-label="Pagar Assadeira de Vidro com cartão ou boleto" class="gift-card__button gift-card__button--external" href="LINK_ASSADEIRA" rel="noopener noreferrer" target="_blank">Cartão ou Boleto</a></div>
+</div>
+</article>
+</li>
+<li class="gift-grid__item">
+<article class="gift-card">
+<div class="gift-card__media">
+<img alt="Cesto de roupa" decoding="async" loading="lazy" src="images/cesto.jpg"/>
+</div>
+<div class="gift-card__body">
+<h3 class="gift-card__title">Cesto de Roupa</h3>
+<p class="gift-card__price"><data value="450.00">R$ 450,00</data></p>
+<div class="gift-card__actions"><button aria-label="Pagar Cesto de Roupa via Pix sem taxa" class="gift-card__button gift-card__button--pix" data-amount="450.00" data-gift-name="Cesto de Roupa" data-pix-open="" type="button">PIX sem taxa</button><a aria-label="Pagar Cesto de Roupa com cartão ou boleto" class="gift-card__button gift-card__button--external" href="LINK_CESTO" rel="noopener noreferrer" target="_blank">Cartão ou Boleto</a></div>
+</div>
+</article>
+</li>
+<li class="gift-grid__item">
+<article class="gift-card">
+<div class="gift-card__media">
+<img alt="Jogo de copos" decoding="async" loading="lazy" src="images/copos.jpg"/>
+</div>
+<div class="gift-card__body">
+<h3 class="gift-card__title">Jogo de Copos</h3>
+<p class="gift-card__price"><data value="450.00">R$ 450,00</data></p>
+<div class="gift-card__actions"><button aria-label="Pagar Jogo de Copos via Pix sem taxa" class="gift-card__button gift-card__button--pix" data-amount="450.00" data-gift-name="Jogo de Copos" data-pix-open="" type="button">PIX sem taxa</button><a aria-label="Pagar Jogo de Copos com cartão ou boleto" class="gift-card__button gift-card__button--external" href="LINK_COPOS" rel="noopener noreferrer" target="_blank">Cartão ou Boleto</a></div>
+</div>
+</article>
+</li>
+<li class="gift-grid__item">
+<article class="gift-card">
+<div class="gift-card__media">
+<img alt="Jogo americano" decoding="async" loading="lazy" src="images/jogo-americano.jpg"/>
+</div>
+<div class="gift-card__body">
+<h3 class="gift-card__title">Jogo Americano</h3>
+<p class="gift-card__price"><data value="450.00">R$ 450,00</data></p>
+<div class="gift-card__actions"><button aria-label="Pagar Jogo Americano via Pix sem taxa" class="gift-card__button gift-card__button--pix" data-amount="450.00" data-gift-name="Jogo Americano" data-pix-open="" type="button">PIX sem taxa</button><a aria-label="Pagar Jogo Americano com cartão ou boleto" class="gift-card__button gift-card__button--external" href="LINK_AMERICANO" rel="noopener noreferrer" target="_blank">Cartão ou Boleto</a></div>
+</div>
+</article>
+</li>
+<li class="gift-grid__item">
+<article class="gift-card">
+<div class="gift-card__media">
+<img alt="Boleira de vidro" decoding="async" loading="lazy" src="images/boleira.jpg"/>
+</div>
+<div class="gift-card__body">
+<h3 class="gift-card__title">Boleira de Vidro</h3>
+<p class="gift-card__price"><data value="450.00">R$ 450,00</data></p>
+<div class="gift-card__actions"><button aria-label="Pagar Boleira de Vidro via Pix sem taxa" class="gift-card__button gift-card__button--pix" data-amount="450.00" data-gift-name="Boleira de Vidro" data-pix-open="" type="button">PIX sem taxa</button><a aria-label="Pagar Boleira de Vidro com cartão ou boleto" class="gift-card__button gift-card__button--external" href="LINK_BOLEIRA" rel="noopener noreferrer" target="_blank">Cartão ou Boleto</a></div>
+</div>
+</article>
+</li>
+<li class="gift-grid__item">
+<article class="gift-card">
+<div class="gift-card__media">
+<img alt="Sanduicheira" decoding="async" loading="lazy" src="images/sanduicheira.jpg"/>
+</div>
+<div class="gift-card__body">
+<h3 class="gift-card__title">Sanduicheira</h3>
+<p class="gift-card__price"><data value="450.00">R$ 450,00</data></p>
+<div class="gift-card__actions"><button aria-label="Pagar Sanduicheira via Pix sem taxa" class="gift-card__button gift-card__button--pix" data-amount="450.00" data-gift-name="Sanduicheira" data-pix-open="" type="button">PIX sem taxa</button><a aria-label="Pagar Sanduicheira com cartão ou boleto" class="gift-card__button gift-card__button--external" href="LINK_SANDUICHEIRA" rel="noopener noreferrer" target="_blank">Cartão ou Boleto</a></div>
+</div>
+</article>
+</li>
+<li class="gift-grid__item">
+<article class="gift-card">
+<div class="gift-card__media">
+<img alt="Tábua de passar roupa" decoding="async" loading="lazy" src="images/tabua-passar.jpg"/>
+</div>
+<div class="gift-card__body">
+<h3 class="gift-card__title">Tábua de Passar Roupa</h3>
+<p class="gift-card__price"><data value="450.00">R$ 450,00</data></p>
+<div class="gift-card__actions"><button aria-label="Pagar Tábua de Passar Roupa via Pix sem taxa" class="gift-card__button gift-card__button--pix" data-amount="450.00" data-gift-name="Tábua de Passar Roupa" data-pix-open="" type="button">PIX sem taxa</button><a aria-label="Pagar Tábua de Passar Roupa com cartão ou boleto" class="gift-card__button gift-card__button--external" href="LINK_TABUA" rel="noopener noreferrer" target="_blank">Cartão ou Boleto</a></div>
+</div>
+</article>
+</li>
+<li class="gift-grid__item">
+<article class="gift-card">
+<div class="gift-card__media">
+<img alt="Liquidificador compacto" decoding="async" loading="lazy" src="images/liquidificador.jpg"/>
+</div>
+<div class="gift-card__body">
+<h3 class="gift-card__title">Liquidificador Compacto</h3>
+<p class="gift-card__price"><data value="450.00">R$ 450,00</data></p>
+<div class="gift-card__actions"><button aria-label="Pagar Liquidificador Compacto via Pix sem taxa" class="gift-card__button gift-card__button--pix" data-amount="450.00" data-gift-name="Liquidificador Compacto" data-pix-open="" type="button">PIX sem taxa</button><a aria-label="Pagar Liquidificador Compacto com cartão ou boleto" class="gift-card__button gift-card__button--external" href="LINK_LIQUIDIFICADOR" rel="noopener noreferrer" target="_blank">Cartão ou Boleto</a></div>
+</div>
+</article>
+</li>
+<li class="gift-grid__item">
+<article class="gift-card">
+<div class="gift-card__media">
+<img alt="Cortina" decoding="async" loading="lazy" src="images/cortina.jpg"/>
+</div>
+<div class="gift-card__body">
+<h3 class="gift-card__title">Cortina</h3>
+<p class="gift-card__price"><data value="450.00">R$ 450,00</data></p>
+<div class="gift-card__actions"><button aria-label="Pagar Cortina via Pix sem taxa" class="gift-card__button gift-card__button--pix" data-amount="450.00" data-gift-name="Cortina" data-pix-open="" type="button">PIX sem taxa</button><a aria-label="Pagar Cortina com cartão ou boleto" class="gift-card__button gift-card__button--external" href="LINK_CORTINA" rel="noopener noreferrer" target="_blank">Cartão ou Boleto</a></div>
+</div>
+</article>
+</li>
+<li class="gift-grid__item">
+<article class="gift-card">
+<div class="gift-card__media">
+<img alt="Varão de cortina" decoding="async" loading="lazy" src="images/varao.jpg"/>
+</div>
+<div class="gift-card__body">
+<h3 class="gift-card__title">Varão de Cortina</h3>
+<p class="gift-card__price"><data value="450.00">R$ 450,00</data></p>
+<div class="gift-card__actions"><button aria-label="Pagar Varão de Cortina via Pix sem taxa" class="gift-card__button gift-card__button--pix" data-amount="450.00" data-gift-name="Varão de Cortina" data-pix-open="" type="button">PIX sem taxa</button><a aria-label="Pagar Varão de Cortina com cartão ou boleto" class="gift-card__button gift-card__button--external" href="LINK_VARAO" rel="noopener noreferrer" target="_blank">Cartão ou Boleto</a></div>
+</div>
+</article>
+</li>
+<li class="gift-grid__item">
+<article class="gift-card">
+<div class="gift-card__media">
+<img alt="Estante de canto pequena" decoding="async" loading="lazy" src="images/estante.jpg"/>
+</div>
+<div class="gift-card__body">
+<h3 class="gift-card__title">Estante de Canto Pequena</h3>
+<p class="gift-card__price"><data value="450.00">R$ 450,00</data></p>
+<div class="gift-card__actions"><button aria-label="Pagar Estante de Canto Pequena via Pix sem taxa" class="gift-card__button gift-card__button--pix" data-amount="450.00" data-gift-name="Estante de Canto Pequena" data-pix-open="" type="button">PIX sem taxa</button><a aria-label="Pagar Estante de Canto Pequena com cartão ou boleto" class="gift-card__button gift-card__button--external" href="LINK_ESTANTE" rel="noopener noreferrer" target="_blank">Cartão ou Boleto</a></div>
+</div>
+</article>
+</li>
+<li class="gift-grid__item">
+<article class="gift-card">
+<div class="gift-card__media">
+<img alt="Jogo de pratos" decoding="async" loading="lazy" src="images/pratos.jpg"/>
+</div>
+<div class="gift-card__body">
+<h3 class="gift-card__title">Jogo de Pratos</h3>
+<p class="gift-card__price"><data value="450.00">R$ 450,00</data></p>
+<div class="gift-card__actions"><button aria-label="Pagar Jogo de Pratos via Pix sem taxa" class="gift-card__button gift-card__button--pix" data-amount="450.00" data-gift-name="Jogo de Pratos" data-pix-open="" type="button">PIX sem taxa</button><a aria-label="Pagar Jogo de Pratos com cartão ou boleto" class="gift-card__button gift-card__button--external" href="LINK_PRATOS" rel="noopener noreferrer" target="_blank">Cartão ou Boleto</a></div>
+</div>
+</article>
+</li>
+<li class="gift-grid__item">
+<article class="gift-card">
+<div class="gift-card__media">
+<img alt="Jogo de talheres" decoding="async" loading="lazy" src="images/talheres.jpg"/>
+</div>
+<div class="gift-card__body">
+<h3 class="gift-card__title">Jogo de Talheres</h3>
+<p class="gift-card__price"><data value="450.00">R$ 450,00</data></p>
+<div class="gift-card__actions"><button aria-label="Pagar Jogo de Talheres via Pix sem taxa" class="gift-card__button gift-card__button--pix" data-amount="450.00" data-gift-name="Jogo de Talheres" data-pix-open="" type="button">PIX sem taxa</button><a aria-label="Pagar Jogo de Talheres com cartão ou boleto" class="gift-card__button gift-card__button--external" href="LINK_TALHERES" rel="noopener noreferrer" target="_blank">Cartão ou Boleto</a></div>
+</div>
+</article>
+</li>
+<li class="gift-grid__item">
+<article class="gift-card">
+<div class="gift-card__media">
+<img alt="Jogo de toalhas de banho" decoding="async" loading="lazy" src="images/toalhas.jpg"/>
+</div>
+<div class="gift-card__body">
+<h3 class="gift-card__title">Jogo de Toalhas de Banho</h3>
+<p class="gift-card__price"><data value="450.00">R$ 450,00</data></p>
+<div class="gift-card__actions"><button aria-label="Pagar Jogo de Toalhas de Banho via Pix sem taxa" class="gift-card__button gift-card__button--pix" data-amount="450.00" data-gift-name="Jogo de Toalhas de Banho" data-pix-open="" type="button">PIX sem taxa</button><a aria-label="Pagar Jogo de Toalhas de Banho com cartão ou boleto" class="gift-card__button gift-card__button--external" href="LINK_TOALHAS" rel="noopener noreferrer" target="_blank">Cartão ou Boleto</a></div>
+</div>
+</article>
+</li>
+<li class="gift-grid__item">
+<article class="gift-card">
+<div class="gift-card__media">
+<img alt="Mop giratório" decoding="async" loading="lazy" src="images/mop.jpg"/>
+</div>
+<div class="gift-card__body">
+<h3 class="gift-card__title">Mop Giratório</h3>
+<p class="gift-card__price"><data value="450.00">R$ 450,00</data></p>
+<div class="gift-card__actions"><button aria-label="Pagar Mop Giratório via Pix sem taxa" class="gift-card__button gift-card__button--pix" data-amount="450.00" data-gift-name="Mop Giratório" data-pix-open="" type="button">PIX sem taxa</button><a aria-label="Pagar Mop Giratório com cartão ou boleto" class="gift-card__button gift-card__button--external" href="LINK_MOP" rel="noopener noreferrer" target="_blank">Cartão ou Boleto</a></div>
+</div>
+</article>
+</li>
+<li class="gift-grid__item">
+<article class="gift-card">
+<div class="gift-card__media">
+<img alt="Varal de chão vertical" decoding="async" loading="lazy" src="images/varal.jpg"/>
+</div>
+<div class="gift-card__body">
+<h3 class="gift-card__title">Varal de Chão Vertical</h3>
+<p class="gift-card__price"><data value="450.00">R$ 450,00</data></p>
+<div class="gift-card__actions"><button aria-label="Pagar Varal de Chão Vertical via Pix sem taxa" class="gift-card__button gift-card__button--pix" data-amount="450.00" data-gift-name="Varal de Chão Vertical" data-pix-open="" type="button">PIX sem taxa</button><a aria-label="Pagar Varal de Chão Vertical com cartão ou boleto" class="gift-card__button gift-card__button--external" href="LINK_VARAL" rel="noopener noreferrer" target="_blank">Cartão ou Boleto</a></div>
+</div>
+</article>
+</li>
+<li class="gift-grid__item">
+<article class="gift-card">
+<div class="gift-card__media">
+<img alt="Guarda-roupa" decoding="async" loading="lazy" src="images/guarda-roupa.jpg"/>
+</div>
+<div class="gift-card__body">
+<h3 class="gift-card__title">Guarda-Roupa</h3>
+<p class="gift-card__price"><data value="450.00">R$ 450,00</data></p>
+<div class="gift-card__actions"><button aria-label="Pagar Guarda-Roupa via Pix sem taxa" class="gift-card__button gift-card__button--pix" data-amount="450.00" data-gift-name="Guarda-Roupa" data-pix-open="" type="button">PIX sem taxa</button><a aria-label="Pagar Guarda-Roupa com cartão ou boleto" class="gift-card__button gift-card__button--external" href="LINK_GUARDAROUPA" rel="noopener noreferrer" target="_blank">Cartão ou Boleto</a></div>
+</div>
+</article>
+</li>
+<li class="gift-grid__item">
+<article class="gift-card">
+<div class="gift-card__media">
+<img alt="Air fryer" decoding="async" loading="lazy" src="images/airfryer.jpg"/>
+</div>
+<div class="gift-card__body">
+<h3 class="gift-card__title">Air Fryer</h3>
+<p class="gift-card__price"><data value="450.00">R$ 450,00</data></p>
+<div class="gift-card__actions"><button aria-label="Pagar Air Fryer via Pix sem taxa" class="gift-card__button gift-card__button--pix" data-amount="450.00" data-gift-name="Air Fryer" data-pix-open="" type="button">PIX sem taxa</button><a aria-label="Pagar Air Fryer com cartão ou boleto" class="gift-card__button gift-card__button--external" href="LINK_AIRFRYER" rel="noopener noreferrer" target="_blank">Cartão ou Boleto</a></div>
+</div>
+</article>
+</li>
+<li class="gift-grid__item">
+<article class="gift-card">
+<div class="gift-card__media">
+<img alt="Batedeira" decoding="async" loading="lazy" src="images/batedeira.jpg"/>
+</div>
+<div class="gift-card__body">
+<h3 class="gift-card__title">Batedeira</h3>
+<p class="gift-card__price"><data value="450.00">R$ 450,00</data></p>
+<div class="gift-card__actions"><button aria-label="Pagar Batedeira via Pix sem taxa" class="gift-card__button gift-card__button--pix" data-amount="450.00" data-gift-name="Batedeira" data-pix-open="" type="button">PIX sem taxa</button><a aria-label="Pagar Batedeira com cartão ou boleto" class="gift-card__button gift-card__button--external" href="LINK_BATEDEIRA" rel="noopener noreferrer" target="_blank">Cartão ou Boleto</a></div>
+</div>
+</article>
+</li>
+<li class="gift-grid__item">
+<article class="gift-card">
+<div class="gift-card__media">
+<img alt="Torneira com filtro" decoding="async" loading="lazy" src="images/torneira.jpg"/>
+</div>
+<div class="gift-card__body">
+<h3 class="gift-card__title">Torneira com Filtro</h3>
+<p class="gift-card__price"><data value="450.00">R$ 450,00</data></p>
+<div class="gift-card__actions"><button aria-label="Pagar Torneira com Filtro via Pix sem taxa" class="gift-card__button gift-card__button--pix" data-amount="450.00" data-gift-name="Torneira com Filtro" data-pix-open="" type="button">PIX sem taxa</button><a aria-label="Pagar Torneira com Filtro com cartão ou boleto" class="gift-card__button gift-card__button--external" href="LINK_TORNEIRA" rel="noopener noreferrer" target="_blank">Cartão ou Boleto</a></div>
+</div>
+</article>
+</li>
+<li class="gift-grid__item">
+<article class="gift-card">
+<div class="gift-card__media">
+<img alt="Parafusadeira" decoding="async" loading="lazy" src="images/parafusadeira.jpg"/>
+</div>
+<div class="gift-card__body">
+<h3 class="gift-card__title">Parafusadeira</h3>
+<p class="gift-card__price"><data value="450.00">R$ 450,00</data></p>
+<div class="gift-card__actions"><button aria-label="Pagar Parafusadeira via Pix sem taxa" class="gift-card__button gift-card__button--pix" data-amount="450.00" data-gift-name="Parafusadeira" data-pix-open="" type="button">PIX sem taxa</button><a aria-label="Pagar Parafusadeira com cartão ou boleto" class="gift-card__button gift-card__button--external" href="LINK_PARAFUSADEIRA" rel="noopener noreferrer" target="_blank">Cartão ou Boleto</a></div>
+</div>
+</article>
+</li>
+</ul>
+</section>
+<section aria-labelledby="honeymoon-title" class="honeymoon">
+<header class="section-header">
+<h2 class="section-title" id="honeymoon-title">✈️ Lua de Mel</h2>
+<p class="section-description">
                     Caso prefira, você também pode contribuir com nossa lua de mel.
                 </p>
-            </header>
+</header>
+<ul aria-label="Contribuições para a lua de mel" class="gift-grid">
+<li class="gift-grid__item">
+<article class="gift-card contribution-card">
+<div class="gift-card__body">
+<h3 class="gift-card__title">Contribuição Lua de Mel</h3>
+<p class="gift-card__price"><data value="50.00">R$ 50,00</data></p>
+<div class="gift-card__actions"><button aria-label="Pagar Contribuição Lua de Mel via Pix sem taxa" class="gift-card__button gift-card__button--pix" data-amount="50.00" data-gift-name="Contribuição Lua de Mel" data-pix-open="" type="button">PIX sem taxa</button><a aria-label="Pagar Contribuição Lua de Mel com cartão ou boleto" class="gift-card__button gift-card__button--external" href="LINK_LUA_MEL_50" rel="noopener noreferrer" target="_blank">Cartão ou Boleto</a></div>
+</div>
+</article>
+</li>
+<li class="gift-grid__item">
+<article class="gift-card contribution-card">
+<div class="gift-card__body">
+<h3 class="gift-card__title">Contribuição Lua de Mel</h3>
+<p class="gift-card__price"><data value="100.00">R$ 100,00</data></p>
+<div class="gift-card__actions"><button aria-label="Pagar Contribuição Lua de Mel via Pix sem taxa" class="gift-card__button gift-card__button--pix" data-amount="100.00" data-gift-name="Contribuição Lua de Mel" data-pix-open="" type="button">PIX sem taxa</button><a aria-label="Pagar Contribuição Lua de Mel com cartão ou boleto" class="gift-card__button gift-card__button--external" href="LINK_LUA_MEL_100" rel="noopener noreferrer" target="_blank">Cartão ou Boleto</a></div>
+</div>
+</article>
+</li>
+<li class="gift-grid__item">
+<article class="gift-card contribution-card">
+<div class="gift-card__body">
+<h3 class="gift-card__title">Contribuição Lua de Mel</h3>
+<p class="gift-card__price"><data value="200.00">R$ 200,00</data></p>
+<div class="gift-card__actions"><button aria-label="Pagar Contribuição Lua de Mel via Pix sem taxa" class="gift-card__button gift-card__button--pix" data-amount="200.00" data-gift-name="Contribuição Lua de Mel" data-pix-open="" type="button">PIX sem taxa</button><a aria-label="Pagar Contribuição Lua de Mel com cartão ou boleto" class="gift-card__button gift-card__button--external" href="LINK_LUA_MEL_200" rel="noopener noreferrer" target="_blank">Cartão ou Boleto</a></div>
+</div>
+</article>
+</li>
+<li class="gift-grid__item">
+<article class="gift-card contribution-card">
+<div class="gift-card__body">
+<h3 class="gift-card__title">Contribuição Lua de Mel</h3>
+<p class="gift-card__price"><data value="500.00">R$ 500,00</data></p>
+<div class="gift-card__actions"><button aria-label="Pagar Contribuição Lua de Mel via Pix sem taxa" class="gift-card__button gift-card__button--pix" data-amount="500.00" data-gift-name="Contribuição Lua de Mel" data-pix-open="" type="button">PIX sem taxa</button><a aria-label="Pagar Contribuição Lua de Mel com cartão ou boleto" class="gift-card__button gift-card__button--external" href="LINK_LUA_MEL_500" rel="noopener noreferrer" target="_blank">Cartão ou Boleto</a></div>
+</div>
+</article>
+</li>
+</ul>
+</section>
+</main>
 
-            <ul class="gift-grid" aria-label="Contribuições para a lua de mel">
-                <li class="gift-grid__item">
-                    <article class="gift-card contribution-card">
-                        <div class="gift-card__body">
-                            <h3 class="gift-card__title">Contribuição Lua de Mel</h3>
-                            <p class="gift-card__price"><data value="50.00">R$ 50,00</data></p>
-                            <a href="LINK_LUA_MEL_50" target="_blank" rel="noopener noreferrer" class="gift-card__button" aria-label="Contribuir com R$ 50 para a lua de mel">Contribuir</a>
-                        </div>
-                    </article>
-                </li>
-
-                <li class="gift-grid__item">
-                    <article class="gift-card contribution-card">
-                        <div class="gift-card__body">
-                            <h3 class="gift-card__title">Contribuição Lua de Mel</h3>
-                            <p class="gift-card__price"><data value="100.00">R$ 100,00</data></p>
-                            <a href="LINK_LUA_MEL_100" target="_blank" rel="noopener noreferrer" class="gift-card__button" aria-label="Contribuir com R$ 100 para a lua de mel">Contribuir</a>
-                        </div>
-                    </article>
-                </li>
-
-                <li class="gift-grid__item">
-                    <article class="gift-card contribution-card">
-                        <div class="gift-card__body">
-                            <h3 class="gift-card__title">Contribuição Lua de Mel</h3>
-                            <p class="gift-card__price"><data value="200.00">R$ 200,00</data></p>
-                            <a href="LINK_LUA_MEL_200" target="_blank" rel="noopener noreferrer" class="gift-card__button" aria-label="Contribuir com R$ 200 para a lua de mel">Contribuir</a>
-                        </div>
-                    </article>
-                </li>
-
-                <li class="gift-grid__item">
-                    <article class="gift-card contribution-card">
-                        <div class="gift-card__body">
-                            <h3 class="gift-card__title">Contribuição Lua de Mel</h3>
-                            <p class="gift-card__price"><data value="500.00">R$ 500,00</data></p>
-                            <a href="LINK_LUA_MEL_500" target="_blank" rel="noopener noreferrer" class="gift-card__button" aria-label="Contribuir com R$ 500 para a lua de mel">Contribuir</a>
-                        </div>
-                    </article>
-                </li>
-            </ul>
-        </section>
-    </main>
-
-    <footer class="site-footer">
-        <h2 class="site-footer__title">❤️ Arthur &amp; Ana ❤️</h2>
-        <p class="site-footer__message">
+<dialog aria-describedby="pix-modal-description" aria-labelledby="pix-modal-title" class="pix-modal" id="pix-modal">
+<section aria-label="Detalhes do pagamento Pix" class="pix-modal__panel">
+<header class="pix-modal__header">
+<div>
+<p class="pix-modal__eyebrow">Arthur &amp; Ana</p>
+<h2 class="pix-modal__title" id="pix-modal-title">Pagamento via PIX</h2>
+</div>
+<button aria-label="Fechar janela de pagamento" class="pix-modal__close" data-pix-close="" type="button">
+<span aria-hidden="true">×</span>
+</button>
+</header>
+<p class="pix-modal__description" id="pix-modal-description">
+            Escaneie o QR Code com o aplicativo do seu banco ou copie o código Pix.
+        </p>
+<section aria-label="Resumo do presente" class="pix-modal__summary">
+<h3 class="pix-modal__gift-name" id="pix-gift-name">Presente escolhido</h3>
+<dl class="pix-modal__details">
+<div>
+<dt>Recebedor</dt>
+<dd id="pix-receiver-name">Nome do recebedor</dd>
+</div>
+<div>
+<dt>Valor</dt>
+<dd class="pix-modal__amount" id="pix-gift-amount">R$ 0,00</dd>
+</div>
+</dl>
+</section>
+<section aria-label="QR Code Pix" class="pix-modal__qr-section">
+<div class="pix-modal__qr-frame" id="pix-qr-container">
+<div class="pix-modal__qr-placeholder" id="pix-qr-placeholder">
+                    O QR Code aparecerá aqui quando os dados reais do Pix estiverem configurados.
+                </div>
+</div>
+<p class="pix-modal__qr-caption">Aponte a câmera do aplicativo do seu banco para o código.</p>
+</section>
+<div class="pix-modal__code-section">
+<label class="pix-modal__label" for="pix-code">Código PIX Copia e Cola</label>
+<textarea aria-describedby="pix-code-help" class="pix-modal__code" id="pix-code" placeholder="O código Pix será exibido após configurar a chave de recebimento." readonly="" rows="4" spellcheck="false" wrap="soft"></textarea>
+<p class="pix-modal__help" id="pix-code-help">O código é específico para este presente e para o valor indicado.</p>
+</div>
+<p aria-live="polite" class="pix-modal__config-notice" id="pix-config-notice" role="status">
+            O recebimento via Pix ainda não foi configurado.
+        </p>
+<button class="pix-modal__copy" disabled="" id="pix-copy-button" type="button">Copiar código PIX</button>
+<p aria-live="polite" class="pix-modal__copy-status" id="pix-copy-status" role="status"></p>
+<button class="pix-modal__done" data-pix-close="" type="button">Fechar</button>
+</section>
+</dialog>
+<footer class="site-footer">
+<h2 class="site-footer__title">❤️ Arthur &amp; Ana ❤️</h2>
+<p class="site-footer__message">
             Obrigado por fazer parte deste momento tão especial em nossas vidas.
         </p>
-    </footer>
-</body>
+</footer>
+<script>/*
+ * QR Code Model 2 encoder, byte mode, error correction level M.
+ * This compact implementation adapts algorithmic portions of the QR Code
+ * generator by Project Nayuki (MIT License):
+ * https://www.nayuki.io/page/qr-code-generator-library
+ *
+ * Copyright (c) Project Nayuki.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in all
+ * copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ * SOFTWARE.
+ */
+const QrPix = (() => {
+  const ECC_PER_BLOCK_M = [-1,10,16,26,18,24,16,18,22,22,26,30,22,22,24,24,28,28,26,26,26,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28];
+  const NUM_BLOCKS_M = [-1,1,1,1,2,2,4,4,4,5,5,5,8,9,9,10,10,11,13,14,16,17,17,18,20,21,23,25,26,28,29,31,33,35,37,38,40,43,45,47,49];
+
+  function appendBits(value, length, out) {
+    for (let i = length - 1; i >= 0; i--) out.push((value >>> i) & 1);
+  }
+  function rawDataModules(version) {
+    let result = (16 * version + 128) * version + 64;
+    if (version >= 2) {
+      const numAlign = Math.floor(version / 7) + 2;
+      result -= (25 * numAlign - 10) * numAlign - 55;
+      if (version >= 7) result -= 36;
+    }
+    return result;
+  }
+  function dataCodewords(version) {
+    const rawCodewords = Math.floor(rawDataModules(version) / 8);
+    return rawCodewords - ECC_PER_BLOCK_M[version] * NUM_BLOCKS_M[version];
+  }
+  function gfMultiply(x, y) {
+    let z = 0;
+    for (let i = 7; i >= 0; i--) {
+      z = (z << 1) ^ ((z >>> 7) * 0x11D);
+      z ^= ((y >>> i) & 1) * x;
+    }
+    return z;
+  }
+  function rsDivisor(degree) {
+    const result = new Array(degree).fill(0);
+    result[degree - 1] = 1;
+    let root = 1;
+    for (let i = 0; i < degree; i++) {
+      for (let j = 0; j < result.length; j++) {
+        result[j] = gfMultiply(result[j], root);
+        if (j + 1 < result.length) result[j] ^= result[j + 1];
+      }
+      root = gfMultiply(root, 2);
+    }
+    return result;
+  }
+  function rsRemainder(data, divisor) {
+    const result = new Array(divisor.length).fill(0);
+    for (const byte of data) {
+      const factor = byte ^ result.shift();
+      result.push(0);
+      for (let i = 0; i < divisor.length; i++) result[i] ^= gfMultiply(divisor[i], factor);
+    }
+    return result;
+  }
+  function addEccAndInterleave(data, version) {
+    const numBlocks = NUM_BLOCKS_M[version];
+    const eccLen = ECC_PER_BLOCK_M[version];
+    const rawCodewords = Math.floor(rawDataModules(version) / 8);
+    const numShortBlocks = numBlocks - (rawCodewords % numBlocks);
+    const shortBlockLen = Math.floor(rawCodewords / numBlocks);
+    const divisor = rsDivisor(eccLen);
+    const blocks = [];
+    let offset = 0;
+    for (let i = 0; i < numBlocks; i++) {
+      const dataLen = shortBlockLen - eccLen + (i < numShortBlocks ? 0 : 1);
+      const blockData = data.slice(offset, offset + dataLen);
+      offset += dataLen;
+      const ecc = rsRemainder(blockData, divisor);
+      if (i < numShortBlocks) blockData.push(0);
+      blocks.push(blockData.concat(ecc));
+    }
+    const result = [];
+    for (let i = 0; i < blocks[0].length; i++) {
+      for (let j = 0; j < blocks.length; j++) {
+        if (i !== shortBlockLen - eccLen || j >= numShortBlocks) result.push(blocks[j][i]);
+      }
+    }
+    return result;
+  }
+  function makeDataCodewords(bytes, version) {
+    const capacityBits = dataCodewords(version) * 8;
+    const bits = [];
+    appendBits(0x4, 4, bits); // Byte mode
+    appendBits(bytes.length, version <= 9 ? 8 : 16, bits);
+    for (const byte of bytes) appendBits(byte, 8, bits);
+    if (bits.length > capacityBits) throw new Error('Código Pix muito longo para gerar o QR Code.');
+    appendBits(0, Math.min(4, capacityBits - bits.length), bits);
+    while (bits.length % 8 !== 0) bits.push(0);
+    const data = [];
+    for (let i = 0; i < bits.length; i += 8) {
+      let value = 0;
+      for (let j = 0; j < 8; j++) value = (value << 1) | bits[i + j];
+      data.push(value);
+    }
+    for (let pad = 0xEC; data.length < capacityBits / 8; pad ^= 0xEC ^ 0x11) data.push(pad);
+    return data;
+  }
+  function makeMatrix(bytes) {
+    let version = 1;
+    for (; version <= 40; version++) {
+      const countBits = version <= 9 ? 8 : 16;
+      const required = 4 + countBits + bytes.length * 8;
+      if (bytes.length < (1 << countBits) && required <= dataCodewords(version) * 8) break;
+    }
+    if (version > 40) throw new Error('O conteúdo Pix excede o limite de tamanho do QR Code.');
+    const size = version * 4 + 17;
+    const modules = Array.from({ length: size }, () => new Array(size).fill(false));
+    const isFunction = Array.from({ length: size }, () => new Array(size).fill(false));
+    const setFunction = (x, y, dark) => { modules[y][x] = !!dark; isFunction[y][x] = true; };
+
+    // Timing patterns
+    for (let i = 0; i < size; i++) {
+      setFunction(6, i, i % 2 === 0);
+      setFunction(i, 6, i % 2 === 0);
+    }
+    // Finder patterns and separators
+    const drawFinder = (cx, cy) => {
+      for (let dy = -4; dy <= 4; dy++) {
+        for (let dx = -4; dx <= 4; dx++) {
+          const x = cx + dx, y = cy + dy;
+          if (x >= 0 && x < size && y >= 0 && y < size) {
+            const distance = Math.max(Math.abs(dx), Math.abs(dy));
+            setFunction(x, y, distance !== 2 && distance !== 4);
+          }
+        }
+      }
+    };
+    drawFinder(3, 3);
+    drawFinder(size - 4, 3);
+    drawFinder(3, size - 4);
+
+    // Alignment patterns
+    let alignPositions = [];
+    if (version > 1) {
+      const count = Math.floor(version / 7) + 2;
+      const step = Math.floor((version * 8 + count * 3 + 5) / (count * 4 - 4)) * 2;
+      alignPositions = [6];
+      for (let pos = size - 7; alignPositions.length < count; pos -= step) alignPositions.splice(1, 0, pos);
+    }
+    for (let i = 0; i < alignPositions.length; i++) {
+      for (let j = 0; j < alignPositions.length; j++) {
+        if ((i === 0 && j === 0) || (i === 0 && j === alignPositions.length - 1) || (i === alignPositions.length - 1 && j === 0)) continue;
+        const cx = alignPositions[i], cy = alignPositions[j];
+        for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) {
+          setFunction(cx + dx, cy + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1);
+        }
+      }
+    }
+
+    const drawFormatBits = (mask) => {
+      // Error-correction level M has format bits 00.
+      const data = mask;
+      let rem = data;
+      for (let i = 0; i < 10; i++) rem = (rem << 1) ^ ((rem >>> 9) * 0x537);
+      const bits = ((data << 10) | rem) ^ 0x5412;
+      const getBit = (v, i) => ((v >>> i) & 1) !== 0;
+      for (let i = 0; i <= 5; i++) setFunction(8, i, getBit(bits, i));
+      setFunction(8, 7, getBit(bits, 6));
+      setFunction(8, 8, getBit(bits, 7));
+      setFunction(7, 8, getBit(bits, 8));
+      for (let i = 9; i < 15; i++) setFunction(14 - i, 8, getBit(bits, i));
+      for (let i = 0; i < 8; i++) setFunction(size - 1 - i, 8, getBit(bits, i));
+      for (let i = 8; i < 15; i++) setFunction(8, size - 15 + i, getBit(bits, i));
+      setFunction(8, size - 8, true);
+    };
+    const drawVersion = () => {
+      if (version < 7) return;
+      let rem = version;
+      for (let i = 0; i < 12; i++) rem = (rem << 1) ^ ((rem >>> 11) * 0x1F25);
+      const bits = (version << 12) | rem;
+      for (let i = 0; i < 18; i++) {
+        const dark = ((bits >>> i) & 1) !== 0;
+        const a = size - 11 + (i % 3);
+        const b = Math.floor(i / 3);
+        setFunction(a, b, dark);
+        setFunction(b, a, dark);
+      }
+    };
+
+    drawFormatBits(0);
+    drawVersion();
+    const allCodewords = addEccAndInterleave(makeDataCodewords(bytes, version), version);
+
+    // Place data bits in the standard two-column zigzag pattern.
+    let bitIndex = 0;
+    for (let right = size - 1; right >= 1; right -= 2) {
+      if (right === 6) right = 5;
+      for (let vert = 0; vert < size; vert++) {
+        for (let j = 0; j < 2; j++) {
+          const x = right - j;
+          const upward = ((right + 1) & 2) === 0;
+          const y = upward ? size - 1 - vert : vert;
+          if (!isFunction[y][x] && bitIndex < allCodewords.length * 8) {
+            modules[y][x] = ((allCodewords[bitIndex >>> 3] >>> (7 - (bitIndex & 7))) & 1) !== 0;
+            bitIndex++;
+          }
+        }
+      }
+    }
+
+    // Mask 0 is a standards-compliant QR mask pattern.
+    for (let y = 0; y < size; y++) {
+      for (let x = 0; x < size; x++) {
+        if (!isFunction[y][x] && (x + y) % 2 === 0) modules[y][x] = !modules[y][x];
+      }
+    }
+    drawFormatBits(0);
+    return modules;
+  }
+  function toSvg(text) {
+    const bytes = Array.from(new TextEncoder().encode(text));
+    const matrix = makeMatrix(bytes);
+    const size = matrix.length;
+    const quiet = 4;
+    const path = [];
+    for (let y = 0; y < size; y++) {
+      for (let x = 0; x < size; x++) {
+        if (matrix[y][x]) path.push(`M${x + quiet},${y + quiet}h1v1h-1z`);
+      }
+    }
+    const full = size + quiet * 2;
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${full} ${full}" role="img" aria-label="QR Code Pix" shape-rendering="crispEdges"><rect width="${full}" height="${full}" fill="#fff"/><path d="${path.join('')}" fill="#111"/></svg>`;
+  }
+  return { toSvg };
+})();
+
+
+/* Dados de recebimento. Valores não informados no HTML original são mantidos como campos de configuração. */
+const PIX_CONFIG = Object.freeze({
+    key: "INSIRA_SUA_CHAVE_PIX",
+    receiverName: "NOME DO RECEBEDOR",
+    merchantCity: "SUA CIDADE"
+});
+
+(() => {
+    "use strict";
+
+    const dialog = document.getElementById("pix-modal");
+    const modalPanel = dialog?.querySelector(".pix-modal__panel");
+    const giftNameElement = document.getElementById("pix-gift-name");
+    const receiverElement = document.getElementById("pix-receiver-name");
+    const amountElement = document.getElementById("pix-gift-amount");
+    const qrContainer = document.getElementById("pix-qr-container");
+    const pixCodeField = document.getElementById("pix-code");
+    const copyButton = document.getElementById("pix-copy-button");
+    const copyStatus = document.getElementById("pix-copy-status");
+    const configNotice = document.getElementById("pix-config-notice");
+    const closeButton = dialog?.querySelector(".pix-modal__close");
+
+    if (!dialog || !modalPanel || !giftNameElement || !pixCodeField || !copyButton) return;
+
+    let returnFocusElement = null;
+    let closeTimer = null;
+    let isClosing = false;
+    let currentPixCode = "";
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    const money = new Intl.NumberFormat("pt-BR", {
+        style: "currency",
+        currency: "BRL"
+    });
+
+    function isPixConfigured() {
+        const key = String(PIX_CONFIG.key || "").trim();
+        const receiver = String(PIX_CONFIG.receiverName || "").trim();
+        const city = String(PIX_CONFIG.merchantCity || "").trim();
+        return Boolean(
+            key && receiver && city &&
+            !/INSIRA_SUA_CHAVE_PIX|CHAVE_PIX_AQUI/i.test(key) &&
+            !/NOME DO RECEBEDOR|NOME_AQUI/i.test(receiver) &&
+            !/SUA CIDADE|CIDADE_AQUI/i.test(city)
+        );
+    }
+
+    function normalizePixField(value, maxLength, fieldLabel) {
+        const normalized = String(value)
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .replace(/[^A-Za-z0-9 ]/g, " ")
+            .replace(/\s+/g, " ")
+            .trim()
+            .toUpperCase();
+        if (!normalized || normalized.length > maxLength) {
+            throw new Error(`${fieldLabel} deve ter entre 1 e ${maxLength} caracteres.`);
+        }
+        return normalized;
+    }
+
+    function tlv(id, value) {
+        const text = String(value);
+        const length = new TextEncoder().encode(text).length;
+        if (length > 99) throw new Error("Um campo do código Pix excedeu o tamanho permitido.");
+        return id + String(length).padStart(2, "0") + text;
+    }
+
+    function crc16Ccitt(text) {
+        let crc = 0xFFFF;
+        for (let i = 0; i < text.length; i++) {
+            crc ^= text.charCodeAt(i) << 8;
+            for (let bit = 0; bit < 8; bit++) {
+                crc = (crc & 0x8000)
+                    ? ((crc << 1) ^ 0x1021) & 0xFFFF
+                    : (crc << 1) & 0xFFFF;
+            }
+        }
+        return crc.toString(16).toUpperCase().padStart(4, "0");
+    }
+
+    function createPixPayload(amount, transactionId) {
+        if (!isPixConfigured()) {
+            throw new Error("O recebimento via Pix ainda não foi configurado com a chave e os dados reais do recebedor.");
+        }
+
+        const key = String(PIX_CONFIG.key).trim();
+        if (key.length > 77) throw new Error("A chave Pix informada excede o tamanho permitido.");
+
+        const receiverName = normalizePixField(PIX_CONFIG.receiverName, 25, "O nome do recebedor");
+        const merchantCity = normalizePixField(PIX_CONFIG.merchantCity, 15, "A cidade do recebedor");
+        const formattedAmount = Number(amount).toFixed(2);
+        if (!Number.isFinite(Number(formattedAmount)) || Number(formattedAmount) <= 0) {
+            throw new Error("O valor deste presente não é válido para pagamento Pix.");
+        }
+
+        const txid = String(transactionId || "PRESENTE")
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .replace(/[^A-Za-z0-9]/g, "")
+            .toUpperCase()
+            .slice(0, 25) || "PRESENTE";
+
+        const merchantAccount = tlv("00", "br.gov.bcb.pix") + tlv("01", key);
+        let payload = "000201" +
+            tlv("26", merchantAccount) +
+            tlv("52", "0000") +
+            tlv("53", "986") +
+            tlv("54", formattedAmount) +
+            tlv("58", "BR") +
+            tlv("59", receiverName) +
+            tlv("60", merchantCity) +
+            tlv("62", tlv("05", txid)) +
+            "6304";
+
+        payload += crc16Ccitt(payload);
+        return payload;
+    }
+
+    function setQrPlaceholder(message) {
+        qrContainer.replaceChildren();
+        const placeholder = document.createElement("div");
+        placeholder.className = "pix-modal__qr-placeholder";
+        placeholder.textContent = message;
+        qrContainer.appendChild(placeholder);
+    }
+
+    function setCopyStatus(message, isError = false) {
+        copyStatus.textContent = message;
+        copyStatus.classList.toggle("is-error", isError);
+    }
+
+    function openPixModal(trigger) {
+        if (dialog.open) return;
+        returnFocusElement = trigger;
+        isClosing = false;
+        clearTimeout(closeTimer);
+        dialog.classList.remove("is-closing");
+
+        const giftName = trigger.dataset.giftName || "Presente";
+        const amount = Number(trigger.dataset.amount);
+        const txid = trigger.dataset.txid || giftName;
+
+        giftNameElement.textContent = giftName;
+        receiverElement.textContent = PIX_CONFIG.receiverName || "Nome do recebedor não configurado";
+        amountElement.textContent = Number.isFinite(amount) ? money.format(amount) : "Valor não informado";
+        pixCodeField.value = "";
+        currentPixCode = "";
+        copyButton.disabled = true;
+        setCopyStatus("");
+
+        try {
+            const payload = createPixPayload(amount, txid);
+            const qrSvg = QrPix.toSvg(payload);
+            qrContainer.innerHTML = qrSvg;
+            pixCodeField.value = payload;
+            currentPixCode = payload;
+            copyButton.disabled = false;
+            configNotice.hidden = true;
+        } catch (error) {
+            setQrPlaceholder("QR Code indisponível até que os dados reais de recebimento Pix sejam configurados.");
+            configNotice.textContent = error.message;
+            configNotice.hidden = false;
+        }
+
+        modalPanel.scrollTop = 0;
+        dialog.showModal();
+        requestAnimationFrame(() => closeButton?.focus());
+    }
+
+    function closePixModal() {
+        if (!dialog.open || isClosing) return;
+        isClosing = true;
+        dialog.classList.add("is-closing");
+        clearTimeout(closeTimer);
+
+        if (reducedMotion.matches) {
+            dialog.close();
+            return;
+        }
+
+        /* A animação fecha o diálogo ao terminar; o timeout é apenas uma proteção. */
+        closeTimer = window.setTimeout(() => {
+            if (dialog.open) dialog.close();
+        }, 520);
+    }
+
+    async function copyPixCode() {
+        if (!currentPixCode) return;
+        try {
+            if (navigator.clipboard && window.isSecureContext) {
+                await navigator.clipboard.writeText(currentPixCode);
+            } else {
+                pixCodeField.focus();
+                pixCodeField.select();
+                pixCodeField.setSelectionRange(0, pixCodeField.value.length);
+                const copied = document.execCommand("copy");
+                if (!copied) throw new Error("Não foi possível copiar automaticamente.");
+            }
+            setCopyStatus("✓ Código Pix copiado com sucesso!");
+        } catch (error) {
+            setCopyStatus("Não foi possível copiar automaticamente. Selecione e copie o código acima.", true);
+            pixCodeField.focus();
+            pixCodeField.select();
+        }
+    }
+
+    document.addEventListener("click", (event) => {
+        const trigger = event.target.closest("[data-pix-open]");
+        if (trigger) openPixModal(trigger);
+
+        const closeTrigger = event.target.closest("[data-pix-close]");
+        if (closeTrigger && dialog.open) closePixModal();
+    });
+
+    dialog.addEventListener("click", (event) => {
+        if (event.target === dialog) {
+            closePixModal();
+            return;
+        }
+        const rect = modalPanel.getBoundingClientRect();
+        const outsidePanel = event.clientX < rect.left || event.clientX > rect.right ||
+            event.clientY < rect.top || event.clientY > rect.bottom;
+        if (outsidePanel) closePixModal();
+    });
+
+    dialog.addEventListener("cancel", (event) => {
+        event.preventDefault();
+        closePixModal();
+    });
+
+    dialog.addEventListener("animationend", (event) => {
+        if (event.target !== dialog || !isClosing) return;
+        if (event.animationName === "pix-modal-out" || event.animationName === "pix-modal-mobile-out") {
+            clearTimeout(closeTimer);
+            if (dialog.open) dialog.close();
+        }
+    });
+
+    dialog.addEventListener("close", () => {
+        clearTimeout(closeTimer);
+        dialog.classList.remove("is-closing");
+        isClosing = false;
+        if (returnFocusElement && document.contains(returnFocusElement)) {
+            returnFocusElement.focus({ preventScroll: true });
+        }
+    });
+
+    copyButton.addEventListener("click", copyPixCode);
+})();
+</script></body>
 </html>
