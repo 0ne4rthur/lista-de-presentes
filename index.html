@@ -324,6 +324,14 @@
             text-wrap: pretty;
         }
 
+        /* Em computadores, a arte floral ocupa toda a área visível da tela. */
+        @media (min-width: 1024px) {
+            body {
+                background-size: cover;
+                background-position: left top;
+            }
+        }
+
         @media (hover: hover) and (pointer: fine) {
             .gift-card {
                 transition: transform 0.3s ease, box-shadow 0.3s ease;
