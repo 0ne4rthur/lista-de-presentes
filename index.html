@@ -1219,6 +1219,114 @@
                 transform: translate3d(0, 0, 0) scale(1);
             }
         }
+
+        /* desktop-hover-polish: suaviza entrada e saída do cursor em toda a interface */
+        @media (min-width: 761px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+            html.desktop-motion .gift-card,
+            .gift-card {
+                transition:
+                    transform 680ms cubic-bezier(0.22, 1, 0.36, 1),
+                    box-shadow 680ms cubic-bezier(0.22, 1, 0.36, 1),
+                    border-color 560ms cubic-bezier(0.22, 1, 0.36, 1),
+                    background-color 560ms cubic-bezier(0.22, 1, 0.36, 1);
+                backface-visibility: hidden;
+            }
+
+            html.desktop-motion .gift-card.is-visible:hover,
+            .gift-card:hover {
+                transform: translate3d(0, -7px, 0) scale(1.006);
+                box-shadow: 0 1.25rem 2.8rem rgb(0 0 0 / 13%);
+                border-color: #d2d2d2;
+            }
+
+            html.desktop-motion .gift-card__media img,
+            .gift-card__media img {
+                transition:
+                    transform 920ms cubic-bezier(0.22, 1, 0.36, 1),
+                    filter 920ms cubic-bezier(0.22, 1, 0.36, 1);
+                transform: scale(1);
+                transform-origin: center;
+                will-change: transform;
+            }
+
+            .gift-card:hover .gift-card__media img {
+                transform: scale(1.055);
+                filter: saturate(1.04) contrast(1.015);
+            }
+
+            html.desktop-motion .gift-card__button,
+            .gift-card__button {
+                transition:
+                    transform 520ms cubic-bezier(0.22, 1, 0.36, 1),
+                    box-shadow 520ms cubic-bezier(0.22, 1, 0.36, 1),
+                    background-color 520ms cubic-bezier(0.22, 1, 0.36, 1),
+                    background-position 700ms cubic-bezier(0.22, 1, 0.36, 1),
+                    border-color 520ms cubic-bezier(0.22, 1, 0.36, 1),
+                    color 520ms cubic-bezier(0.22, 1, 0.36, 1),
+                    filter 520ms cubic-bezier(0.22, 1, 0.36, 1);
+                transform: translate3d(0, 0, 0);
+                backface-visibility: hidden;
+            }
+
+            .gift-card__button:hover {
+                transform: translate3d(0, -2px, 0);
+                box-shadow: 0 0.65rem 1.4rem rgb(0 0 0 / 14%);
+            }
+
+            .gift-card__button--pix {
+                background-size: 180% 180%;
+                background-position: 0% 50%;
+            }
+
+            .gift-card__button--pix:hover {
+                background-position: 100% 50%;
+                filter: brightness(1.13);
+            }
+
+            .gift-card__button--external:hover {
+                border-color: #bdbdbd;
+                background-color: #f5f5f5;
+                color: #111111;
+            }
+
+            .couple-photo img {
+                transition:
+                    transform 900ms cubic-bezier(0.22, 1, 0.36, 1),
+                    box-shadow 760ms cubic-bezier(0.22, 1, 0.36, 1),
+                    filter 760ms cubic-bezier(0.22, 1, 0.36, 1);
+                transform: scale(1);
+            }
+
+            .couple-photo:hover img {
+                transform: scale(1.008);
+                box-shadow: 0 1.1rem 2.8rem rgb(0 0 0 / 19%);
+                filter: saturate(1.035);
+            }
+
+            .pix-modal__close,
+            .pix-modal__copy,
+            .pix-modal__done {
+                transition:
+                    transform 520ms cubic-bezier(0.22, 1, 0.36, 1),
+                    box-shadow 520ms cubic-bezier(0.22, 1, 0.36, 1),
+                    background-color 520ms cubic-bezier(0.22, 1, 0.36, 1),
+                    border-color 520ms cubic-bezier(0.22, 1, 0.36, 1),
+                    color 520ms cubic-bezier(0.22, 1, 0.36, 1);
+            }
+
+            .pix-modal__close:hover {
+                transform: rotate(90deg) scale(1.04);
+                background: #171717;
+                border-color: #171717;
+                color: #ffffff;
+            }
+
+            .pix-modal__copy:hover:not(:disabled),
+            .pix-modal__done:hover {
+                transform: translate3d(0, -2px, 0);
+                box-shadow: 0 0.65rem 1.4rem rgb(0 0 0 / 14%);
+            }
+        }
 </style>
 </head>
 <body>
