@@ -63,15 +63,28 @@
             background: #eeeeee;
         }
 
-        body {
-            min-width: 320px;
-            margin: 0;
+        html {
             background-color: var(--color-background);
+        }
+
+        /* Camada fixa independente do conteúdo: a página rola por cima dela. */
+        body::before {
+            position: fixed;
+            z-index: -1;
+            inset: 0;
             background-image: url("../images/floral-background.png");
             background-position: center top;
             background-size: cover;
             background-repeat: no-repeat;
-            background-attachment: fixed;
+            content: "";
+            pointer-events: none;
+        }
+
+        body {
+            position: relative;
+            min-width: 320px;
+            margin: 0;
+            background: transparent;
             color: var(--color-text);
             font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
             font-size: 1rem;
@@ -314,9 +327,9 @@
             text-wrap: pretty;
         }
 
-        /* Em computadores, a arte floral cobre a tela sem mosaico. */
+        /* Em computadores, a camada floral fixa cobre a tela sem mosaico. */
         @media (min-width: 1024px) {
-            body {
+            body::before {
                 background-size: cover;
                 background-position: center top;
                 background-repeat: no-repeat;
@@ -343,11 +356,10 @@
         }
 
         @media (max-width: 600px) {
-            body {
+            body::before {
                 background-size: 100% auto;
                 background-position: center top;
                 background-repeat: repeat-y;
-                background-attachment: fixed;
             }
 
             .hero__title {
