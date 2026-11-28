@@ -1,0 +1,545 @@
+/* Revelação progressiva do conteúdo em computadores, tablets e celulares. */
+(() => {
+    "use strict";
+
+    const root = document.documentElement;
+    const desktopPointer = window.matchMedia("(min-width: 761px) and (hover: hover) and (pointer: fine)");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    if (reducedMotion.matches || !("IntersectionObserver" in window) ||
+        !root.classList.contains("page-reveal-ready")) {
+        return;
+    }
+
+    if (desktopPointer.matches) {
+        root.classList.add("desktop-motion");
+    }
+
+    const observer = new IntersectionObserver((entries, activeObserver) => {
+        entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add("is-visible");
+            activeObserver.unobserve(entry.target);
+        });
+    }, {
+        root: null,
+        rootMargin: "0px 0px -7% 0px",
+        threshold: 0.06
+    });
+
+    let itemIndex = 0;
+    document.querySelectorAll(".section-header, .gift-card, .site-footer").forEach((element) => {
+        const isCard = element.classList.contains("gift-card");
+        const delay = desktopPointer.matches
+            ? (itemIndex % 4) * 70
+            : (itemIndex % 2) * 35;
+
+        if (isCard) {
+            element.style.setProperty("--reveal-delay", `${delay}ms`);
+            itemIndex += 1;
+        } else {
+            element.style.setProperty("--reveal-delay", "0ms");
+        }
+        observer.observe(element);
+    });
+})();
+
+/*
+ * QR Code Model 2 encoder, byte mode, error correction level M.
+ * This compact implementation adapts algorithmic portions of the QR Code
+ * generator by Project Nayuki (MIT License):
+ * https://www.nayuki.io/page/qr-code-generator-library
+ *
+ * Copyright (c) Project Nayuki.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in all
+ * copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ * SOFTWARE.
+ */
+const QrPix = (() => {
+  const ECC_PER_BLOCK_M = [-1,10,16,26,18,24,16,18,22,22,26,30,22,22,24,24,28,28,26,26,26,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28];
+  const NUM_BLOCKS_M = [-1,1,1,1,2,2,4,4,4,5,5,5,8,9,9,10,10,11,13,14,16,17,17,18,20,21,23,25,26,28,29,31,33,35,37,38,40,43,45,47,49];
+
+  function appendBits(value, length, out) {
+    for (let i = length - 1; i >= 0; i--) out.push((value >>> i) & 1);
+  }
+  function rawDataModules(version) {
+    let result = (16 * version + 128) * version + 64;
+    if (version >= 2) {
+      const numAlign = Math.floor(version / 7) + 2;
+      result -= (25 * numAlign - 10) * numAlign - 55;
+      if (version >= 7) result -= 36;
+    }
+    return result;
+  }
+  function dataCodewords(version) {
+    const rawCodewords = Math.floor(rawDataModules(version) / 8);
+    return rawCodewords - ECC_PER_BLOCK_M[version] * NUM_BLOCKS_M[version];
+  }
+  function gfMultiply(x, y) {
+    let z = 0;
+    for (let i = 7; i >= 0; i--) {
+      z = (z << 1) ^ ((z >>> 7) * 0x11D);
+      z ^= ((y >>> i) & 1) * x;
+    }
+    return z;
+  }
+  function rsDivisor(degree) {
+    const result = new Array(degree).fill(0);
+    result[degree - 1] = 1;
+    let root = 1;
+    for (let i = 0; i < degree; i++) {
+      for (let j = 0; j < result.length; j++) {
+        result[j] = gfMultiply(result[j], root);
+        if (j + 1 < result.length) result[j] ^= result[j + 1];
+      }
+      root = gfMultiply(root, 2);
+    }
+    return result;
+  }
+  function rsRemainder(data, divisor) {
+    const result = new Array(divisor.length).fill(0);
+    for (const byte of data) {
+      const factor = byte ^ result.shift();
+      result.push(0);
+      for (let i = 0; i < divisor.length; i++) result[i] ^= gfMultiply(divisor[i], factor);
+    }
+    return result;
+  }
+  function addEccAndInterleave(data, version) {
+    const numBlocks = NUM_BLOCKS_M[version];
+    const eccLen = ECC_PER_BLOCK_M[version];
+    const rawCodewords = Math.floor(rawDataModules(version) / 8);
+    const numShortBlocks = numBlocks - (rawCodewords % numBlocks);
+    const shortBlockLen = Math.floor(rawCodewords / numBlocks);
+    const divisor = rsDivisor(eccLen);
+    const blocks = [];
+    let offset = 0;
+    for (let i = 0; i < numBlocks; i++) {
+      const dataLen = shortBlockLen - eccLen + (i < numShortBlocks ? 0 : 1);
+      const blockData = data.slice(offset, offset + dataLen);
+      offset += dataLen;
+      const ecc = rsRemainder(blockData, divisor);
+      if (i < numShortBlocks) blockData.push(0);
+      blocks.push(blockData.concat(ecc));
+    }
+    const result = [];
+    for (let i = 0; i < blocks[0].length; i++) {
+      for (let j = 0; j < blocks.length; j++) {
+        if (i !== shortBlockLen - eccLen || j >= numShortBlocks) result.push(blocks[j][i]);
+      }
+    }
+    return result;
+  }
+  function makeDataCodewords(bytes, version) {
+    const capacityBits = dataCodewords(version) * 8;
+    const bits = [];
+    appendBits(0x4, 4, bits); // Byte mode
+    appendBits(bytes.length, version <= 9 ? 8 : 16, bits);
+    for (const byte of bytes) appendBits(byte, 8, bits);
+    if (bits.length > capacityBits) throw new Error('Código Pix muito longo para gerar o QR Code.');
+    appendBits(0, Math.min(4, capacityBits - bits.length), bits);
+    while (bits.length % 8 !== 0) bits.push(0);
+    const data = [];
+    for (let i = 0; i < bits.length; i += 8) {
+      let value = 0;
+      for (let j = 0; j < 8; j++) value = (value << 1) | bits[i + j];
+      data.push(value);
+    }
+    for (let pad = 0xEC; data.length < capacityBits / 8; pad ^= 0xEC ^ 0x11) data.push(pad);
+    return data;
+  }
+  function makeMatrix(bytes) {
+    let version = 1;
+    for (; version <= 40; version++) {
+      const countBits = version <= 9 ? 8 : 16;
+      const required = 4 + countBits + bytes.length * 8;
+      if (bytes.length < (1 << countBits) && required <= dataCodewords(version) * 8) break;
+    }
+    if (version > 40) throw new Error('O conteúdo Pix excede o limite de tamanho do QR Code.');
+    const size = version * 4 + 17;
+    const modules = Array.from({ length: size }, () => new Array(size).fill(false));
+    const isFunction = Array.from({ length: size }, () => new Array(size).fill(false));
+    const setFunction = (x, y, dark) => { modules[y][x] = !!dark; isFunction[y][x] = true; };
+
+    // Timing patterns
+    for (let i = 0; i < size; i++) {
+      setFunction(6, i, i % 2 === 0);
+      setFunction(i, 6, i % 2 === 0);
+    }
+    // Finder patterns and separators
+    const drawFinder = (cx, cy) => {
+      for (let dy = -4; dy <= 4; dy++) {
+        for (let dx = -4; dx <= 4; dx++) {
+          const x = cx + dx, y = cy + dy;
+          if (x >= 0 && x < size && y >= 0 && y < size) {
+            const distance = Math.max(Math.abs(dx), Math.abs(dy));
+            setFunction(x, y, distance !== 2 && distance !== 4);
+          }
+        }
+      }
+    };
+    drawFinder(3, 3);
+    drawFinder(size - 4, 3);
+    drawFinder(3, size - 4);
+
+    // Alignment patterns
+    let alignPositions = [];
+    if (version > 1) {
+      const count = Math.floor(version / 7) + 2;
+      const step = Math.floor((version * 8 + count * 3 + 5) / (count * 4 - 4)) * 2;
+      alignPositions = [6];
+      for (let pos = size - 7; alignPositions.length < count; pos -= step) alignPositions.splice(1, 0, pos);
+    }
+    for (let i = 0; i < alignPositions.length; i++) {
+      for (let j = 0; j < alignPositions.length; j++) {
+        if ((i === 0 && j === 0) || (i === 0 && j === alignPositions.length - 1) || (i === alignPositions.length - 1 && j === 0)) continue;
+        const cx = alignPositions[i], cy = alignPositions[j];
+        for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) {
+          setFunction(cx + dx, cy + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1);
+        }
+      }
+    }
+
+    const drawFormatBits = (mask) => {
+      // Error-correction level M has format bits 00.
+      const data = mask;
+      let rem = data;
+      for (let i = 0; i < 10; i++) rem = (rem << 1) ^ ((rem >>> 9) * 0x537);
+      const bits = ((data << 10) | rem) ^ 0x5412;
+      const getBit = (v, i) => ((v >>> i) & 1) !== 0;
+      for (let i = 0; i <= 5; i++) setFunction(8, i, getBit(bits, i));
+      setFunction(8, 7, getBit(bits, 6));
+      setFunction(8, 8, getBit(bits, 7));
+      setFunction(7, 8, getBit(bits, 8));
+      for (let i = 9; i < 15; i++) setFunction(14 - i, 8, getBit(bits, i));
+      for (let i = 0; i < 8; i++) setFunction(size - 1 - i, 8, getBit(bits, i));
+      for (let i = 8; i < 15; i++) setFunction(8, size - 15 + i, getBit(bits, i));
+      setFunction(8, size - 8, true);
+    };
+    const drawVersion = () => {
+      if (version < 7) return;
+      let rem = version;
+      for (let i = 0; i < 12; i++) rem = (rem << 1) ^ ((rem >>> 11) * 0x1F25);
+      const bits = (version << 12) | rem;
+      for (let i = 0; i < 18; i++) {
+        const dark = ((bits >>> i) & 1) !== 0;
+        const a = size - 11 + (i % 3);
+        const b = Math.floor(i / 3);
+        setFunction(a, b, dark);
+        setFunction(b, a, dark);
+      }
+    };
+
+    drawFormatBits(0);
+    drawVersion();
+    const allCodewords = addEccAndInterleave(makeDataCodewords(bytes, version), version);
+
+    // Place data bits in the standard two-column zigzag pattern.
+    let bitIndex = 0;
+    for (let right = size - 1; right >= 1; right -= 2) {
+      if (right === 6) right = 5;
+      for (let vert = 0; vert < size; vert++) {
+        for (let j = 0; j < 2; j++) {
+          const x = right - j;
+          const upward = ((right + 1) & 2) === 0;
+          const y = upward ? size - 1 - vert : vert;
+          if (!isFunction[y][x] && bitIndex < allCodewords.length * 8) {
+            modules[y][x] = ((allCodewords[bitIndex >>> 3] >>> (7 - (bitIndex & 7))) & 1) !== 0;
+            bitIndex++;
+          }
+        }
+      }
+    }
+
+    // Mask 0 is a standards-compliant QR mask pattern.
+    for (let y = 0; y < size; y++) {
+      for (let x = 0; x < size; x++) {
+        if (!isFunction[y][x] && (x + y) % 2 === 0) modules[y][x] = !modules[y][x];
+      }
+    }
+    drawFormatBits(0);
+    return modules;
+  }
+  function toSvg(text) {
+    const bytes = Array.from(new TextEncoder().encode(text));
+    const matrix = makeMatrix(bytes);
+    const size = matrix.length;
+    const quiet = 4;
+    const path = [];
+    for (let y = 0; y < size; y++) {
+      for (let x = 0; x < size; x++) {
+        if (matrix[y][x]) path.push(`M${x + quiet},${y + quiet}h1v1h-1z`);
+      }
+    }
+    const full = size + quiet * 2;
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${full} ${full}" role="img" aria-label="QR Code Pix" shape-rendering="crispEdges"><rect width="${full}" height="${full}" fill="#fff"/><path d="${path.join('')}" fill="#111"/></svg>`;
+  }
+  return { toSvg };
+})();
+
+
+/* Dados de recebimento. Valores não informados no HTML original são mantidos como campos de configuração. */
+const PIX_CONFIG = Object.freeze({
+    key: "d5e30fe7-2a9a-4deb-b7e5-2db449927ede",
+    receiverName: "ARTHUR ABREU SCHIMANSKI D",
+    merchantCity: "SAO PAULO"
+});
+
+(() => {
+    "use strict";
+
+    const dialog = document.getElementById("pix-modal");
+    const modalPanel = dialog?.querySelector(".pix-modal__panel");
+    const giftNameElement = document.getElementById("pix-gift-name");
+    const receiverElement = document.getElementById("pix-receiver-name");
+    const amountElement = document.getElementById("pix-gift-amount");
+    const qrContainer = document.getElementById("pix-qr-container");
+    const pixCodeField = document.getElementById("pix-code");
+    const copyButton = document.getElementById("pix-copy-button");
+    const copyStatus = document.getElementById("pix-copy-status");
+    const configNotice = document.getElementById("pix-config-notice");
+    const closeButton = dialog?.querySelector(".pix-modal__close");
+
+    if (!dialog || !modalPanel || !giftNameElement || !pixCodeField || !copyButton) return;
+
+    let returnFocusElement = null;
+    let closeTimer = null;
+    let isClosing = false;
+    let currentPixCode = "";
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    const money = new Intl.NumberFormat("pt-BR", {
+        style: "currency",
+        currency: "BRL"
+    });
+
+    function isPixConfigured() {
+        const key = String(PIX_CONFIG.key || "").trim();
+        const receiver = String(PIX_CONFIG.receiverName || "").trim();
+        const city = String(PIX_CONFIG.merchantCity || "").trim();
+        return Boolean(
+            key && receiver && city &&
+            !/INSIRA_SUA_CHAVE_PIX|CHAVE_PIX_AQUI/i.test(key) &&
+            !/NOME DO RECEBEDOR|NOME_AQUI/i.test(receiver) &&
+            !/SUA CIDADE|CIDADE_AQUI/i.test(city)
+        );
+    }
+
+    function normalizePixField(value, maxLength, fieldLabel) {
+        const normalized = String(value)
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .replace(/[^A-Za-z0-9 ]/g, " ")
+            .replace(/\s+/g, " ")
+            .trim()
+            .toUpperCase();
+        if (!normalized || normalized.length > maxLength) {
+            throw new Error(`${fieldLabel} deve ter entre 1 e ${maxLength} caracteres.`);
+        }
+        return normalized;
+    }
+
+    function tlv(id, value) {
+        const text = String(value);
+        const length = new TextEncoder().encode(text).length;
+        if (length > 99) throw new Error("Um campo do código Pix excedeu o tamanho permitido.");
+        return id + String(length).padStart(2, "0") + text;
+    }
+
+    function crc16Ccitt(text) {
+        let crc = 0xFFFF;
+        for (let i = 0; i < text.length; i++) {
+            crc ^= text.charCodeAt(i) << 8;
+            for (let bit = 0; bit < 8; bit++) {
+                crc = (crc & 0x8000)
+                    ? ((crc << 1) ^ 0x1021) & 0xFFFF
+                    : (crc << 1) & 0xFFFF;
+            }
+        }
+        return crc.toString(16).toUpperCase().padStart(4, "0");
+    }
+
+    function createPixPayload(amount, transactionId) {
+        if (!isPixConfigured()) {
+            throw new Error("O recebimento via Pix ainda não foi configurado com a chave e os dados reais do recebedor.");
+        }
+
+        const key = String(PIX_CONFIG.key).trim();
+        if (key.length > 77) throw new Error("A chave Pix informada excede o tamanho permitido.");
+
+        const receiverName = normalizePixField(PIX_CONFIG.receiverName, 25, "O nome do recebedor");
+        const merchantCity = normalizePixField(PIX_CONFIG.merchantCity, 15, "A cidade do recebedor");
+        const formattedAmount = Number(amount).toFixed(2);
+        if (!Number.isFinite(Number(formattedAmount)) || Number(formattedAmount) <= 0) {
+            throw new Error("O valor deste presente não é válido para pagamento Pix.");
+        }
+
+        const txid = String(transactionId || "PRESENTE")
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .replace(/[^A-Za-z0-9]/g, "")
+            .toUpperCase()
+            .slice(0, 25) || "PRESENTE";
+
+        const merchantAccount = tlv("00", "br.gov.bcb.pix") + tlv("01", key);
+        let payload = "000201" +
+            tlv("26", merchantAccount) +
+            tlv("52", "0000") +
+            tlv("53", "986") +
+            tlv("54", formattedAmount) +
+            tlv("58", "BR") +
+            tlv("59", receiverName) +
+            tlv("60", merchantCity) +
+            tlv("62", tlv("05", txid)) +
+            "6304";
+
+        payload += crc16Ccitt(payload);
+        return payload;
+    }
+
+    function setQrPlaceholder(message) {
+        qrContainer.replaceChildren();
+        const placeholder = document.createElement("div");
+        placeholder.className = "pix-modal__qr-placeholder";
+        placeholder.textContent = message;
+        qrContainer.appendChild(placeholder);
+    }
+
+    function setCopyStatus(message, isError = false) {
+        copyStatus.textContent = message;
+        copyStatus.classList.toggle("is-error", isError);
+    }
+
+    function openPixModal(trigger) {
+        if (dialog.open) return;
+        returnFocusElement = trigger;
+        isClosing = false;
+        clearTimeout(closeTimer);
+        dialog.classList.remove("is-closing");
+
+        const giftName = trigger.dataset.giftName || "Presente";
+        const amount = Number(trigger.dataset.amount);
+        const txid = trigger.dataset.txid || giftName;
+
+        giftNameElement.textContent = giftName;
+        receiverElement.textContent = PIX_CONFIG.receiverName || "Nome do recebedor não configurado";
+        amountElement.textContent = Number.isFinite(amount) ? money.format(amount) : "Valor não informado";
+        pixCodeField.value = "";
+        currentPixCode = "";
+        copyButton.disabled = true;
+        setCopyStatus("");
+
+        try {
+            const payload = createPixPayload(amount, txid);
+            const qrSvg = QrPix.toSvg(payload);
+            qrContainer.innerHTML = qrSvg;
+            pixCodeField.value = payload;
+            currentPixCode = payload;
+            copyButton.disabled = false;
+            configNotice.hidden = true;
+        } catch (error) {
+            setQrPlaceholder("QR Code indisponível até que os dados reais de recebimento Pix sejam configurados.");
+            configNotice.textContent = error.message;
+            configNotice.hidden = false;
+        }
+
+        modalPanel.scrollTop = 0;
+        dialog.showModal();
+        requestAnimationFrame(() => closeButton?.focus());
+    }
+
+    function closePixModal() {
+        if (!dialog.open || isClosing) return;
+        isClosing = true;
+        dialog.classList.add("is-closing");
+        clearTimeout(closeTimer);
+
+        if (reducedMotion.matches) {
+            dialog.close();
+            return;
+        }
+
+        /* A animação fecha o diálogo ao terminar; o timeout é apenas uma proteção. */
+        closeTimer = window.setTimeout(() => {
+            if (dialog.open) dialog.close();
+        }, 520);
+    }
+
+    async function copyPixCode() {
+        if (!currentPixCode) return;
+        try {
+            if (navigator.clipboard && window.isSecureContext) {
+                await navigator.clipboard.writeText(currentPixCode);
+            } else {
+                pixCodeField.focus();
+                pixCodeField.select();
+                pixCodeField.setSelectionRange(0, pixCodeField.value.length);
+                const copied = document.execCommand("copy");
+                if (!copied) throw new Error("Não foi possível copiar automaticamente.");
+            }
+            setCopyStatus("✓ Código Pix copiado com sucesso!");
+        } catch (error) {
+            setCopyStatus("Não foi possível copiar automaticamente. Selecione e copie o código acima.", true);
+            pixCodeField.focus();
+            pixCodeField.select();
+        }
+    }
+
+    /* Abre o modal somente pelos botões de pagamento Pix. */
+    document.addEventListener("click", (event) => {
+        const target = event.target instanceof Element ? event.target : null;
+        const trigger = target?.closest("[data-pix-open]");
+        if (trigger) openPixModal(trigger);
+    });
+
+    /* Os dois controles de fechamento usam a mesma rotina e evitam duplo acionamento. */
+    dialog.querySelectorAll("[data-pix-close]").forEach((control) => {
+        control.addEventListener("click", (event) => {
+            event.preventDefault();
+            closePixModal();
+        });
+    });
+
+    /* Fecha apenas quando o clique ocorre no backdrop, nunca ao tocar no conteúdo. */
+    dialog.addEventListener("click", (event) => {
+        if (event.target === dialog) closePixModal();
+    });
+
+    dialog.addEventListener("cancel", (event) => {
+        event.preventDefault();
+        closePixModal();
+    });
+
+    dialog.addEventListener("animationend", (event) => {
+        if (event.target !== dialog || !isClosing) return;
+        if (event.animationName === "pix-modal-out" || event.animationName === "pix-modal-mobile-out") {
+            clearTimeout(closeTimer);
+            if (dialog.open) dialog.close();
+        }
+    });
+
+    dialog.addEventListener("close", () => {
+        clearTimeout(closeTimer);
+        dialog.classList.remove("is-closing");
+        isClosing = false;
+        if (returnFocusElement && document.contains(returnFocusElement)) {
+            returnFocusElement.focus({ preventScroll: true });
+        }
+    });
+
+    copyButton.addEventListener("click", copyPixCode);
+})();

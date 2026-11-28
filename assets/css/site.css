@@ -1,0 +1,1411 @@
+
+        :root {
+            color-scheme: light;
+            font-synthesis: none;
+            text-rendering: optimizeLegibility;
+
+            --color-text: #333333;
+            --color-heading: #111111;
+            --color-muted: #666666;
+            --color-background: #ffffff;
+            --color-surface: #ffffff;
+            --color-border: #e5e5e5;
+            --color-button: #111111;
+            --color-button-hover: #444444;
+
+            --content-width: 80rem;
+            --page-gutter: clamp(1rem, 4vw, 2rem);
+            --card-radius: 1.25rem;
+            --soft-shadow: 0 0.625rem 1.5625rem rgb(0 0 0 / 5%);
+            --strong-shadow: 0 0.75rem 2rem rgb(0 0 0 / 14%);
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            min-width: 320px;
+            scroll-behavior: smooth;
+            scroll-padding-block: 1rem;
+            scrollbar-width: thin;
+            scrollbar-color: #292929 #eeeeee;
+            scrollbar-gutter: stable;
+            -webkit-text-size-adjust: 100%;
+            text-size-adjust: 100%;
+        }
+
+        /* Barra de rolagem elegante em navegadores Chromium, Edge e Safari. */
+        ::-webkit-scrollbar {
+            width: 11px;
+            height: 11px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #eeeeee;
+            border-inline-start: 1px solid #e5e5e5;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            min-height: 38px;
+            border: 2px solid #eeeeee;
+            border-radius: 999px;
+            background: linear-gradient(180deg, #555555 0%, #111111 100%);
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555555;
+        }
+
+        ::-webkit-scrollbar-corner {
+            background: #eeeeee;
+        }
+
+        body {
+            min-width: 320px;
+            margin: 0;
+            background-color: var(--color-background);
+            background-image: url("../images/floral-background.png");
+            background-position: center center;
+            background-size: min(100vw, 980px) auto;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            color: var(--color-text);
+            font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            font-size: 1rem;
+            line-height: 1.6;
+            overflow-wrap: break-word;
+            hyphens: auto;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        a:focus-visible {
+            outline: 3px solid #777777;
+            outline-offset: 4px;
+        }
+
+        .hero {
+            padding: clamp(3.5rem, 8vw, 6rem) var(--page-gutter)
+                clamp(5rem, 9vw, 7rem);
+            background: linear-gradient(135deg, #000000, #494949);
+            color: #ffffff;
+            text-align: center;
+        }
+
+        .hero__inner {
+            width: min(100%, 68rem);
+            margin-inline: auto;
+        }
+
+        .hero__title {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            justify-content: center;
+            column-gap: 0.28em;
+            row-gap: 0.08em;
+            margin: 0 0 clamp(1rem, 2.5vw, 1.5rem);
+            font-size: clamp(2.35rem, 6.5vw, 4.25rem);
+            font-weight: 700;
+            letter-spacing: -0.035em;
+            line-height: 1.08;
+            text-wrap: balance;
+        }
+
+        .hero__ampersand {
+            font-size: 0.58em;
+            font-weight: 500;
+            opacity: 0.82;
+        }
+
+        .hero__description {
+            max-width: 60ch;
+            margin: 0 auto;
+            font-size: clamp(1rem, 1.7vw, 1.15rem);
+            line-height: 1.75;
+            text-wrap: pretty;
+        }
+
+        .couple-photo {
+            position: relative;
+            z-index: 1;
+            width: min(calc(100% - var(--page-gutter) - var(--page-gutter)), 56.25rem);
+            margin: clamp(-3.5rem, -5vw, -2rem) auto 0;
+        }
+
+        .couple-photo img {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            border-radius: clamp(1rem, 2vw, 1.5rem);
+            box-shadow: 0 0.625rem 1.875rem rgb(0 0 0 / 15%);
+            object-fit: cover;
+        }
+
+        .container {
+            width: min(calc(100% - var(--page-gutter) - var(--page-gutter)), var(--content-width));
+            margin-inline: auto;
+            padding-block: clamp(3rem, 6vw, 5rem);
+        }
+
+        .section-header {
+            margin-block-end: clamp(2rem, 5vw, 3.125rem);
+            text-align: center;
+        }
+
+        .section-title {
+            margin: 0 0 0.75rem;
+            color: var(--color-heading);
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            line-height: 1.2;
+            text-wrap: balance;
+        }
+
+        .section-description {
+            max-width: 60ch;
+            margin: 0 auto;
+            color: var(--color-muted);
+            text-wrap: pretty;
+        }
+
+        .gift-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 16.5rem), 1fr));
+            align-items: stretch;
+            gap: clamp(1rem, 2.3vw, 1.5rem);
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .gift-grid__item {
+            min-width: 0;
+        }
+
+        .gift-card {
+            display: flex;
+            min-width: 0;
+            height: 100%;
+            flex-direction: column;
+            overflow: hidden;
+            border: 1px solid var(--color-border);
+            border-radius: var(--card-radius);
+            background: var(--color-surface);
+            box-shadow: var(--soft-shadow);
+        }
+
+        .gift-card__media {
+            width: 100%;
+            aspect-ratio: 5 / 4;
+            overflow: hidden;
+            background: #f0f0f0;
+        }
+
+        .gift-card__media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .gift-card__body {
+            display: flex;
+            flex: 1;
+            flex-direction: column;
+            align-items: center;
+            padding: clamp(1rem, 2.5vw, 1.35rem);
+            text-align: center;
+        }
+
+        .gift-card__title {
+            display: grid;
+            min-height: 2.6em;
+            place-items: center;
+            margin: 0 0 1rem;
+            color: var(--color-heading);
+            font-size: clamp(1.05rem, 1.5vw, 1.2rem);
+            line-height: 1.3;
+            text-wrap: balance;
+        }
+
+        .gift-card__price {
+            margin: 0 0 1.25rem;
+            color: var(--color-heading);
+            font-size: clamp(1.35rem, 2.5vw, 1.6rem);
+            font-weight: 700;
+            line-height: 1.2;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .gift-card__button {
+            display: inline-flex;
+            width: 100%;
+            min-height: 3.15rem;
+            align-items: center;
+            justify-content: center;
+            margin-block-start: auto;
+            padding: 0.85rem 1rem;
+            border: 0;
+            border-radius: 0.625rem;
+            background: var(--color-button);
+            color: #ffffff;
+            font: inherit;
+            font-weight: 600;
+            line-height: 1.25;
+            text-align: center;
+            text-decoration: none;
+            transition: background-color 0.25s ease, transform 0.25s ease;
+        }
+
+        .honeymoon {
+            margin-block-start: clamp(4.5rem, 9vw, 7rem);
+            padding-block-start: clamp(2.5rem, 5vw, 4rem);
+            border-block-start: 1px solid #dddddd;
+        }
+
+        .contribution-card {
+            min-height: 15rem;
+        }
+
+        .contribution-card .gift-card__body {
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .contribution-card .gift-card__title {
+            margin-block: 0;
+        }
+
+        .contribution-card .gift-card__price {
+            margin: 0;
+            color: var(--color-heading);
+            font-size: clamp(1.35rem, 2.5vw, 1.6rem);
+            font-weight: 700;
+        }
+
+        .site-footer {
+            margin-block-start: clamp(3rem, 7vw, 6.25rem);
+            padding: clamp(3rem, 7vw, 4.375rem) var(--page-gutter);
+            background: #111111;
+            color: #ffffff;
+            text-align: center;
+        }
+
+        .site-footer__title {
+            margin: 0 0 0.75rem;
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            line-height: 1.2;
+            text-wrap: balance;
+        }
+
+        .site-footer__message {
+            max-width: 55ch;
+            margin: 0 auto;
+            color: #eeeeee;
+            text-wrap: pretty;
+        }
+
+        /* Em computadores, a arte floral ocupa toda a área visível da tela. */
+        @media (min-width: 1024px) {
+            body {
+                background-size: cover;
+                background-position: left top;
+            }
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .gift-card {
+                transition: transform 0.3s ease, box-shadow 0.3s ease;
+            }
+
+            .gift-card:hover {
+                transform: translateY(-5px);
+                box-shadow: var(--strong-shadow);
+            }
+
+            .gift-card:hover .gift-card__media img {
+                transform: scale(1.04);
+            }
+
+            .gift-card__button:hover {
+                background: var(--color-button-hover);
+            }
+        }
+
+        @media (max-width: 600px) {
+            body {
+                background-size: min(100vw, 740px) auto;
+                background-position: center center;
+                background-attachment: fixed;
+            }
+
+            .hero__title {
+                flex-direction: column;
+                align-items: center;
+                gap: 0.02em;
+                font-size: clamp(2.3rem, 12vw, 3.5rem);
+            }
+
+            .hero__description {
+                line-height: 1.65;
+            }
+
+            .gift-grid {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 1.1rem;
+            }
+
+            .gift-card__media {
+                aspect-ratio: 16 / 10;
+            }
+
+            .gift-card__body {
+                padding: 1.15rem;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .hero {
+                padding-inline: 1rem;
+            }
+
+            .container {
+                width: calc(100% - 2rem);
+            }
+
+            .couple-photo {
+                width: calc(100% - 2rem);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+            }
+        }
+    
+
+        /* Ações de pagamento: dois botões alinhados e de altura consistente. */
+        .gift-card__body {
+            align-items: stretch;
+            gap: 0.35rem;
+        }
+
+        .gift-card__title {
+            width: 100%;
+            min-width: 0;
+            overflow-wrap: anywhere;
+            hyphens: auto;
+        }
+
+        .gift-card__actions {
+            display: grid;
+            width: 100%;
+            gap: 0.65rem;
+            margin-block-start: auto;
+        }
+
+        .gift-card__button {
+            min-width: 0;
+            min-height: 3.1rem;
+            margin: 0;
+            padding: 0.8rem 1rem;
+            overflow-wrap: anywhere;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .gift-card__button--pix {
+            border: 1px solid #171717;
+            background: linear-gradient(135deg, #171717 0%, #343434 100%);
+            color: #ffffff;
+        }
+
+        .gift-card__button--external {
+            border: 1px solid #252525;
+            background: #ffffff;
+            color: #171717;
+        }
+
+        .gift-card__button--external:hover {
+            background: #f1f1f1;
+            color: #111111;
+        }
+
+        .gift-card__button:focus-visible,
+        .pix-modal button:focus-visible,
+        .pix-modal textarea:focus-visible {
+            outline: 3px solid #777777;
+            outline-offset: 3px;
+        }
+
+        /* Modal Pix: painel responsivo, com fundo desfocado e animações suaves. */
+        .pix-modal {
+            width: min(35rem, calc(100vw - 2rem));
+            max-width: none;
+            max-height: min(92dvh, 56rem);
+            margin: auto;
+            padding: 0;
+            overflow: visible;
+            border: 0;
+            border-radius: 1.4rem;
+            background: transparent;
+            color: var(--color-text);
+            box-shadow: none;
+            transform-origin: center center;
+            will-change: transform, opacity;
+        }
+
+        .pix-modal::backdrop {
+            background: rgb(12 12 12 / 64%);
+            -webkit-backdrop-filter: blur(0);
+            backdrop-filter: blur(0);
+            animation: pix-backdrop-in 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        .pix-modal[open] {
+            animation: pix-modal-in 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        .pix-modal.is-closing {
+            animation: pix-modal-out 340ms cubic-bezier(0.4, 0, 1, 1) both;
+            pointer-events: none;
+        }
+
+        .pix-modal.is-closing::backdrop {
+            animation: pix-backdrop-out 340ms ease-in both;
+        }
+
+        .pix-modal__panel {
+            max-height: min(92dvh, 56rem);
+            padding: clamp(1.15rem, 4vw, 2rem);
+            overflow-x: hidden;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: thin;
+            scrollbar-color: #9b9b9b #f3f3f3;
+            border: 1px solid rgb(255 255 255 / 70%);
+            border-radius: inherit;
+            background: #ffffff;
+            box-shadow: 0 1.5rem 4rem rgb(0 0 0 / 28%);
+        }
+
+        .pix-modal__header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-block-end: 0.75rem;
+        }
+
+        .pix-modal__eyebrow {
+            margin: 0 0 0.25rem;
+            color: #777777;
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 0.13em;
+            text-transform: uppercase;
+        }
+
+        .pix-modal__title {
+            margin: 0;
+            color: #111111;
+            font-size: clamp(1.35rem, 4.5vw, 1.8rem);
+            line-height: 1.2;
+            text-wrap: balance;
+        }
+
+        .pix-modal__close {
+            display: grid;
+            width: 2.65rem;
+            height: 2.65rem;
+            flex: 0 0 auto;
+            place-items: center;
+            border: 1px solid #e5e5e5;
+            border-radius: 50%;
+            background: #f7f7f7;
+            color: #181818;
+            font: inherit;
+            font-size: 1.7rem;
+            line-height: 1;
+            cursor: pointer;
+            transition:
+                background-color 260ms ease,
+                border-color 260ms ease,
+                color 260ms ease,
+                transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .pix-modal__close:active {
+            transform: scale(0.94);
+        }
+
+        .pix-modal__description {
+            margin: 0 0 1.2rem;
+            color: #656565;
+            font-size: 0.95rem;
+            line-height: 1.55;
+            text-wrap: pretty;
+        }
+
+        .pix-modal__summary {
+            padding: 1rem 1.05rem;
+            border: 1px solid #e9e9e9;
+            border-radius: 0.95rem;
+            background: #fafafa;
+        }
+
+        .pix-modal__gift-name {
+            margin: 0 0 0.8rem;
+            color: #171717;
+            font-size: 1.08rem;
+            line-height: 1.35;
+            overflow-wrap: anywhere;
+            text-wrap: balance;
+        }
+
+        .pix-modal__details {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            gap: 0.65rem 1rem;
+            margin: 0;
+        }
+
+        .pix-modal__details div {
+            display: contents;
+        }
+
+        .pix-modal__details dt {
+            color: #6b6b6b;
+            font-size: 0.88rem;
+        }
+
+        .pix-modal__details dd {
+            min-width: 0;
+            margin: 0;
+            color: #252525;
+            font-size: 0.9rem;
+            font-weight: 650;
+            text-align: right;
+            overflow-wrap: anywhere;
+        }
+
+        .pix-modal__details .pix-modal__amount {
+            font-size: 1.12rem;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .pix-modal__qr-section {
+            display: grid;
+            justify-items: center;
+            gap: 0.65rem;
+            padding-block: 1.3rem 1.1rem;
+        }
+
+        .pix-modal__qr-frame {
+            display: grid;
+            width: min(100%, 18rem);
+            aspect-ratio: 1;
+            place-items: center;
+            padding: clamp(0.55rem, 2.2vw, 0.85rem);
+            border: 1px solid #e8e8e8;
+            border-radius: 1rem;
+            background: #ffffff;
+            box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 6%);
+        }
+
+        .pix-modal__qr-frame svg {
+            display: block;
+            width: 100%;
+            height: 100%;
+            max-width: 100%;
+            object-fit: contain;
+            image-rendering: pixelated;
+        }
+
+        .pix-modal__qr-placeholder {
+            max-width: 25ch;
+            padding: 1rem;
+            color: #666666;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            text-align: center;
+            text-wrap: balance;
+        }
+
+        .pix-modal__qr-caption {
+            max-width: 36ch;
+            margin: 0;
+            color: #777777;
+            font-size: 0.82rem;
+            line-height: 1.4;
+            text-align: center;
+        }
+
+        .pix-modal__code-section {
+            display: grid;
+            gap: 0.45rem;
+        }
+
+        .pix-modal__label {
+            color: #222222;
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+
+        .pix-modal__code {
+            display: block;
+            width: 100%;
+            min-height: 5.25rem;
+            resize: vertical;
+            padding: 0.8rem;
+            border: 1px solid #dedede;
+            border-radius: 0.75rem;
+            background: #f8f8f8;
+            color: #333333;
+            font: 0.78rem/1.5 ui-monospace, SFMono-Regular, Consolas, monospace;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            word-break: break-all;
+        }
+
+        .pix-modal__help {
+            margin: 0;
+            color: #777777;
+            font-size: 0.78rem;
+            line-height: 1.45;
+        }
+
+        .pix-modal__config-notice {
+            margin: 0.85rem 0 0;
+            padding: 0.75rem 0.85rem;
+            border: 1px solid #eadfc7;
+            border-radius: 0.7rem;
+            background: #fffaf0;
+            color: #6f5428;
+            font-size: 0.82rem;
+            line-height: 1.45;
+        }
+
+        .pix-modal__config-notice[hidden] {
+            display: none;
+        }
+
+        .pix-modal__copy,
+        .pix-modal__done {
+            display: flex;
+            width: 100%;
+            min-height: 3.15rem;
+            align-items: center;
+            justify-content: center;
+            margin-block-start: 0.85rem;
+            padding: 0.85rem 1rem;
+            border: 1px solid #171717;
+            border-radius: 0.75rem;
+            background: #171717;
+            color: #ffffff;
+            font: inherit;
+            font-weight: 700;
+            line-height: 1.25;
+            cursor: pointer;
+            transition:
+                background-color 260ms ease,
+                border-color 260ms ease,
+                color 260ms ease,
+                box-shadow 300ms ease,
+                transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 220ms ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .pix-modal__copy:active:not(:disabled),
+        .pix-modal__done:active {
+            transform: scale(0.985);
+        }
+
+        .pix-modal__copy:disabled {
+            cursor: not-allowed;
+            opacity: 0.45;
+        }
+
+        .pix-modal__copy-status {
+            min-height: 1.35em;
+            margin: 0.55rem 0 0;
+            color: #187044;
+            font-size: 0.85rem;
+            font-weight: 650;
+            line-height: 1.35;
+            text-align: center;
+        }
+
+        .pix-modal__copy-status.is-error {
+            color: #a12d2d;
+        }
+
+        .pix-modal__done {
+            margin-block-start: 0.35rem;
+            border-color: #dedede;
+            background: #ffffff;
+            color: #242424;
+        }
+
+        .pix-modal__done:hover {
+            background: #f2f2f2;
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .pix-modal__close:hover {
+                transform: rotate(90deg);
+                border-color: #d7d7d7;
+                background: #ededed;
+            }
+
+            .pix-modal__copy:hover:not(:disabled),
+            .pix-modal__done:hover {
+                transform: translateY(-2px);
+                background: #3c3c3c;
+                box-shadow: 0 0.5rem 1.2rem rgb(0 0 0 / 12%);
+            }
+
+            .pix-modal__done:hover {
+                border-color: #cfcfcf;
+                background: #f2f2f2;
+                color: #111111;
+            }
+        }
+
+        @keyframes pix-modal-in {
+            0% {
+                opacity: 0;
+                transform: translate3d(0, 1.2rem, 0) scale(0.965);
+            }
+            65% {
+                opacity: 1;
+                transform: translate3d(0, -0.12rem, 0) scale(1.004);
+            }
+            100% {
+                opacity: 1;
+                transform: translate3d(0, 0, 0) scale(1);
+            }
+        }
+
+        @keyframes pix-modal-out {
+            from {
+                opacity: 1;
+                transform: translate3d(0, 0, 0) scale(1);
+            }
+            to {
+                opacity: 0;
+                transform: translate3d(0, 0.8rem, 0) scale(0.985);
+            }
+        }
+
+        @keyframes pix-modal-mobile-in {
+            0% {
+                opacity: 0;
+                transform: translate3d(0, 2.25rem, 0) scale(0.99);
+            }
+            72% {
+                opacity: 1;
+                transform: translate3d(0, -0.15rem, 0) scale(1);
+            }
+            100% {
+                opacity: 1;
+                transform: translate3d(0, 0, 0) scale(1);
+            }
+        }
+
+        @keyframes pix-modal-mobile-out {
+            from {
+                opacity: 1;
+                transform: translate3d(0, 0, 0) scale(1);
+            }
+            to {
+                opacity: 0;
+                transform: translate3d(0, 1.35rem, 0) scale(0.99);
+            }
+        }
+
+        @keyframes pix-backdrop-in {
+            from {
+                opacity: 0;
+                -webkit-backdrop-filter: blur(0);
+                backdrop-filter: blur(0);
+            }
+            to {
+                opacity: 1;
+                -webkit-backdrop-filter: blur(5px);
+                backdrop-filter: blur(5px);
+            }
+        }
+
+        @keyframes pix-backdrop-out {
+            from {
+                opacity: 1;
+                -webkit-backdrop-filter: blur(5px);
+                backdrop-filter: blur(5px);
+            }
+            to {
+                opacity: 0;
+                -webkit-backdrop-filter: blur(0);
+                backdrop-filter: blur(0);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .gift-card__actions {
+                gap: 0.6rem;
+            }
+
+            .gift-card__button {
+                min-height: 3rem;
+                padding-inline: 0.8rem;
+                font-size: 0.94rem;
+            }
+
+            .pix-modal {
+                width: min(calc(100vw - 1rem), 34rem);
+                max-width: none;
+                max-height: calc(100dvh - max(env(safe-area-inset-top), 0.5rem) - max(env(safe-area-inset-bottom), 0.5rem));
+                margin: auto auto max(0.5rem, env(safe-area-inset-bottom));
+                border-radius: 1.25rem;
+                transform-origin: center bottom;
+            }
+
+            .pix-modal[open] {
+                animation: pix-modal-mobile-in 390ms cubic-bezier(0.22, 1, 0.36, 1) both;
+            }
+
+            .pix-modal.is-closing {
+                animation: pix-modal-mobile-out 280ms cubic-bezier(0.4, 0, 1, 1) both;
+            }
+
+            .pix-modal.is-closing::backdrop {
+                animation: pix-backdrop-out 280ms ease-in both;
+            }
+
+            .pix-modal__panel {
+                max-height: calc(100dvh - max(env(safe-area-inset-top), 0.5rem) - max(env(safe-area-inset-bottom), 0.5rem));
+                padding: clamp(0.95rem, 4vw, 1.2rem);
+                padding-bottom: max(1rem, env(safe-area-inset-bottom));
+                border-radius: inherit;
+            }
+
+            .pix-modal__header {
+                gap: 0.65rem;
+                margin-block-end: 0.65rem;
+            }
+
+            .pix-modal__close {
+                width: 2.8rem;
+                height: 2.8rem;
+                font-size: 1.55rem;
+            }
+
+            .pix-modal__description {
+                margin-block-end: 0.95rem;
+                font-size: 0.9rem;
+            }
+
+            .pix-modal__summary {
+                padding: 0.85rem 0.9rem;
+            }
+
+            .pix-modal__qr-section {
+                gap: 0.55rem;
+                padding-block: 1rem 0.85rem;
+            }
+
+            .pix-modal__qr-frame {
+                width: min(68vw, 15.5rem);
+                padding: 0.55rem;
+                border-radius: 0.85rem;
+            }
+
+            .pix-modal__code {
+                min-height: 4.6rem;
+                font-size: 0.74rem;
+            }
+
+            .pix-modal__copy,
+            .pix-modal__done {
+                min-height: 3.2rem;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .pix-modal__details {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 0.2rem;
+            }
+
+            .pix-modal__details dd {
+                text-align: left;
+            }
+        }
+
+        @media (max-width: 760px) and (max-height: 520px) {
+            .pix-modal {
+                max-height: calc(100dvh - 0.5rem);
+            }
+
+            .pix-modal__panel {
+                max-height: calc(100dvh - 0.5rem);
+                padding: 0.8rem 1rem;
+            }
+
+            .pix-modal__qr-section {
+                padding-block: 0.65rem;
+            }
+
+            .pix-modal__qr-frame {
+                width: min(34vw, 10.5rem);
+            }
+
+            .pix-modal__description {
+                margin-block-end: 0.65rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .pix-modal[open],
+            .pix-modal::backdrop,
+            .pix-modal.is-closing,
+            .pix-modal.is-closing::backdrop {
+                animation: none;
+            }
+        }
+
+        /* Refinamento do fechamento: alvo de toque amplo, ícone nítido e foco acessível. */
+        .pix-modal__header {
+            position: sticky;
+            top: 0;
+            z-index: 5;
+            align-items: center;
+            padding-block: 0.2rem 0.65rem;
+            background: #ffffff;
+        }
+
+        .pix-modal__close {
+            position: relative;
+            display: inline-grid;
+            place-items: center;
+            flex: 0 0 2.9rem;
+            width: 2.9rem;
+            min-width: 2.9rem;
+            height: 2.9rem;
+            min-height: 2.9rem;
+            margin: -0.1rem -0.2rem 0 0;
+            padding: 0;
+            border: 1px solid #dedede;
+            border-radius: 50%;
+            background: linear-gradient(145deg, #ffffff 0%, #f1f1f1 100%);
+            color: #202020;
+            cursor: pointer;
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+            transition:
+                color 220ms ease,
+                background-color 220ms ease,
+                border-color 220ms ease,
+                box-shadow 220ms ease,
+                transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .pix-modal__close svg {
+            display: block;
+            width: 1.15rem;
+            height: 1.15rem;
+            pointer-events: none;
+            transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .pix-modal__close:focus-visible {
+            outline: 3px solid #555555;
+            outline-offset: 3px;
+            border-color: #777777;
+            box-shadow: 0 0 0 5px rgb(0 0 0 / 8%);
+        }
+
+        .pix-modal__close:active {
+            transform: scale(0.92);
+            background: #e8e8e8;
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .pix-modal__close:hover {
+                transform: rotate(90deg);
+                border-color: #252525;
+                background: #171717;
+                color: #ffffff;
+                box-shadow: 0 0.45rem 1rem rgb(0 0 0 / 16%);
+            }
+
+            .pix-modal__close:hover svg {
+                transform: scale(0.96);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .pix-modal__header {
+                padding-block-start: 0.15rem;
+                padding-block-end: 0.6rem;
+            }
+
+            .pix-modal__close {
+                flex-basis: 3rem;
+                width: 3rem;
+                min-width: 3rem;
+                height: 3rem;
+                min-height: 3rem;
+                margin-inline-end: -0.1rem;
+            }
+
+            .pix-modal__close svg {
+                width: 1.2rem;
+                height: 1.2rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .pix-modal__close,
+            .pix-modal__close svg {
+                transition: none;
+            }
+        }
+
+        /* Movimento geral refinado para desktop: revelação progressiva e interações suaves. */
+        @media (min-width: 761px) and (hover: hover) and (pointer: fine) {
+            html.desktop-motion .hero__inner {
+                animation: desktop-hero-enter 900ms cubic-bezier(0.2, 0.72, 0.25, 1) both;
+            }
+
+            html.desktop-motion .couple-photo {
+                animation: desktop-photo-enter 1050ms 100ms cubic-bezier(0.2, 0.72, 0.25, 1) both;
+            }
+
+            html.desktop-motion .section-header,
+            html.desktop-motion .site-footer {
+                opacity: 0;
+                transform: translate3d(0, 22px, 0);
+                transition:
+                    opacity 780ms cubic-bezier(0.2, 0.72, 0.25, 1),
+                    transform 780ms cubic-bezier(0.2, 0.72, 0.25, 1);
+            }
+
+            html.desktop-motion .section-header.is-visible,
+            html.desktop-motion .site-footer.is-visible {
+                opacity: 1;
+                transform: translate3d(0, 0, 0);
+            }
+
+            html.desktop-motion .gift-card {
+                opacity: 0;
+                transform: translate3d(0, 26px, 0) scale(0.986);
+                border-color: transparent;
+                transition:
+                    opacity 760ms cubic-bezier(0.2, 0.72, 0.25, 1) var(--reveal-delay, 0ms),
+                    transform 760ms cubic-bezier(0.2, 0.72, 0.25, 1) var(--reveal-delay, 0ms),
+                    box-shadow 420ms cubic-bezier(0.2, 0.72, 0.25, 1),
+                    border-color 420ms ease;
+            }
+
+            html.desktop-motion .gift-card.is-visible {
+                opacity: 1;
+                transform: translate3d(0, 0, 0) scale(1);
+                border-color: var(--color-border);
+            }
+
+            html.desktop-motion .gift-card.is-visible:hover {
+                transform: translate3d(0, -8px, 0) scale(1.008);
+                border-color: #d4d4d4;
+                box-shadow: 0 1.25rem 2.8rem rgb(0 0 0 / 12%);
+            }
+
+            html.desktop-motion .gift-card__media img {
+                transition:
+                    transform 900ms cubic-bezier(0.2, 0.72, 0.25, 1),
+                    filter 900ms cubic-bezier(0.2, 0.72, 0.25, 1);
+            }
+
+            html.desktop-motion .gift-card:hover .gift-card__media img {
+                transform: scale(1.055);
+                filter: saturate(1.045) contrast(1.015);
+            }
+
+            html.desktop-motion .gift-card__button {
+                transition:
+                    transform 360ms cubic-bezier(0.2, 0.72, 0.25, 1),
+                    box-shadow 360ms cubic-bezier(0.2, 0.72, 0.25, 1),
+                    background-color 360ms ease,
+                    border-color 360ms ease,
+                    color 360ms ease;
+            }
+
+            html.desktop-motion .gift-card__button:hover {
+                transform: translate3d(0, -2px, 0);
+                box-shadow: 0 0.65rem 1.35rem rgb(0 0 0 / 13%);
+            }
+
+            html.desktop-motion .gift-card:focus-within {
+                border-color: #bcbcbc;
+                box-shadow: 0 0 0 3px rgb(0 0 0 / 5%), var(--soft-shadow);
+            }
+
+            html.desktop-motion .couple-photo img {
+                transition:
+                    box-shadow 700ms cubic-bezier(0.2, 0.72, 0.25, 1),
+                    filter 700ms cubic-bezier(0.2, 0.72, 0.25, 1);
+            }
+
+            html.desktop-motion .couple-photo:hover img {
+                box-shadow: 0 1.1rem 2.8rem rgb(0 0 0 / 19%);
+                filter: saturate(1.035);
+            }
+        }
+
+        @keyframes desktop-hero-enter {
+            0% {
+                opacity: 0;
+                filter: blur(5px);
+                transform: translate3d(0, 18px, 0);
+            }
+            100% {
+                opacity: 1;
+                filter: blur(0);
+                transform: translate3d(0, 0, 0);
+            }
+        }
+
+        @keyframes desktop-photo-enter {
+            0% {
+                opacity: 0;
+                filter: blur(3px);
+                transform: translate3d(0, 24px, 0) scale(0.986);
+            }
+            100% {
+                opacity: 1;
+                filter: blur(0);
+                transform: translate3d(0, 0, 0) scale(1);
+            }
+        }
+
+        /* desktop-hover-polish: suaviza entrada e saída do cursor em toda a interface */
+        @media (min-width: 761px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+            html.desktop-motion .gift-card,
+            .gift-card {
+                transition:
+                    transform 680ms cubic-bezier(0.22, 1, 0.36, 1),
+                    box-shadow 680ms cubic-bezier(0.22, 1, 0.36, 1),
+                    border-color 560ms cubic-bezier(0.22, 1, 0.36, 1),
+                    background-color 560ms cubic-bezier(0.22, 1, 0.36, 1);
+                backface-visibility: hidden;
+            }
+
+            html.desktop-motion .gift-card.is-visible:hover,
+            .gift-card:hover {
+                transform: translate3d(0, -7px, 0) scale(1.006);
+                box-shadow: 0 1.25rem 2.8rem rgb(0 0 0 / 13%);
+                border-color: #d2d2d2;
+            }
+
+            html.desktop-motion .gift-card__media img,
+            .gift-card__media img {
+                transition:
+                    transform 920ms cubic-bezier(0.22, 1, 0.36, 1),
+                    filter 920ms cubic-bezier(0.22, 1, 0.36, 1);
+                transform: scale(1);
+                transform-origin: center;
+                will-change: transform;
+            }
+
+            .gift-card:hover .gift-card__media img {
+                transform: scale(1.055);
+                filter: saturate(1.04) contrast(1.015);
+            }
+
+            html.desktop-motion .gift-card__button,
+            .gift-card__button {
+                transition:
+                    transform 520ms cubic-bezier(0.22, 1, 0.36, 1),
+                    box-shadow 520ms cubic-bezier(0.22, 1, 0.36, 1),
+                    background-color 520ms cubic-bezier(0.22, 1, 0.36, 1),
+                    background-position 700ms cubic-bezier(0.22, 1, 0.36, 1),
+                    border-color 520ms cubic-bezier(0.22, 1, 0.36, 1),
+                    color 520ms cubic-bezier(0.22, 1, 0.36, 1),
+                    filter 520ms cubic-bezier(0.22, 1, 0.36, 1);
+                transform: translate3d(0, 0, 0);
+                backface-visibility: hidden;
+            }
+
+            .gift-card__button:hover {
+                transform: translate3d(0, -2px, 0);
+                box-shadow: 0 0.65rem 1.4rem rgb(0 0 0 / 14%);
+            }
+
+            .gift-card__button--pix {
+                background-size: 180% 180%;
+                background-position: 0% 50%;
+            }
+
+            .gift-card__button--pix:hover {
+                background-position: 100% 50%;
+                filter: brightness(1.13);
+            }
+
+            .gift-card__button--external:hover {
+                border-color: #bdbdbd;
+                background-color: #f5f5f5;
+                color: #111111;
+            }
+
+            .couple-photo img {
+                transition:
+                    transform 900ms cubic-bezier(0.22, 1, 0.36, 1),
+                    box-shadow 760ms cubic-bezier(0.22, 1, 0.36, 1),
+                    filter 760ms cubic-bezier(0.22, 1, 0.36, 1);
+                transform: scale(1);
+            }
+
+            .couple-photo:hover img {
+                transform: scale(1.008);
+                box-shadow: 0 1.1rem 2.8rem rgb(0 0 0 / 19%);
+                filter: saturate(1.035);
+            }
+
+            .pix-modal__close,
+            .pix-modal__copy,
+            .pix-modal__done {
+                transition:
+                    transform 520ms cubic-bezier(0.22, 1, 0.36, 1),
+                    box-shadow 520ms cubic-bezier(0.22, 1, 0.36, 1),
+                    background-color 520ms cubic-bezier(0.22, 1, 0.36, 1),
+                    border-color 520ms cubic-bezier(0.22, 1, 0.36, 1),
+                    color 520ms cubic-bezier(0.22, 1, 0.36, 1);
+            }
+
+            .pix-modal__close:hover {
+                transform: rotate(90deg) scale(1.04);
+                background: #171717;
+                border-color: #171717;
+                color: #ffffff;
+            }
+
+            .pix-modal__copy:hover:not(:disabled),
+            .pix-modal__done:hover {
+                transform: translate3d(0, -2px, 0);
+                box-shadow: 0 0.65rem 1.4rem rgb(0 0 0 / 14%);
+            }
+        }
+
+        /* Entrada inicial e revelação progressiva: desktop, tablet e celular. */
+        html.page-reveal-ready .hero__inner {
+            animation: page-hero-entrance 900ms cubic-bezier(0.2, 0.72, 0.25, 1) both;
+        }
+
+        html.page-reveal-ready .couple-photo {
+            animation: page-photo-entrance 1050ms 110ms cubic-bezier(0.2, 0.72, 0.25, 1) both;
+        }
+
+        html.page-reveal-ready .section-header,
+        html.page-reveal-ready .gift-card,
+        html.page-reveal-ready .site-footer {
+            opacity: 0;
+            transform: translate3d(0, 26px, 0);
+            transition:
+                opacity 760ms cubic-bezier(0.2, 0.72, 0.25, 1) var(--reveal-delay, 0ms),
+                transform 760ms cubic-bezier(0.2, 0.72, 0.25, 1) var(--reveal-delay, 0ms);
+            will-change: opacity, transform;
+        }
+
+        html.page-reveal-ready .section-header.is-visible,
+        html.page-reveal-ready .gift-card.is-visible,
+        html.page-reveal-ready .site-footer.is-visible {
+            opacity: 1;
+            transform: translate3d(0, 0, 0);
+        }
+
+        @keyframes page-hero-entrance {
+            0% {
+                opacity: 0;
+                filter: blur(4px);
+                transform: translate3d(0, 20px, 0);
+            }
+            100% {
+                opacity: 1;
+                filter: blur(0);
+                transform: translate3d(0, 0, 0);
+            }
+        }
+
+        @keyframes page-photo-entrance {
+            0% {
+                opacity: 0;
+                filter: blur(3px);
+                transform: translate3d(0, 24px, 0) scale(0.986);
+            }
+            100% {
+                opacity: 1;
+                filter: blur(0);
+                transform: translate3d(0, 0, 0) scale(1);
+            }
+        }
+
+        @media (max-width: 760px) {
+            html.page-reveal-ready .hero__inner {
+                animation-duration: 680ms;
+            }
+
+            html.page-reveal-ready .couple-photo {
+                animation-duration: 760ms;
+                animation-delay: 70ms;
+            }
+
+            html.page-reveal-ready .section-header,
+            html.page-reveal-ready .gift-card,
+            html.page-reveal-ready .site-footer {
+                transform: translate3d(0, 18px, 0);
+                transition-duration: 620ms;
+            }
+
+            html.page-reveal-ready .gift-card {
+                transition-delay: var(--reveal-delay, 0ms);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html.page-reveal-ready .hero__inner,
+            html.page-reveal-ready .couple-photo {
+                animation: none;
+            }
+
+            html.page-reveal-ready .section-header,
+            html.page-reveal-ready .gift-card,
+            html.page-reveal-ready .site-footer {
+                opacity: 1;
+                transform: none;
+                transition: none;
+                will-change: auto;
+            }
+        }
