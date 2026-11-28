@@ -1103,6 +1103,122 @@
                 transition: none;
             }
         }
+
+        /* Movimento geral refinado para desktop: revelação progressiva e interações suaves. */
+        @media (min-width: 761px) and (hover: hover) and (pointer: fine) {
+            html.desktop-motion .hero__inner {
+                animation: desktop-hero-enter 900ms cubic-bezier(0.2, 0.72, 0.25, 1) both;
+            }
+
+            html.desktop-motion .couple-photo {
+                animation: desktop-photo-enter 1050ms 100ms cubic-bezier(0.2, 0.72, 0.25, 1) both;
+            }
+
+            html.desktop-motion .section-header,
+            html.desktop-motion .site-footer {
+                opacity: 0;
+                transform: translate3d(0, 22px, 0);
+                transition:
+                    opacity 780ms cubic-bezier(0.2, 0.72, 0.25, 1),
+                    transform 780ms cubic-bezier(0.2, 0.72, 0.25, 1);
+            }
+
+            html.desktop-motion .section-header.is-visible,
+            html.desktop-motion .site-footer.is-visible {
+                opacity: 1;
+                transform: translate3d(0, 0, 0);
+            }
+
+            html.desktop-motion .gift-card {
+                opacity: 0;
+                transform: translate3d(0, 26px, 0) scale(0.986);
+                border-color: transparent;
+                transition:
+                    opacity 760ms cubic-bezier(0.2, 0.72, 0.25, 1) var(--reveal-delay, 0ms),
+                    transform 760ms cubic-bezier(0.2, 0.72, 0.25, 1) var(--reveal-delay, 0ms),
+                    box-shadow 420ms cubic-bezier(0.2, 0.72, 0.25, 1),
+                    border-color 420ms ease;
+            }
+
+            html.desktop-motion .gift-card.is-visible {
+                opacity: 1;
+                transform: translate3d(0, 0, 0) scale(1);
+                border-color: var(--color-border);
+            }
+
+            html.desktop-motion .gift-card.is-visible:hover {
+                transform: translate3d(0, -8px, 0) scale(1.008);
+                border-color: #d4d4d4;
+                box-shadow: 0 1.25rem 2.8rem rgb(0 0 0 / 12%);
+            }
+
+            html.desktop-motion .gift-card__media img {
+                transition:
+                    transform 900ms cubic-bezier(0.2, 0.72, 0.25, 1),
+                    filter 900ms cubic-bezier(0.2, 0.72, 0.25, 1);
+            }
+
+            html.desktop-motion .gift-card:hover .gift-card__media img {
+                transform: scale(1.055);
+                filter: saturate(1.045) contrast(1.015);
+            }
+
+            html.desktop-motion .gift-card__button {
+                transition:
+                    transform 360ms cubic-bezier(0.2, 0.72, 0.25, 1),
+                    box-shadow 360ms cubic-bezier(0.2, 0.72, 0.25, 1),
+                    background-color 360ms ease,
+                    border-color 360ms ease,
+                    color 360ms ease;
+            }
+
+            html.desktop-motion .gift-card__button:hover {
+                transform: translate3d(0, -2px, 0);
+                box-shadow: 0 0.65rem 1.35rem rgb(0 0 0 / 13%);
+            }
+
+            html.desktop-motion .gift-card:focus-within {
+                border-color: #bcbcbc;
+                box-shadow: 0 0 0 3px rgb(0 0 0 / 5%), var(--soft-shadow);
+            }
+
+            html.desktop-motion .couple-photo img {
+                transition:
+                    box-shadow 700ms cubic-bezier(0.2, 0.72, 0.25, 1),
+                    filter 700ms cubic-bezier(0.2, 0.72, 0.25, 1);
+            }
+
+            html.desktop-motion .couple-photo:hover img {
+                box-shadow: 0 1.1rem 2.8rem rgb(0 0 0 / 19%);
+                filter: saturate(1.035);
+            }
+        }
+
+        @keyframes desktop-hero-enter {
+            0% {
+                opacity: 0;
+                filter: blur(5px);
+                transform: translate3d(0, 18px, 0);
+            }
+            100% {
+                opacity: 1;
+                filter: blur(0);
+                transform: translate3d(0, 0, 0);
+            }
+        }
+
+        @keyframes desktop-photo-enter {
+            0% {
+                opacity: 0;
+                filter: blur(3px);
+                transform: translate3d(0, 24px, 0) scale(0.986);
+            }
+            100% {
+                opacity: 1;
+                filter: blur(0);
+                transform: translate3d(0, 0, 0) scale(1);
+            }
+        }
 </style>
 </head>
 <body>
@@ -1500,6 +1616,42 @@
             Obrigado por fazer parte deste momento tão especial em nossas vidas.
         </p>
 </footer>
+<script>
+/* Animações progressivas para desktop, sem afetar toque ou usuários com movimento reduzido. */
+(() => {
+    "use strict";
+
+    const desktopPointer = window.matchMedia("(min-width: 761px) and (hover: hover) and (pointer: fine)");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    if (!desktopPointer.matches || reducedMotion.matches || !("IntersectionObserver" in window)) {
+        return;
+    }
+
+    document.documentElement.classList.add("desktop-motion");
+
+    const observer = new IntersectionObserver((entries, activeObserver) => {
+        entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add("is-visible");
+            activeObserver.unobserve(entry.target);
+        });
+    }, {
+        root: null,
+        rootMargin: "0px 0px -5% 0px",
+        threshold: 0.08
+    });
+
+    let cardIndex = 0;
+    document.querySelectorAll(".gift-card, .section-header, .site-footer").forEach((element) => {
+        if (element.classList.contains("gift-card")) {
+            element.style.setProperty("--reveal-delay", `${(cardIndex % 4) * 75}ms`);
+            cardIndex += 1;
+        }
+        observer.observe(element);
+    });
+})();
+</script>
 <script>/*
  * QR Code Model 2 encoder, byte mode, error correction level M.
  * This compact implementation adapts algorithmic portions of the QR Code
