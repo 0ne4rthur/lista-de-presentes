@@ -1004,6 +1004,105 @@
                 animation: none;
             }
         }
+
+        /* Refinamento do fechamento: alvo de toque amplo, ícone nítido e foco acessível. */
+        .pix-modal__header {
+            position: sticky;
+            top: 0;
+            z-index: 5;
+            align-items: center;
+            padding-block: 0.2rem 0.65rem;
+            background: #ffffff;
+        }
+
+        .pix-modal__close {
+            position: relative;
+            display: inline-grid;
+            place-items: center;
+            flex: 0 0 2.9rem;
+            width: 2.9rem;
+            min-width: 2.9rem;
+            height: 2.9rem;
+            min-height: 2.9rem;
+            margin: -0.1rem -0.2rem 0 0;
+            padding: 0;
+            border: 1px solid #dedede;
+            border-radius: 50%;
+            background: linear-gradient(145deg, #ffffff 0%, #f1f1f1 100%);
+            color: #202020;
+            cursor: pointer;
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+            transition:
+                color 220ms ease,
+                background-color 220ms ease,
+                border-color 220ms ease,
+                box-shadow 220ms ease,
+                transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .pix-modal__close svg {
+            display: block;
+            width: 1.15rem;
+            height: 1.15rem;
+            pointer-events: none;
+            transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .pix-modal__close:focus-visible {
+            outline: 3px solid #555555;
+            outline-offset: 3px;
+            border-color: #777777;
+            box-shadow: 0 0 0 5px rgb(0 0 0 / 8%);
+        }
+
+        .pix-modal__close:active {
+            transform: scale(0.92);
+            background: #e8e8e8;
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .pix-modal__close:hover {
+                transform: rotate(90deg);
+                border-color: #252525;
+                background: #171717;
+                color: #ffffff;
+                box-shadow: 0 0.45rem 1rem rgb(0 0 0 / 16%);
+            }
+
+            .pix-modal__close:hover svg {
+                transform: scale(0.96);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .pix-modal__header {
+                padding-block-start: 0.15rem;
+                padding-block-end: 0.6rem;
+            }
+
+            .pix-modal__close {
+                flex-basis: 3rem;
+                width: 3rem;
+                min-width: 3rem;
+                height: 3rem;
+                min-height: 3rem;
+                margin-inline-end: -0.1rem;
+            }
+
+            .pix-modal__close svg {
+                width: 1.2rem;
+                height: 1.2rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .pix-modal__close,
+            .pix-modal__close svg {
+                transition: none;
+            }
+        }
 </style>
 </head>
 <body>
@@ -1352,8 +1451,10 @@
 <p class="pix-modal__eyebrow">Arthur &amp; Ana</p>
 <h2 class="pix-modal__title" id="pix-modal-title">Pagamento via PIX</h2>
 </div>
-<button aria-label="Fechar janela de pagamento" class="pix-modal__close" data-pix-close="" type="button">
-<span aria-hidden="true">×</span>
+<button aria-label="Fechar janela de pagamento" aria-controls="pix-modal" class="pix-modal__close" data-pix-close="" title="Fechar" type="button">
+<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20">
+<path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"/>
+</svg>
 </button>
 </header>
 <p class="pix-modal__description" id="pix-modal-description">
@@ -1854,23 +1955,24 @@ const PIX_CONFIG = Object.freeze({
         }
     }
 
+    /* Abre o modal somente pelos botões de pagamento Pix. */
     document.addEventListener("click", (event) => {
-        const trigger = event.target.closest("[data-pix-open]");
+        const target = event.target instanceof Element ? event.target : null;
+        const trigger = target?.closest("[data-pix-open]");
         if (trigger) openPixModal(trigger);
-
-        const closeTrigger = event.target.closest("[data-pix-close]");
-        if (closeTrigger && dialog.open) closePixModal();
     });
 
-    dialog.addEventListener("click", (event) => {
-        if (event.target === dialog) {
+    /* Os dois controles de fechamento usam a mesma rotina e evitam duplo acionamento. */
+    dialog.querySelectorAll("[data-pix-close]").forEach((control) => {
+        control.addEventListener("click", (event) => {
+            event.preventDefault();
             closePixModal();
-            return;
-        }
-        const rect = modalPanel.getBoundingClientRect();
-        const outsidePanel = event.clientX < rect.left || event.clientX > rect.right ||
-            event.clientY < rect.top || event.clientY > rect.bottom;
-        if (outsidePanel) closePixModal();
+        });
+    });
+
+    /* Fecha apenas quando o clique ocorre no backdrop, nunca ao tocar no conteúdo. */
+    dialog.addEventListener("click", (event) => {
+        if (event.target === dialog) closePixModal();
     });
 
     dialog.addEventListener("cancel", (event) => {
