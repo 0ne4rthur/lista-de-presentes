@@ -1327,7 +1327,105 @@
                 box-shadow: 0 0.65rem 1.4rem rgb(0 0 0 / 14%);
             }
         }
+
+        /* Entrada inicial e revelação progressiva: desktop, tablet e celular. */
+        html.page-reveal-ready .hero__inner {
+            animation: page-hero-entrance 900ms cubic-bezier(0.2, 0.72, 0.25, 1) both;
+        }
+
+        html.page-reveal-ready .couple-photo {
+            animation: page-photo-entrance 1050ms 110ms cubic-bezier(0.2, 0.72, 0.25, 1) both;
+        }
+
+        html.page-reveal-ready .section-header,
+        html.page-reveal-ready .gift-card,
+        html.page-reveal-ready .site-footer {
+            opacity: 0;
+            transform: translate3d(0, 26px, 0);
+            transition:
+                opacity 760ms cubic-bezier(0.2, 0.72, 0.25, 1) var(--reveal-delay, 0ms),
+                transform 760ms cubic-bezier(0.2, 0.72, 0.25, 1) var(--reveal-delay, 0ms);
+            will-change: opacity, transform;
+        }
+
+        html.page-reveal-ready .section-header.is-visible,
+        html.page-reveal-ready .gift-card.is-visible,
+        html.page-reveal-ready .site-footer.is-visible {
+            opacity: 1;
+            transform: translate3d(0, 0, 0);
+        }
+
+        @keyframes page-hero-entrance {
+            0% {
+                opacity: 0;
+                filter: blur(4px);
+                transform: translate3d(0, 20px, 0);
+            }
+            100% {
+                opacity: 1;
+                filter: blur(0);
+                transform: translate3d(0, 0, 0);
+            }
+        }
+
+        @keyframes page-photo-entrance {
+            0% {
+                opacity: 0;
+                filter: blur(3px);
+                transform: translate3d(0, 24px, 0) scale(0.986);
+            }
+            100% {
+                opacity: 1;
+                filter: blur(0);
+                transform: translate3d(0, 0, 0) scale(1);
+            }
+        }
+
+        @media (max-width: 760px) {
+            html.page-reveal-ready .hero__inner {
+                animation-duration: 680ms;
+            }
+
+            html.page-reveal-ready .couple-photo {
+                animation-duration: 760ms;
+                animation-delay: 70ms;
+            }
+
+            html.page-reveal-ready .section-header,
+            html.page-reveal-ready .gift-card,
+            html.page-reveal-ready .site-footer {
+                transform: translate3d(0, 18px, 0);
+                transition-duration: 620ms;
+            }
+
+            html.page-reveal-ready .gift-card {
+                transition-delay: var(--reveal-delay, 0ms);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html.page-reveal-ready .hero__inner,
+            html.page-reveal-ready .couple-photo {
+                animation: none;
+            }
+
+            html.page-reveal-ready .section-header,
+            html.page-reveal-ready .gift-card,
+            html.page-reveal-ready .site-footer {
+                opacity: 1;
+                transform: none;
+                transition: none;
+                will-change: auto;
+            }
+        }
 </style>
+<script>
+/* Ativa os estilos de entrada antes do primeiro desenho da página, evitando piscadas. */
+if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
+    "IntersectionObserver" in window) {
+    document.documentElement.classList.add("page-reveal-ready");
+}
+</script>
 </head>
 <body>
 <header class="hero">
@@ -1725,18 +1823,22 @@
         </p>
 </footer>
 <script>
-/* Animações progressivas para desktop, sem afetar toque ou usuários com movimento reduzido. */
+/* Revelação progressiva do conteúdo em computadores, tablets e celulares. */
 (() => {
     "use strict";
 
+    const root = document.documentElement;
     const desktopPointer = window.matchMedia("(min-width: 761px) and (hover: hover) and (pointer: fine)");
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-    if (!desktopPointer.matches || reducedMotion.matches || !("IntersectionObserver" in window)) {
+    if (reducedMotion.matches || !("IntersectionObserver" in window) ||
+        !root.classList.contains("page-reveal-ready")) {
         return;
     }
 
-    document.documentElement.classList.add("desktop-motion");
+    if (desktopPointer.matches) {
+        root.classList.add("desktop-motion");
+    }
 
     const observer = new IntersectionObserver((entries, activeObserver) => {
         entries.forEach((entry) => {
@@ -1746,15 +1848,22 @@
         });
     }, {
         root: null,
-        rootMargin: "0px 0px -5% 0px",
-        threshold: 0.08
+        rootMargin: "0px 0px -7% 0px",
+        threshold: 0.06
     });
 
-    let cardIndex = 0;
-    document.querySelectorAll(".gift-card, .section-header, .site-footer").forEach((element) => {
-        if (element.classList.contains("gift-card")) {
-            element.style.setProperty("--reveal-delay", `${(cardIndex % 4) * 75}ms`);
-            cardIndex += 1;
+    let itemIndex = 0;
+    document.querySelectorAll(".section-header, .gift-card, .site-footer").forEach((element) => {
+        const isCard = element.classList.contains("gift-card");
+        const delay = desktopPointer.matches
+            ? (itemIndex % 4) * 70
+            : (itemIndex % 2) * 35;
+
+        if (isCard) {
+            element.style.setProperty("--reveal-delay", `${delay}ms`);
+            itemIndex += 1;
+        } else {
+            element.style.setProperty("--reveal-delay", "0ms");
         }
         observer.observe(element);
     });
