@@ -68,8 +68,8 @@
             margin: 0;
             background-color: var(--color-background);
             background-image: url("../images/floral-background.png");
-            background-position: center center;
-            background-size: min(100vw, 980px) auto;
+            background-position: center top;
+            background-size: cover;
             background-repeat: no-repeat;
             background-attachment: fixed;
             color: var(--color-text);
@@ -314,11 +314,12 @@
             text-wrap: pretty;
         }
 
-        /* Em computadores, a arte floral ocupa toda a área visível da tela. */
+        /* Em computadores, a arte floral cobre a tela sem mosaico. */
         @media (min-width: 1024px) {
             body {
                 background-size: cover;
-                background-position: left top;
+                background-position: center top;
+                background-repeat: no-repeat;
             }
         }
 
@@ -343,9 +344,10 @@
 
         @media (max-width: 600px) {
             body {
-                background-size: min(100vw, 740px) auto;
-                background-position: center center;
-                background-attachment: fixed;
+                background-size: 100% auto;
+                background-position: center top;
+                background-repeat: repeat-y;
+                background-attachment: scroll;
             }
 
             .hero__title {
