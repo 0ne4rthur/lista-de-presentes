@@ -1125,27 +1125,18 @@
                 transform: translate3d(0, 0, 0);
             }
 
-            html.desktop-motion .gift-card {
+            /* A entrada é aplicada ao item da lista; o card fica livre para o hover. */
+            html.desktop-motion .gift-grid__item {
                 opacity: 0;
-                transform: translate3d(0, 26px, 0) scale(0.986);
-                border-color: transparent;
+                transform: translate3d(0, 30px, 0);
                 transition:
-                    opacity 760ms cubic-bezier(0.2, 0.72, 0.25, 1) var(--reveal-delay, 0ms),
-                    transform 760ms cubic-bezier(0.2, 0.72, 0.25, 1) var(--reveal-delay, 0ms),
-                    box-shadow 420ms cubic-bezier(0.2, 0.72, 0.25, 1),
-                    border-color 420ms ease;
+                    opacity 1180ms cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+                    transform 1180ms cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms);
             }
 
-            html.desktop-motion .gift-card.is-visible {
+            html.desktop-motion .gift-grid__item.is-visible {
                 opacity: 1;
-                transform: translate3d(0, 0, 0) scale(1);
-                border-color: var(--color-border);
-            }
-
-            html.desktop-motion .gift-card.is-visible:hover {
-                transform: translate3d(0, -8px, 0) scale(1.008);
-                border-color: #d4d4d4;
-                box-shadow: 0 1.25rem 2.8rem rgb(0 0 0 / 12%);
+                transform: translate3d(0, 0, 0);
             }
 
             html.desktop-motion .gift-card__media img {
@@ -1461,7 +1452,7 @@ html.page-loading .page-loader {
 /* Ajuste final de movimento: mantém a revelação e o hover com transições independentes. */
 @media (prefers-reduced-motion: no-preference) {
     html.page-reveal-ready .section-header,
-    html.page-reveal-ready .gift-card,
+    html.page-reveal-ready .gift-grid__item,
     html.page-reveal-ready .site-footer {
         opacity: 0;
         transform: translate3d(0, 46px, 0);
@@ -1475,19 +1466,10 @@ html.page-loading .page-loader {
     }
 
     html.page-reveal-ready .section-header.is-visible,
-    html.page-reveal-ready .gift-card.is-visible,
+    html.page-reveal-ready .gift-grid__item.is-visible,
     html.page-reveal-ready .site-footer.is-visible {
         opacity: 1;
         transform: translate3d(0, 0, 0);
-    }
-
-    html.page-reveal-ready .gift-card {
-        transition:
-            opacity 1180ms cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
-            transform 1180ms cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
-            box-shadow 680ms cubic-bezier(0.22, 1, 0.36, 1),
-            border-color 680ms cubic-bezier(0.22, 1, 0.36, 1),
-            background-color 560ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .gift-card__button,
@@ -1525,8 +1507,64 @@ html.page-loading .page-loader {
 
 @media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
     html.page-reveal-ready .section-header,
-    html.page-reveal-ready .gift-card,
+    html.page-reveal-ready .gift-grid__item,
     html.page-reveal-ready .site-footer {
         transform: translate3d(0, 38px, 0);
+    }
+}
+
+
+/* Correções finais: entrada do item separada do movimento do card e do botão Pix. */
+@media (prefers-reduced-motion: no-preference) {
+    html.page-reveal-ready .gift-grid__item {
+        opacity: 0;
+        transform: translate3d(0, 42px, 0);
+        transition:
+            opacity 1250ms cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+            transform 1250ms cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms);
+        will-change: opacity, transform;
+    }
+
+    html.page-reveal-ready .gift-grid__item.is-visible {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+
+    html.desktop-motion .gift-card {
+        transition:
+            transform 850ms cubic-bezier(0.16, 1, 0.3, 1),
+            box-shadow 850ms cubic-bezier(0.16, 1, 0.3, 1),
+            border-color 850ms cubic-bezier(0.16, 1, 0.3, 1),
+            background-color 700ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    html.desktop-motion .gift-card:hover {
+        transform: translate3d(0, -7px, 0) scale(1.008);
+        box-shadow: 0 1.2rem 2.7rem rgb(0 0 0 / 14%);
+        border-color: #d2d2d2;
+    }
+
+    html.desktop-motion .gift-card__button,
+    html.desktop-motion .gift-card__button--pix {
+        transition:
+            transform 900ms cubic-bezier(0.16, 1, 0.3, 1),
+            box-shadow 900ms cubic-bezier(0.16, 1, 0.3, 1),
+            background-color 1000ms cubic-bezier(0.16, 1, 0.3, 1),
+            background-position 1100ms cubic-bezier(0.16, 1, 0.3, 1),
+            border-color 900ms cubic-bezier(0.16, 1, 0.3, 1),
+            color 900ms cubic-bezier(0.16, 1, 0.3, 1),
+            filter 1000ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    html.desktop-motion .gift-card__button--pix:hover {
+        transform: translate3d(0, -2px, 0) scale(1.015);
+        background-position: 100% 50%;
+        filter: brightness(1.1);
+    }
+}
+
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+    html.page-reveal-ready .gift-grid__item {
+        transform: translate3d(0, 34px, 0);
     }
 }
