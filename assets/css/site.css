@@ -1392,21 +1392,7 @@
             }
         }
 
-        @media (prefers-reduced-motion: reduce) {
-            html.page-reveal-ready .hero__inner,
-            html.page-reveal-ready .couple-photo {
-                animation: none;
-            }
-
-            html.page-reveal-ready .section-header,
-            html.page-reveal-ready .gift-card,
-            html.page-reveal-ready .site-footer {
-                opacity: 1;
-                transform: none;
-                transition: none;
-                will-change: auto;
-            }
-        }
+        /* As animações da página são mantidas conforme solicitado pelo casal. */
 
 /* Carregamento inicial elegante, mantendo a identidade visual do site. */
 html.page-loading,
