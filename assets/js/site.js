@@ -65,15 +65,15 @@
             entries.forEach((entry) => {
                 if (entry.isIntersecting) {
                     entry.target.classList.add("is-visible");
-                } else if (entry.intersectionRatio === 0) {
-                    // Só reinicia quando o elemento sai completamente da viewport.
+                } else {
+                    // Ao sair da área observada por cima ou por baixo, prepara a próxima entrada.
                     entry.target.classList.remove("is-visible");
                 }
             });
         }, {
             root: null,
-            rootMargin: "0px 0px -8% 0px",
-            threshold: 0.08
+            rootMargin: "-10% 0px -10% 0px",
+            threshold: 0.01
         });
 
         let itemIndex = 0;
