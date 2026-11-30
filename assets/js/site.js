@@ -57,10 +57,6 @@
             return;
         }
 
-        if (desktopPointer.matches) {
-            root.classList.add("desktop-motion");
-        }
-
         const observer = new IntersectionObserver((entries) => {
             entries.forEach((entry) => {
                 if (entry.isIntersecting) {
@@ -570,9 +566,19 @@ const PIX_CONFIG = Object.freeze({
         });
     });
 
-    /* Fecha apenas quando o clique ocorre no backdrop, nunca ao tocar no conteúdo. */
+    /* Fecha apenas quando o toque começa E termina no backdrop. Sem isso, selecionar o
+       código Pix e soltar o mouse fora do painel disparava um clique no <dialog> e
+       fechava o modal no meio da cópia. */
+    let pointerStartedOnBackdrop = false;
+
+    dialog.addEventListener("pointerdown", (event) => {
+        pointerStartedOnBackdrop = event.target === dialog;
+    });
+
     dialog.addEventListener("click", (event) => {
-        if (event.target === dialog) closePixModal();
+        const startedOnBackdrop = pointerStartedOnBackdrop;
+        pointerStartedOnBackdrop = false;
+        if (event.target === dialog && startedOnBackdrop) closePixModal();
     });
 
     dialog.addEventListener("cancel", (event) => {
