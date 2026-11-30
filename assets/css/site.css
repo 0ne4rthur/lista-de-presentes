@@ -1326,29 +1326,11 @@
 
         /* Entrada inicial e revelação progressiva: desktop, tablet e celular. */
         html.page-reveal-ready.page-entered .hero__inner {
-            animation: page-hero-entrance 900ms cubic-bezier(0.2, 0.72, 0.25, 1) both;
+            animation: page-hero-entrance 1250ms cubic-bezier(0.16, 1, 0.3, 1) both;
         }
 
         html.page-reveal-ready.page-entered .couple-photo {
-            animation: page-photo-entrance 1050ms 110ms cubic-bezier(0.2, 0.72, 0.25, 1) both;
-        }
-
-        html.page-reveal-ready .section-header,
-        html.page-reveal-ready .gift-card,
-        html.page-reveal-ready .site-footer {
-            opacity: 0;
-            transform: translate3d(0, 44px, 0);
-            transition:
-                opacity 1100ms cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
-                transform 1100ms cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms);
-            will-change: opacity, transform;
-        }
-
-        html.page-reveal-ready .section-header.is-visible,
-        html.page-reveal-ready .gift-card.is-visible,
-        html.page-reveal-ready .site-footer.is-visible {
-            opacity: 1;
-            transform: translate3d(0, 0, 0);
+            animation: page-photo-entrance 1450ms 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
         }
 
         @keyframes page-hero-entrance {
@@ -1379,24 +1361,14 @@
 
         @media (max-width: 760px) {
             html.page-reveal-ready .hero__inner {
-                animation-duration: 680ms;
+                animation-duration: 950ms;
             }
 
             html.page-reveal-ready .couple-photo {
-                animation-duration: 760ms;
+                animation-duration: 1150ms;
                 animation-delay: 70ms;
             }
 
-            html.page-reveal-ready .section-header,
-            html.page-reveal-ready .gift-card,
-            html.page-reveal-ready .site-footer {
-                transform: translate3d(0, 18px, 0);
-                transition-duration: 620ms;
-            }
-
-            html.page-reveal-ready .gift-card {
-                transition-delay: var(--reveal-delay, 0ms);
-            }
         }
 
         /* As animações da página são mantidas conforme solicitado pelo casal. */
@@ -1492,10 +1464,10 @@ html.page-loading .page-loader {
     html.page-reveal-ready .gift-card,
     html.page-reveal-ready .site-footer {
         opacity: 0;
-        transform: translate3d(0, 52px, 0);
+        transform: translate3d(0, 46px, 0);
         transition:
-            opacity 1250ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
-            transform 1250ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+            opacity 1180ms cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+            transform 1180ms cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
             box-shadow 680ms cubic-bezier(0.22, 1, 0.36, 1),
             border-color 680ms cubic-bezier(0.22, 1, 0.36, 1),
             background-color 560ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -1511,8 +1483,8 @@ html.page-loading .page-loader {
 
     html.page-reveal-ready .gift-card {
         transition:
-            opacity 1250ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
-            transform 680ms cubic-bezier(0.22, 1, 0.36, 1),
+            opacity 1180ms cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+            transform 1180ms cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
             box-shadow 680ms cubic-bezier(0.22, 1, 0.36, 1),
             border-color 680ms cubic-bezier(0.22, 1, 0.36, 1),
             background-color 560ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -1555,7 +1527,6 @@ html.page-loading .page-loader {
     html.page-reveal-ready .section-header,
     html.page-reveal-ready .gift-card,
     html.page-reveal-ready .site-footer {
-        transform: translate3d(0, 34px, 0);
-        transition-duration: 950ms;
+        transform: translate3d(0, 38px, 0);
     }
 }
