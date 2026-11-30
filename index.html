@@ -14,11 +14,7 @@
 /* Ativa o loading antes do primeiro desenho; a revelação usa IntersectionObserver quando disponível. */
 (() => {
     const root = document.documentElement;
-    root.classList.add("page-loading");
-    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
-        "IntersectionObserver" in window) {
-        root.classList.add("page-reveal-ready");
-    }
+    root.classList.add("page-loading", "page-reveal-ready");
 })();
 </script>
 <script src="assets/js/site.js?v=20261130-2" defer></script>
