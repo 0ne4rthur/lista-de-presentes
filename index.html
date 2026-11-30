@@ -14,12 +14,19 @@
 /* Ativa os estilos de entrada antes do primeiro desenho da página, evitando piscadas. */
 if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
     "IntersectionObserver" in window) {
-    document.documentElement.classList.add("page-reveal-ready");
+    document.documentElement.classList.add("page-reveal-ready", "page-loading");
 }
 </script>
 <script src="assets/js/site.js" defer></script>
 </head>
 <body>
+<div class="page-loader" id="page-loader" role="status" aria-live="polite" aria-label="Carregando o site">
+    <div class="page-loader__content">
+        <span class="page-loader__spinner" aria-hidden="true"></span>
+        <p class="page-loader__brand">Arthur <span>&amp;</span> Ana</p>
+        <p class="page-loader__message">Preparando nosso cantinho...</p>
+    </div>
+</div>
 <header class="hero">
 <div class="hero__inner">
 <h1 aria-label="Arthur e Ana" class="hero__title">
