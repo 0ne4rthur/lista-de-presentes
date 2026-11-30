@@ -1416,8 +1416,60 @@ html:has(.pix-modal[open]) {
     }
 }
 
+/* "Reduzir movimento" no sistema: a página continua animada, mas só com fades suaves
+   (sem deslocamento, zoom, rotação nem desfoque). Antes essas pessoas viam tudo
+   aparecer de uma vez, sem transição nenhuma. */
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
     }
+
+    html.page-reveal-ready.page-entered .hero__inner {
+        animation: page-fade-in 1000ms ease-out backwards;
+    }
+
+    html.page-reveal-ready.page-entered .couple-photo {
+        animation: page-fade-in 1300ms 180ms ease-out backwards;
+    }
+
+    html.page-reveal-ready .section-header,
+    html.page-reveal-ready .gift-grid__item,
+    html.page-reveal-ready .site-footer {
+        opacity: 0;
+        transition: opacity 1100ms ease var(--reveal-delay, 0ms);
+    }
+
+    html.page-reveal-ready .section-header.is-visible,
+    html.page-reveal-ready .gift-grid__item.is-visible,
+    html.page-reveal-ready .site-footer.is-visible {
+        opacity: 1;
+    }
+
+    .gift-card {
+        transition: box-shadow 500ms ease, border-color 500ms ease;
+    }
+
+    .gift-card__button {
+        transition:
+            filter 450ms ease,
+            box-shadow 450ms ease,
+            background-color 450ms ease,
+            border-color 450ms ease,
+            color 450ms ease;
+    }
+
+    .pix-modal__close,
+    .pix-modal__copy,
+    .pix-modal__done {
+        transition:
+            box-shadow 400ms ease,
+            background-color 400ms ease,
+            border-color 400ms ease,
+            color 400ms ease;
+    }
+}
+
+@keyframes page-fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
 }
