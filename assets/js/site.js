@@ -49,9 +49,11 @@
     function initializeReveal() {
         if (!root.classList.contains("page-reveal-ready")) return;
 
-        if (!("IntersectionObserver" in window)) {
-            document.querySelectorAll(".section-header, .gift-card, .site-footer")
-                .forEach((element) => element.classList.add("is-visible"));
+        const revealTargets = document.querySelectorAll(".section-header, .gift-card, .site-footer");
+
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+            !("IntersectionObserver" in window)) {
+            revealTargets.forEach((element) => element.classList.add("is-visible"));
             return;
         }
 
@@ -59,24 +61,23 @@
             root.classList.add("desktop-motion");
         }
 
-        const observer = new IntersectionObserver((entries, activeObserver) => {
+        const observer = new IntersectionObserver((entries) => {
             entries.forEach((entry) => {
-                if (!entry.isIntersecting) return;
-                entry.target.classList.add("is-visible");
-                activeObserver.unobserve(entry.target);
+                // Alterna o estado nos dois sentidos: entrando e saindo da tela.
+                entry.target.classList.toggle("is-visible", entry.isIntersecting);
             });
         }, {
             root: null,
-            rootMargin: "0px 0px -7% 0px",
-            threshold: 0.06
+            rootMargin: "0px 0px -8% 0px",
+            threshold: 0.08
         });
 
         let itemIndex = 0;
-        document.querySelectorAll(".section-header, .gift-card, .site-footer").forEach((element) => {
+        revealTargets.forEach((element) => {
             const isCard = element.classList.contains("gift-card");
             const delay = desktopPointer.matches
-                ? (itemIndex % 4) * 70
-                : (itemIndex % 2) * 35;
+                ? (itemIndex % 4) * 85
+                : (itemIndex % 2) * 55;
 
             if (isCard) {
                 element.style.setProperty("--reveal-delay", `${delay}ms`);
