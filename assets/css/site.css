@@ -1282,18 +1282,21 @@ html:has(.pix-modal[open]) {
     html.page-reveal-ready .gift-grid__item .gift-card__title,
     html.page-reveal-ready .gift-grid__item .gift-card__price {
         opacity: 0;
-        translate: 0 16px;
+        translate: 0 26px;
         transition:
-            opacity 900ms var(--ease-soft) var(--child-delay, 0ms),
-            translate 900ms var(--ease-soft) var(--child-delay, 0ms);
+            opacity 1000ms var(--ease-soft) var(--child-delay, 0ms),
+            translate 1100ms var(--ease-soft) var(--child-delay, 0ms);
     }
 
+    /* Botões entram em varredura (clip-path) em vez de fade de opacidade: o fade de um
+       botão escuro sobre o cartão branco passava por branco e cinza antes de ficar preto.
+       As margens negativas deixam a sombra do hover fora do recorte. */
     html.page-reveal-ready .gift-grid__item .gift-card__button {
-        opacity: 0;
-        translate: 0 16px;
+        clip-path: inset(-2rem 100% -3rem -2rem);
+        translate: 0 22px;
         transition:
-            opacity 900ms var(--ease-soft) var(--child-delay, 0ms),
-            translate 900ms var(--ease-soft) var(--child-delay, 0ms),
+            clip-path 1000ms var(--ease-soft) var(--child-delay, 0ms),
+            translate 1100ms var(--ease-soft) var(--child-delay, 0ms),
             transform 900ms var(--ease-soft),
             box-shadow 900ms var(--ease-soft),
             filter 1000ms var(--ease-soft),
@@ -1316,13 +1319,13 @@ html:has(.pix-modal[open]) {
 
     html.page-reveal-ready .gift-grid__item.is-visible .gift-card__button--pix {
         --child-delay: 350ms;
-        opacity: 1;
+        clip-path: inset(-2rem -2rem -3rem -2rem);
         translate: 0 0;
     }
 
     html.page-reveal-ready .gift-grid__item.is-visible .gift-card__button--external {
-        --child-delay: 470ms;
-        opacity: 1;
+        --child-delay: 520ms;
+        clip-path: inset(-2rem -2rem -3rem -2rem);
         translate: 0 0;
     }
 }
