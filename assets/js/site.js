@@ -1,3 +1,43 @@
+/* Tela de carregamento inicial: aguarda os recursos principais e evita espera infinita. */
+(() => {
+    "use strict";
+
+    const root = document.documentElement;
+    const loader = document.getElementById("page-loader");
+
+    if (!loader || !root.classList.contains("page-loading")) return;
+
+    const minimumVisibleTime = 720;
+    const maximumWaitTime = 4200;
+    const startedAt = performance.now();
+    let released = false;
+    let fallbackTimer = 0;
+
+    function releaseLoader() {
+        if (released) return;
+        released = true;
+        window.clearTimeout(fallbackTimer);
+
+        const remainingTime = Math.max(
+            0,
+            minimumVisibleTime - (performance.now() - startedAt)
+        );
+
+        window.setTimeout(() => {
+            root.classList.remove("page-loading");
+            root.classList.add("page-loaded", "page-entered");
+        }, remainingTime);
+    }
+
+    fallbackTimer = window.setTimeout(releaseLoader, maximumWaitTime);
+
+    if (document.readyState === "complete") {
+        releaseLoader();
+    } else {
+        window.addEventListener("load", releaseLoader, { once: true });
+    }
+})();
+
 /* Revelação progressiva do conteúdo em computadores, tablets e celulares. */
 (() => {
     "use strict";
