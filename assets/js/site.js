@@ -51,8 +51,9 @@
 
         const revealTargets = document.querySelectorAll(".section-header, .gift-grid__item, .site-footer");
 
-        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
-            !("IntersectionObserver" in window)) {
+        /* Com "reduzir movimento" a revelação continua (só em fade, via CSS); só pula
+           a animação quando o navegador não tem IntersectionObserver. */
+        if (!("IntersectionObserver" in window)) {
             revealTargets.forEach((element) => element.classList.add("is-visible"));
             return;
         }
