@@ -1095,11 +1095,11 @@
 
         /* Movimento geral refinado para desktop: revelação progressiva e interações suaves. */
         @media (min-width: 761px) and (hover: hover) and (pointer: fine) {
-            html.desktop-motion .hero__inner {
+            html.page-entered.desktop-motion .hero__inner {
                 animation: desktop-hero-enter 900ms cubic-bezier(0.2, 0.72, 0.25, 1) both;
             }
 
-            html.desktop-motion .couple-photo {
+            html.page-entered.desktop-motion .couple-photo {
                 animation: desktop-photo-enter 1050ms 100ms cubic-bezier(0.2, 0.72, 0.25, 1) both;
             }
 
@@ -1318,11 +1318,11 @@
         }
 
         /* Entrada inicial e revelação progressiva: desktop, tablet e celular. */
-        html.page-reveal-ready .hero__inner {
+        html.page-entered .hero__inner {
             animation: page-hero-entrance 900ms cubic-bezier(0.2, 0.72, 0.25, 1) both;
         }
 
-        html.page-reveal-ready .couple-photo {
+        html.page-entered .couple-photo {
             animation: page-photo-entrance 1050ms 110ms cubic-bezier(0.2, 0.72, 0.25, 1) both;
         }
 
@@ -1407,3 +1407,87 @@
                 will-change: auto;
             }
         }
+
+/* Carregamento inicial elegante, mantendo a identidade visual do site. */
+html.page-loading,
+html.page-loading body {
+    overflow: hidden;
+}
+
+.page-loader {
+    position: fixed;
+    z-index: 10000;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 1.5rem;
+    background: linear-gradient(135deg, #000000 0%, #242424 54%, #494949 100%);
+    color: #ffffff;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+        opacity 520ms cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0s linear 520ms;
+}
+
+html.page-loading .page-loader {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition-delay: 0s;
+}
+
+.page-loader__content {
+    display: grid;
+    justify-items: center;
+    gap: 0.8rem;
+    width: min(100%, 24rem);
+    text-align: center;
+}
+
+.page-loader__spinner {
+    display: block;
+    width: 3.25rem;
+    height: 3.25rem;
+    margin-block-end: 0.35rem;
+    border: 2px solid rgb(255 255 255 / 22%);
+    border-top-color: #ffffff;
+    border-right-color: rgb(255 255 255 / 68%);
+    border-radius: 50%;
+    animation: page-loader-spin 850ms linear infinite;
+}
+
+.page-loader__brand {
+    margin: 0;
+    font-size: clamp(1.5rem, 5vw, 1.9rem);
+    font-weight: 700;
+    letter-spacing: 0.025em;
+    line-height: 1.2;
+}
+
+.page-loader__brand span {
+    padding-inline: 0.12em;
+    font-weight: 400;
+    opacity: 0.76;
+}
+
+.page-loader__message {
+    margin: 0.15rem 0 0;
+    color: rgb(255 255 255 / 76%);
+    font-size: 0.92rem;
+    letter-spacing: 0.035em;
+}
+
+@keyframes page-loader-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .page-loader__spinner {
+        animation: none;
+    }
+}
+
