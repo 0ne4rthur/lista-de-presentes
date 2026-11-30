@@ -45,11 +45,13 @@
 
     const root = document.documentElement;
     const desktopPointer = window.matchMedia("(min-width: 761px) and (hover: hover) and (pointer: fine)");
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     function initializeReveal() {
-        if (reducedMotion.matches || !("IntersectionObserver" in window) ||
-            !root.classList.contains("page-reveal-ready")) {
+        if (!root.classList.contains("page-reveal-ready")) return;
+
+        if (!("IntersectionObserver" in window)) {
+            document.querySelectorAll(".section-header, .gift-card, .site-footer")
+                .forEach((element) => element.classList.add("is-visible"));
             return;
         }
 
