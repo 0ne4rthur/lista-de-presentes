@@ -11,11 +11,15 @@
 <link rel="preload" href="assets/css/site.css" as="style">
 <link rel="stylesheet" href="assets/css/site.css">
 <script>
-/* Ativa os estilos de entrada antes do primeiro desenho da página, evitando piscadas. */
-if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
-    "IntersectionObserver" in window) {
-    document.documentElement.classList.add("page-reveal-ready", "page-loading");
-}
+/* Ativa o loading antes do primeiro desenho; a revelação usa IntersectionObserver quando disponível. */
+(() => {
+    const root = document.documentElement;
+    root.classList.add("page-loading");
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
+        "IntersectionObserver" in window) {
+        root.classList.add("page-reveal-ready");
+    }
+})();
 </script>
 <script src="assets/js/site.js" defer></script>
 </head>
