@@ -26,6 +26,7 @@
         window.setTimeout(() => {
             root.classList.remove("page-loading");
             root.classList.add("page-loaded", "page-entered");
+            document.dispatchEvent(new Event("page:entered"));
         }, remainingTime);
     }
 
@@ -38,7 +39,7 @@
     }
 })();
 
-/* Revelação progressiva do conteúdo em computadores, tablets e celulares. */
+/* Revelação progressiva: começa depois que a tela inicial de carregamento sai. */
 (() => {
     "use strict";
 
@@ -46,42 +47,50 @@
     const desktopPointer = window.matchMedia("(min-width: 761px) and (hover: hover) and (pointer: fine)");
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-    if (reducedMotion.matches || !("IntersectionObserver" in window) ||
-        !root.classList.contains("page-reveal-ready")) {
-        return;
-    }
-
-    if (desktopPointer.matches) {
-        root.classList.add("desktop-motion");
-    }
-
-    const observer = new IntersectionObserver((entries, activeObserver) => {
-        entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-            entry.target.classList.add("is-visible");
-            activeObserver.unobserve(entry.target);
-        });
-    }, {
-        root: null,
-        rootMargin: "0px 0px -7% 0px",
-        threshold: 0.06
-    });
-
-    let itemIndex = 0;
-    document.querySelectorAll(".section-header, .gift-card, .site-footer").forEach((element) => {
-        const isCard = element.classList.contains("gift-card");
-        const delay = desktopPointer.matches
-            ? (itemIndex % 4) * 70
-            : (itemIndex % 2) * 35;
-
-        if (isCard) {
-            element.style.setProperty("--reveal-delay", `${delay}ms`);
-            itemIndex += 1;
-        } else {
-            element.style.setProperty("--reveal-delay", "0ms");
+    function initializeReveal() {
+        if (reducedMotion.matches || !("IntersectionObserver" in window) ||
+            !root.classList.contains("page-reveal-ready")) {
+            return;
         }
-        observer.observe(element);
-    });
+
+        if (desktopPointer.matches) {
+            root.classList.add("desktop-motion");
+        }
+
+        const observer = new IntersectionObserver((entries, activeObserver) => {
+            entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add("is-visible");
+                activeObserver.unobserve(entry.target);
+            });
+        }, {
+            root: null,
+            rootMargin: "0px 0px -7% 0px",
+            threshold: 0.06
+        });
+
+        let itemIndex = 0;
+        document.querySelectorAll(".section-header, .gift-card, .site-footer").forEach((element) => {
+            const isCard = element.classList.contains("gift-card");
+            const delay = desktopPointer.matches
+                ? (itemIndex % 4) * 70
+                : (itemIndex % 2) * 35;
+
+            if (isCard) {
+                element.style.setProperty("--reveal-delay", `${delay}ms`);
+                itemIndex += 1;
+            } else {
+                element.style.setProperty("--reveal-delay", "0ms");
+            }
+            observer.observe(element);
+        });
+    }
+
+    if (root.classList.contains("page-loading")) {
+        document.addEventListener("page:entered", initializeReveal, { once: true });
+    } else {
+        initializeReveal();
+    }
 })();
 
 /*
