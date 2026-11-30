@@ -390,13 +390,20 @@
                 scroll-behavior: auto;
             }
 
-            *,
-            *::before,
-            *::after {
-                scroll-behavior: auto !important;
-                transition-duration: 0.01ms !important;
-                animation-duration: 0.01ms !important;
-                animation-iteration-count: 1 !important;
+            /* Mantém feedback visual suave, mas remove deslocamentos grandes. */
+            html.page-reveal-ready .section-header,
+            html.page-reveal-ready .gift-card,
+            html.page-reveal-ready .site-footer {
+                transform: none !important;
+                transition:
+                    opacity 650ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+                    box-shadow 450ms ease,
+                    background-color 450ms ease,
+                    color 450ms ease !important;
+            }
+
+            .page-loader__spinner {
+                animation: none !important;
             }
         }
     
@@ -1477,3 +1484,78 @@ html.page-loading .page-loader {
     }
 }
 
+
+
+/* Ajuste final de movimento: mantém a revelação e o hover com transições independentes. */
+@media (prefers-reduced-motion: no-preference) {
+    html.page-reveal-ready .section-header,
+    html.page-reveal-ready .gift-card,
+    html.page-reveal-ready .site-footer {
+        opacity: 0;
+        transform: translate3d(0, 52px, 0);
+        transition:
+            opacity 1250ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+            transform 1250ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+            box-shadow 680ms cubic-bezier(0.22, 1, 0.36, 1),
+            border-color 680ms cubic-bezier(0.22, 1, 0.36, 1),
+            background-color 560ms cubic-bezier(0.22, 1, 0.36, 1);
+        will-change: opacity, transform;
+    }
+
+    html.page-reveal-ready .section-header.is-visible,
+    html.page-reveal-ready .gift-card.is-visible,
+    html.page-reveal-ready .site-footer.is-visible {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+
+    html.page-reveal-ready .gift-card {
+        transition:
+            opacity 1250ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+            transform 680ms cubic-bezier(0.22, 1, 0.36, 1),
+            box-shadow 680ms cubic-bezier(0.22, 1, 0.36, 1),
+            border-color 680ms cubic-bezier(0.22, 1, 0.36, 1),
+            background-color 560ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .gift-card__button,
+    .gift-card__button--external,
+    .gift-card__button--pix {
+        transition:
+            transform 600ms cubic-bezier(0.22, 1, 0.36, 1),
+            box-shadow 600ms cubic-bezier(0.22, 1, 0.36, 1),
+            background-color 650ms cubic-bezier(0.22, 1, 0.36, 1),
+            background-position 800ms cubic-bezier(0.22, 1, 0.36, 1),
+            border-color 650ms cubic-bezier(0.22, 1, 0.36, 1),
+            color 650ms cubic-bezier(0.22, 1, 0.36, 1),
+            filter 650ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .gift-card__media img,
+    .couple-photo img {
+        transition:
+            transform 950ms cubic-bezier(0.22, 1, 0.36, 1),
+            filter 850ms cubic-bezier(0.22, 1, 0.36, 1),
+            box-shadow 850ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .pix-modal__close,
+    .pix-modal__copy,
+    .pix-modal__done {
+        transition:
+            transform 600ms cubic-bezier(0.22, 1, 0.36, 1),
+            box-shadow 600ms cubic-bezier(0.22, 1, 0.36, 1),
+            background-color 650ms cubic-bezier(0.22, 1, 0.36, 1),
+            border-color 650ms cubic-bezier(0.22, 1, 0.36, 1),
+            color 650ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+}
+
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+    html.page-reveal-ready .section-header,
+    html.page-reveal-ready .gift-card,
+    html.page-reveal-ready .site-footer {
+        transform: translate3d(0, 34px, 0);
+        transition-duration: 950ms;
+    }
+}
