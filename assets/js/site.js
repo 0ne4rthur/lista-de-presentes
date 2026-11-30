@@ -63,8 +63,12 @@
 
         const observer = new IntersectionObserver((entries) => {
             entries.forEach((entry) => {
-                // Alterna o estado nos dois sentidos: entrando e saindo da tela.
-                entry.target.classList.toggle("is-visible", entry.isIntersecting);
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("is-visible");
+                } else if (entry.intersectionRatio === 0) {
+                    // Só reinicia quando o elemento sai completamente da viewport.
+                    entry.target.classList.remove("is-visible");
+                }
             });
         }, {
             root: null,
