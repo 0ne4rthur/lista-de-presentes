@@ -49,7 +49,7 @@
     function initializeReveal() {
         if (!root.classList.contains("page-reveal-ready")) return;
 
-        const revealTargets = document.querySelectorAll(".section-header, .gift-card, .site-footer");
+        const revealTargets = document.querySelectorAll(".section-header, .gift-grid__item, .site-footer");
 
         if (window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
             !("IntersectionObserver" in window)) {
@@ -78,7 +78,7 @@
 
         let itemIndex = 0;
         revealTargets.forEach((element) => {
-            const isCard = element.classList.contains("gift-card");
+            const isCard = element.classList.contains("gift-grid__item");
             const delay = desktopPointer.matches
                 ? (itemIndex % 4) * 85
                 : (itemIndex % 2) * 55;
