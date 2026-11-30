@@ -1150,15 +1150,6 @@
                 filter: saturate(1.045) contrast(1.015);
             }
 
-            html.desktop-motion .gift-card__button {
-                transition:
-                    transform 360ms cubic-bezier(0.2, 0.72, 0.25, 1),
-                    box-shadow 360ms cubic-bezier(0.2, 0.72, 0.25, 1),
-                    background-color 360ms ease,
-                    border-color 360ms ease,
-                    color 360ms ease;
-            }
-
             html.desktop-motion .gift-card__button:hover {
                 transform: translate3d(0, -2px, 0);
                 box-shadow: 0 0.65rem 1.35rem rgb(0 0 0 / 13%);
