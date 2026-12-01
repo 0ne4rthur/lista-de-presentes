@@ -1652,8 +1652,8 @@ main.container::before {
     width: min(72vw, 560px);
     aspect-ratio: 1;
     margin: auto;
-    background: url("../images/selo-aa.svg") center / contain no-repeat;
-    opacity: 0.22;
+    background: url("../images/selo-aa.png") center / contain no-repeat;
+    opacity: 1;
     content: "";
     pointer-events: none;
 }
@@ -1661,6 +1661,12 @@ main.container::before {
 @media (max-width: 600px) {
     main.container::before {
         width: min(78vw, 390px);
-        opacity: 0.18;
+        opacity: 1;
     }
+}
+
+
+/* Cards levemente translúcidos para revelar o selo sem prejudicar a leitura. */
+.gift-card {
+    background: rgba(255, 255, 255, 0.88);
 }
