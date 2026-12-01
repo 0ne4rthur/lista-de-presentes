@@ -1260,16 +1260,16 @@ html.modal-open {
         opacity: 0;
         transform: translate3d(0, 46px, 0);
         transition:
-            opacity 1180ms var(--ease-soft),
-            transform 1180ms var(--ease-soft);
+            opacity var(--dur-block) var(--ease-soft),
+            transform var(--dur-block) var(--ease-soft);
     }
 
     html.page-reveal-ready .gift-grid__item {
         opacity: 0;
         transform: translate3d(0, 42px, 0);
         transition:
-            opacity 1250ms var(--ease-soft) var(--reveal-delay, 0ms),
-            transform 1250ms var(--ease-soft) var(--reveal-delay, 0ms);
+            opacity var(--dur-item) var(--ease-soft) var(--reveal-delay, 0ms),
+            transform var(--dur-item) var(--ease-soft) var(--reveal-delay, 0ms);
     }
 
     html.page-reveal-ready .section-header.is-visible,
@@ -1285,8 +1285,8 @@ html.modal-open {
         opacity: 0;
         translate: 0 26px;
         transition:
-            opacity 1000ms var(--ease-soft) var(--child-delay, 0ms),
-            translate 1100ms var(--ease-soft) var(--child-delay, 0ms);
+            opacity var(--dur-child-fade) var(--ease-soft) var(--child-delay, 0ms),
+            translate var(--dur-child-move) var(--ease-soft) var(--child-delay, 0ms);
     }
 
     /* Botões entram em varredura (clip-path) em vez de fade de opacidade: o fade de um
@@ -1296,8 +1296,8 @@ html.modal-open {
         clip-path: inset(-2rem 100% -3rem -2rem);
         translate: 0 22px;
         transition:
-            clip-path 1000ms var(--ease-soft) var(--child-delay, 0ms),
-            translate 1100ms var(--ease-soft) var(--child-delay, 0ms),
+            clip-path var(--dur-child-fade) var(--ease-soft) var(--child-delay, 0ms),
+            translate var(--dur-child-move) var(--ease-soft) var(--child-delay, 0ms),
             transform 900ms var(--ease-soft),
             box-shadow 900ms var(--ease-soft),
             filter 1000ms var(--ease-soft),
@@ -1540,7 +1540,7 @@ html.modal-open {
     html.perf-lite.page-reveal-ready .gift-grid__item.is-visible .gift-card__button {
         clip-path: none;
         transition:
-            translate 900ms var(--ease-soft) var(--child-delay, 0ms),
+            translate calc(var(--dur-child-move) * 0.82) var(--ease-soft) var(--child-delay, 0ms),
             transform 700ms var(--ease-soft),
             box-shadow 700ms var(--ease-soft),
             filter 700ms var(--ease-soft),
@@ -1561,4 +1561,43 @@ html.page-hidden *,
 html.page-hidden *::before,
 html.page-hidden *::after {
     animation-play-state: paused !important;
+}
+
+/* ==========================================================================
+   TOQUE (celular/tablet)
+   1) Durações da revelação em variáveis: no toque as animações são mais curtas,
+      para o conteúdo não ficar para trás do dedo em rolagens rápidas. O JS também
+      antecipa a entrada (começa antes de o cartão chegar à tela).
+   2) Retorno ao toque: a classe is-pressed é aplicada pelo JS (ver site.js) e
+      funciona como o hover do mouse, sem piscar no início de uma rolagem.
+   ========================================================================== */
+:root {
+    --dur-block: 1180ms;
+    --dur-item: 1250ms;
+    --dur-child-fade: 1000ms;
+    --dur-child-move: 1100ms;
+}
+
+@media (max-width: 760px), (hover: none), (pointer: coarse) {
+    :root {
+        --dur-block: 800ms;
+        --dur-item: 800ms;
+        --dur-child-fade: 650ms;
+        --dur-child-move: 750ms;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .gift-card.is-pressed {
+        transform: scale(0.99);
+    }
+
+    .gift-card__button.is-pressed {
+        transform: scale(0.97);
+        filter: brightness(0.96);
+    }
+
+    .gift-card__button--external.is-pressed {
+        background-color: #f1f1f1;
+    }
 }

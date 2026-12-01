@@ -74,7 +74,9 @@ document.addEventListener("visibilitychange", () => {
             });
         }, {
             root: null,
-            rootMargin: "-10% 0px -10% 0px",
+            /* Mouse: o item só entra quando já está 10% dentro da tela. Toque: começa 12% antes de
+               chegar à tela, para o conteúdo já estar animando quando o dedo o alcança. */
+            rootMargin: desktopPointer.matches ? "-10% 0px -10% 0px" : "0px 0px 12% 0px",
             threshold: 0.01
         });
 
@@ -647,4 +649,77 @@ const PIX_CONFIG = Object.freeze({
     });
 
     copyButton.addEventListener("click", copyPixCode);
+})();
+
+/* Retorno ao toque (substitui o hover do mouse): o cartão ou botão "afunda" levemente enquanto o
+   dedo está sobre ele. Só aparece depois de ~80 ms e é cancelado se o dedo se mover ou se o
+   navegador assumir o gesto como rolagem (pointercancel), então rolar sobre os cartões não pisca.
+   Um toque rápido (< 80 ms) mostra o efeito por um instante ao soltar. */
+(() => {
+    "use strict";
+
+    const PRESS_DELAY = 80;
+    const MIN_VISIBLE = 140;
+    const MOVE_TOLERANCE = 8;
+
+    let target = null;
+    let timer = 0;
+    let releaseTimer = 0;
+    let pressedAt = 0;
+    let startX = 0;
+    let startY = 0;
+
+    function press() {
+        if (!target) return;
+        window.clearTimeout(timer);
+        timer = 0;
+        pressedAt = performance.now();
+        target.classList.add("is-pressed");
+    }
+
+    function release(showQuickTap) {
+        const element = target;
+        target = null;
+        if (!element) return;
+
+        if (timer) {
+            window.clearTimeout(timer);
+            timer = 0;
+            if (!showQuickTap) return;
+            // toque rápido: mostra o retorno por um instante
+            element.classList.add("is-pressed");
+            pressedAt = performance.now();
+        }
+
+        const remaining = Math.max(0, MIN_VISIBLE - (performance.now() - pressedAt));
+        window.clearTimeout(releaseTimer);
+        releaseTimer = window.setTimeout(() => element.classList.remove("is-pressed"), remaining);
+    }
+
+    document.addEventListener("pointerdown", (event) => {
+        if (event.pointerType === "mouse") return;
+        const source = event.target instanceof Element ? event.target : null;
+        const found = source?.closest(".gift-card__button, .gift-card");
+        if (!found) return;
+
+        window.clearTimeout(releaseTimer);
+        if (target && target !== found) target.classList.remove("is-pressed");
+        target = found;
+        startX = event.clientX;
+        startY = event.clientY;
+        timer = window.setTimeout(press, PRESS_DELAY);
+    }, { passive: true });
+
+    document.addEventListener("pointermove", (event) => {
+        if (!target) return;
+        if (Math.hypot(event.clientX - startX, event.clientY - startY) > MOVE_TOLERANCE) {
+            window.clearTimeout(timer);
+            timer = 0;
+            target.classList.remove("is-pressed");
+            target = null;
+        }
+    }, { passive: true });
+
+    document.addEventListener("pointerup", () => release(true), { passive: true });
+    document.addEventListener("pointercancel", () => release(false), { passive: true });
 })();
