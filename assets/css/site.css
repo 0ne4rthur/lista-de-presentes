@@ -108,6 +108,8 @@
         }
 
         .hero {
+            position: relative;
+            z-index: 1;
             padding: clamp(3.5rem, 8vw, 6rem) var(--page-gutter)
                 clamp(5rem, 9vw, 7rem);
             background: linear-gradient(135deg, #000000, #494949);
