@@ -389,7 +389,6 @@ const PIX_CONFIG = Object.freeze({
     let closeTimer = null;
     let isClosing = false;
     let currentPixCode = "";
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     const money = new Intl.NumberFormat("pt-BR", {
         style: "currency",
@@ -560,11 +559,6 @@ const PIX_CONFIG = Object.freeze({
         dialog.classList.add("is-closing");
         clearTimeout(closeTimer);
 
-        if (reducedMotion.matches) {
-            dialog.close();
-            return;
-        }
-
         /* A animação fecha o diálogo ao terminar; o timeout é apenas uma proteção. */
         closeTimer = window.setTimeout(() => {
             if (dialog.open) dialog.close();
@@ -632,7 +626,9 @@ const PIX_CONFIG = Object.freeze({
 
     dialog.addEventListener("animationend", (event) => {
         if (event.target !== dialog || !isClosing) return;
-        if (event.animationName === "pix-modal-out" || event.animationName === "pix-modal-mobile-out") {
+        if (event.animationName === "pix-modal-out" ||
+            event.animationName === "pix-modal-mobile-out" ||
+            event.animationName === "pix-modal-fade-out") {
             clearTimeout(closeTimer);
             if (dialog.open) dialog.close();
         }
