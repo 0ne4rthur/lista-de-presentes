@@ -1637,3 +1637,30 @@ html.page-hidden *::after {
         animation: pix-backdrop-fade-out 240ms ease-in both;
     }
 }
+
+
+/* Selo A&A: marca d'água central entre o fundo floral e os cards. */
+main.container {
+    position: relative;
+    isolation: isolate;
+}
+
+main.container::before {
+    position: fixed;
+    z-index: -1;
+    inset: 0;
+    width: min(72vw, 560px);
+    aspect-ratio: 1;
+    margin: auto;
+    background: url("../images/selo-aa.svg") center / contain no-repeat;
+    opacity: 0.22;
+    content: "";
+    pointer-events: none;
+}
+
+@media (max-width: 600px) {
+    main.container::before {
+        width: min(78vw, 390px);
+        opacity: 0.18;
+    }
+}
