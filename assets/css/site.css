@@ -1639,13 +1639,8 @@ html.page-hidden *::after {
 }
 
 
-/* Selo A&A: marca d'água central entre o fundo floral e os cards. */
-main.container {
-    position: relative;
-    isolation: isolate;
-}
-
-main.container::before {
+/* Selo A&A: camada global atrás do cabeçalho, da foto e dos cards. */
+body::after {
     position: fixed;
     z-index: 0;
     inset: 0;
@@ -1658,21 +1653,30 @@ main.container::before {
     pointer-events: none;
 }
 
-/* Todo o conteúdo do main permanece acima do selo. */
-main.container > * {
+/* Cabeçalho e conteúdo ficam acima do selo; o fundo preto deixa o dourado aparecer suavemente. */
+.hero,
+.couple-photo,
+main.container {
     position: relative;
     z-index: 1;
 }
 
+.hero {
+    background: linear-gradient(
+        135deg,
+        rgb(0 0 0 / 86%),
+        rgb(35 35 35 / 86%)
+    );
+}
+
+/* Cards translúcidos: o selo aparece discretamente sem comprometer a leitura. */
+.gift-card {
+    background: rgba(255, 255, 255, 0.84);
+}
+
 @media (max-width: 600px) {
-    main.container::before {
+    body::after {
         width: min(78vw, 390px);
         opacity: 0.16;
     }
-}
-
-
-/* Cards levemente translúcidos para revelar o selo sem prejudicar a leitura. */
-.gift-card {
-    background: rgba(255, 255, 255, 0.88);
 }
