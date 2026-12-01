@@ -8,14 +8,49 @@
 <meta content="#111111" name="theme-color"/>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9D%A4%EF%B8%8F%3C/text%3E%3C/svg%3E"/>
 <title>Arthur &amp; Ana | Lista de Presentes</title>
-<link rel="preload" href="assets/images/floral-background.png" as="image" fetchpriority="high">
-<link rel="preload" href="assets/css/site.css?v=20261130-13" as="style">
-<link rel="stylesheet" href="assets/css/site.css?v=20261130-13">
+<link rel="preload" href="assets/images/floral-background.webp" as="image" type="image/webp">
+<link rel="preload" href="assets/css/site.css?v=20261201-1" as="style">
+<link rel="stylesheet" href="assets/css/site.css?v=20261201-1">
 <script>
 /* Ativa o loading antes do primeiro desenho; a revelação usa IntersectionObserver quando disponível. */
 (() => {
     const root = document.documentElement;
     root.classList.add("page-loading", "page-reveal-ready");
+
+    /* Nível de desempenho: perf-full, perf-balanced (padrão) ou perf-lite.
+       A escolha é conservadora: só vira "lite" com sinal claro de limitação e só vira
+       "full" quando o aparelho comprovadamente é forte. As APIs abaixo são indicadores,
+       não medições; se faltarem (Safari/Firefox), o resultado é "balanced".
+       Escolha manual: ?perf=full | balanced | lite (fica salvo); ?perf=auto volta ao automático. */
+    const nav = navigator;
+    const conn = nav.connection || {};
+    const levels = ["full", "balanced", "lite"];
+    let level = null;
+
+    try {
+        const requested = new URLSearchParams(location.search).get("perf");
+        if (levels.includes(requested)) localStorage.setItem("perf", requested);
+        else if (requested === "auto") localStorage.removeItem("perf");
+        const saved = localStorage.getItem("perf");
+        if (levels.includes(saved)) level = saved;
+    } catch (error) { /* armazenamento bloqueado: segue no automático */ }
+
+    if (!level) {
+        const memory = nav.deviceMemory;
+        const cores = nav.hardwareConcurrency;
+        const slowNetwork = /^(slow-2g|2g)$/.test(conn.effectiveType || "");
+        const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+        if (conn.saveData || slowNetwork || (memory && memory <= 2) ||
+            (memory && memory <= 4 && cores && cores <= 4)) {
+            level = "lite";
+        } else if (memory >= 8 && cores >= 8 && finePointer && conn.effectiveType !== "3g") {
+            level = "full";
+        } else {
+            level = "balanced";
+        }
+    }
+    root.classList.add("perf-" + level);
 
     /* Rede de segurança: se o site.js não carregar, a página não fica presa na tela de
        carregamento nem com o conteúdo invisível (as regras de revelação dependem dessas classes). */
@@ -26,7 +61,7 @@
     }, 10000);
 })();
 </script>
-<script src="assets/js/site.js?v=20261130-13" defer></script>
+<script src="assets/js/site.js?v=20261201-1" defer></script>
 </head>
 <body>
 <div class="page-loader" id="page-loader" role="status" aria-live="polite" aria-label="Carregando o site">
@@ -51,7 +86,7 @@
 </div>
 </header>
 <figure class="couple-photo">
-<img alt="Arthur e Ana" decoding="async" fetchpriority="high" src="images/casal.jpg"/>
+<img alt="Arthur e Ana" decoding="async" fetchpriority="high" height="134" src="images/casal.jpg" width="240"/>
 </figure>
 <main class="container">
 <section aria-labelledby="gift-section-title" class="gift-section">
@@ -63,7 +98,7 @@
 <li class="gift-grid__item">
 <article class="gift-card">
 <div class="gift-card__media">
-<img alt="Jogo de facas" decoding="async" loading="lazy" src="images/facas.jpg"/>
+<img alt="Jogo de facas" decoding="async" height="512" loading="lazy" width="640" src="images/facas.jpg"/>
 </div>
 <div class="gift-card__body">
 <h3 class="gift-card__title">Jogo de Facas</h3>
@@ -75,7 +110,7 @@
 <li class="gift-grid__item">
 <article class="gift-card">
 <div class="gift-card__media">
-<img alt="Assadeira de vidro" decoding="async" loading="lazy" src="images/assadeira.jpg"/>
+<img alt="Assadeira de vidro" decoding="async" height="512" loading="lazy" width="640" src="images/assadeira.jpg"/>
 </div>
 <div class="gift-card__body">
 <h3 class="gift-card__title">Assadeira de Vidro</h3>
@@ -87,7 +122,7 @@
 <li class="gift-grid__item">
 <article class="gift-card">
 <div class="gift-card__media">
-<img alt="Cesto de roupa" decoding="async" loading="lazy" src="images/cesto.jpg"/>
+<img alt="Cesto de roupa" decoding="async" height="512" loading="lazy" width="640" src="images/cesto.jpg"/>
 </div>
 <div class="gift-card__body">
 <h3 class="gift-card__title">Cesto de Roupa</h3>
@@ -99,7 +134,7 @@
 <li class="gift-grid__item">
 <article class="gift-card">
 <div class="gift-card__media">
-<img alt="Jogo de copos" decoding="async" loading="lazy" src="images/copos.jpg"/>
+<img alt="Jogo de copos" decoding="async" height="512" loading="lazy" width="640" src="images/copos.jpg"/>
 </div>
 <div class="gift-card__body">
 <h3 class="gift-card__title">Jogo de Copos</h3>
@@ -111,7 +146,7 @@
 <li class="gift-grid__item">
 <article class="gift-card">
 <div class="gift-card__media">
-<img alt="Jogo americano" decoding="async" loading="lazy" src="images/jogo-americano.jpg"/>
+<img alt="Jogo americano" decoding="async" height="512" loading="lazy" width="640" src="images/jogo-americano.jpg"/>
 </div>
 <div class="gift-card__body">
 <h3 class="gift-card__title">Jogo Americano</h3>
@@ -123,7 +158,7 @@
 <li class="gift-grid__item">
 <article class="gift-card">
 <div class="gift-card__media">
-<img alt="Boleira de vidro" decoding="async" loading="lazy" src="images/boleira.jpg"/>
+<img alt="Boleira de vidro" decoding="async" height="512" loading="lazy" width="640" src="images/boleira.jpg"/>
 </div>
 <div class="gift-card__body">
 <h3 class="gift-card__title">Boleira de Vidro</h3>
@@ -135,7 +170,7 @@
 <li class="gift-grid__item">
 <article class="gift-card">
 <div class="gift-card__media">
-<img alt="Sanduicheira" decoding="async" loading="lazy" src="images/sanduicheira.jpg"/>
+<img alt="Sanduicheira" decoding="async" height="512" loading="lazy" width="640" src="images/sanduicheira.jpg"/>
 </div>
 <div class="gift-card__body">
 <h3 class="gift-card__title">Sanduicheira</h3>
@@ -147,7 +182,7 @@
 <li class="gift-grid__item">
 <article class="gift-card">
 <div class="gift-card__media">
-<img alt="Tábua de passar roupa" decoding="async" loading="lazy" src="images/tabua-passar.jpg"/>
+<img alt="Tábua de passar roupa" decoding="async" height="512" loading="lazy" width="640" src="images/tabua-passar.jpg"/>
 </div>
 <div class="gift-card__body">
 <h3 class="gift-card__title">Tábua de Passar Roupa</h3>
@@ -159,7 +194,7 @@
 <li class="gift-grid__item">
 <article class="gift-card">
 <div class="gift-card__media">
-<img alt="Liquidificador compacto" decoding="async" loading="lazy" src="images/liquidificador.jpg"/>
+<img alt="Liquidificador compacto" decoding="async" height="512" loading="lazy" width="640" src="images/liquidificador.jpg"/>
 </div>
 <div class="gift-card__body">
 <h3 class="gift-card__title">Liquidificador Compacto</h3>
@@ -171,7 +206,7 @@
 <li class="gift-grid__item">
 <article class="gift-card">
 <div class="gift-card__media">
-<img alt="Cortina" decoding="async" loading="lazy" src="images/cortina.jpg"/>
+<img alt="Cortina" decoding="async" height="512" loading="lazy" width="640" src="images/cortina.jpg"/>
 </div>
 <div class="gift-card__body">
 <h3 class="gift-card__title">Cortina</h3>
@@ -183,7 +218,7 @@
 <li class="gift-grid__item">
 <article class="gift-card">
 <div class="gift-card__media">
-<img alt="Varão de cortina" decoding="async" loading="lazy" src="images/varao.jpg"/>
+<img alt="Varão de cortina" decoding="async" height="512" loading="lazy" width="640" src="images/varao.jpg"/>
 </div>
 <div class="gift-card__body">
 <h3 class="gift-card__title">Varão de Cortina</h3>
@@ -195,7 +230,7 @@
 <li class="gift-grid__item">
 <article class="gift-card">
 <div class="gift-card__media">
-<img alt="Estante de canto pequena" decoding="async" loading="lazy" src="images/estante.jpg"/>
+<img alt="Estante de canto pequena" decoding="async" height="512" loading="lazy" width="640" src="images/estante.jpg"/>
 </div>
 <div class="gift-card__body">
 <h3 class="gift-card__title">Estante de Canto Pequena</h3>
@@ -207,7 +242,7 @@
 <li class="gift-grid__item">
 <article class="gift-card">
 <div class="gift-card__media">
-<img alt="Jogo de pratos" decoding="async" loading="lazy" src="images/pratos.jpg"/>
+<img alt="Jogo de pratos" decoding="async" height="512" loading="lazy" width="640" src="images/pratos.jpg"/>
 </div>
 <div class="gift-card__body">
 <h3 class="gift-card__title">Jogo de Pratos</h3>
@@ -219,7 +254,7 @@
 <li class="gift-grid__item">
 <article class="gift-card">
 <div class="gift-card__media">
-<img alt="Jogo de talheres" decoding="async" loading="lazy" src="images/talheres.jpg"/>
+<img alt="Jogo de talheres" decoding="async" height="512" loading="lazy" width="640" src="images/talheres.jpg"/>
 </div>
 <div class="gift-card__body">
 <h3 class="gift-card__title">Jogo de Talheres</h3>
@@ -231,7 +266,7 @@
 <li class="gift-grid__item">
 <article class="gift-card">
 <div class="gift-card__media">
-<img alt="Jogo de toalhas de banho" decoding="async" loading="lazy" src="images/toalhas.jpg"/>
+<img alt="Jogo de toalhas de banho" decoding="async" height="512" loading="lazy" width="640" src="images/toalhas.jpg"/>
 </div>
 <div class="gift-card__body">
 <h3 class="gift-card__title">Jogo de Toalhas de Banho</h3>
@@ -243,7 +278,7 @@
 <li class="gift-grid__item">
 <article class="gift-card">
 <div class="gift-card__media">
-<img alt="Mop giratório" decoding="async" loading="lazy" src="images/mop.jpg"/>
+<img alt="Mop giratório" decoding="async" height="512" loading="lazy" width="640" src="images/mop.jpg"/>
 </div>
 <div class="gift-card__body">
 <h3 class="gift-card__title">Mop Giratório</h3>
@@ -255,7 +290,7 @@
 <li class="gift-grid__item">
 <article class="gift-card">
 <div class="gift-card__media">
-<img alt="Varal de chão vertical" decoding="async" loading="lazy" src="images/varal.jpg"/>
+<img alt="Varal de chão vertical" decoding="async" height="512" loading="lazy" width="640" src="images/varal.jpg"/>
 </div>
 <div class="gift-card__body">
 <h3 class="gift-card__title">Varal de Chão Vertical</h3>
@@ -267,7 +302,7 @@
 <li class="gift-grid__item">
 <article class="gift-card">
 <div class="gift-card__media">
-<img alt="Guarda-roupa" decoding="async" loading="lazy" src="images/guarda-roupa.jpg"/>
+<img alt="Guarda-roupa" decoding="async" height="512" loading="lazy" width="640" src="images/guarda-roupa.jpg"/>
 </div>
 <div class="gift-card__body">
 <h3 class="gift-card__title">Guarda-Roupa</h3>
@@ -279,7 +314,7 @@
 <li class="gift-grid__item">
 <article class="gift-card">
 <div class="gift-card__media">
-<img alt="Air fryer" decoding="async" loading="lazy" src="images/airfryer.jpg"/>
+<img alt="Air fryer" decoding="async" height="512" loading="lazy" width="640" src="images/airfryer.jpg"/>
 </div>
 <div class="gift-card__body">
 <h3 class="gift-card__title">Air Fryer</h3>
@@ -291,7 +326,7 @@
 <li class="gift-grid__item">
 <article class="gift-card">
 <div class="gift-card__media">
-<img alt="Batedeira" decoding="async" loading="lazy" src="images/batedeira.jpg"/>
+<img alt="Batedeira" decoding="async" height="512" loading="lazy" width="640" src="images/batedeira.jpg"/>
 </div>
 <div class="gift-card__body">
 <h3 class="gift-card__title">Batedeira</h3>
@@ -303,7 +338,7 @@
 <li class="gift-grid__item">
 <article class="gift-card">
 <div class="gift-card__media">
-<img alt="Torneira com filtro" decoding="async" loading="lazy" src="images/torneira.jpg"/>
+<img alt="Torneira com filtro" decoding="async" height="512" loading="lazy" width="640" src="images/torneira.jpg"/>
 </div>
 <div class="gift-card__body">
 <h3 class="gift-card__title">Torneira com Filtro</h3>
@@ -315,7 +350,7 @@
 <li class="gift-grid__item">
 <article class="gift-card">
 <div class="gift-card__media">
-<img alt="Parafusadeira" decoding="async" loading="lazy" src="images/parafusadeira.jpg"/>
+<img alt="Parafusadeira" decoding="async" height="512" loading="lazy" width="640" src="images/parafusadeira.jpg"/>
 </div>
 <div class="gift-card__body">
 <h3 class="gift-card__title">Parafusadeira</h3>
