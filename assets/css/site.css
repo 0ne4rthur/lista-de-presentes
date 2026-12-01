@@ -72,7 +72,7 @@
             position: fixed;
             z-index: -1;
             inset: 0;
-            background-image: url("../images/floral-background.png");
+            background-image: url("../images/floral-background.webp");
             background-position: center top;
             background-size: cover;
             background-repeat: no-repeat;
@@ -158,6 +158,7 @@
 
         .couple-photo img {
             width: 100%;
+            height: auto;
             aspect-ratio: 16 / 9;
             border-radius: clamp(1rem, 2vw, 1.5rem);
             box-shadow: 0 0.625rem 1.875rem rgb(0 0 0 / 15%);
@@ -1167,7 +1168,7 @@ html.page-loading .page-loader {
 
 /* Impede a página de rolar por trás do modal Pix (a barra fica reservada
    por scrollbar-gutter, então o layout não pula). */
-html:has(.pix-modal[open]) {
+html.modal-open {
     overflow: hidden;
 }
 
@@ -1472,4 +1473,92 @@ html:has(.pix-modal[open]) {
 @keyframes page-fade-in {
     from { opacity: 0; }
     to { opacity: 1; }
+}
+
+/* ==========================================================================
+   DESEMPENHO ADAPTATIVO
+   O <head> define uma classe em <html>: perf-full, perf-balanced ou perf-lite
+   (ver index.html). Sem classe de nível, vale o visual completo.
+
+   - full:     tudo como foi desenhado (desfoque na entrada, blur no modal...).
+   - balanced: mesmo movimento, sem os efeitos mais caros para a GPU:
+               desfoque animado (filter/backdrop-filter) e filtros no hover.
+   - lite:     balanced + sem recorte animado nos botões e com a sequência
+               interna do cartão mais curta (menos coisas animando ao mesmo tempo).
+   Tudo isso fica dentro de "no-preference" para nunca anular o modo
+   "reduzir movimento" definido acima.
+   ========================================================================== */
+@keyframes page-hero-entrance-soft {
+    from { opacity: 0; transform: translate3d(0, 20px, 0); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes page-photo-entrance-soft {
+    from { opacity: 0; transform: translate3d(0, 24px, 0) scale(0.986); }
+    to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes pix-backdrop-fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes pix-backdrop-fade-out {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    /* Entrada do topo sem desfoque animado (blur em elemento grande é o mais caro). */
+    html:is(.perf-balanced, .perf-lite).page-reveal-ready.page-entered .hero__inner {
+        animation-name: page-hero-entrance-soft;
+    }
+
+    html:is(.perf-balanced, .perf-lite).page-reveal-ready.page-entered .couple-photo {
+        animation-name: page-photo-entrance-soft;
+    }
+
+    /* Fundo do modal: escurece sem borrar a página inteira. */
+    html:is(.perf-balanced, .perf-lite) .pix-modal::backdrop {
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        animation-name: pix-backdrop-fade-in;
+    }
+
+    html:is(.perf-balanced, .perf-lite) .pix-modal.is-closing::backdrop {
+        animation-name: pix-backdrop-fade-out;
+    }
+
+    /* Hover: só transform (composição), sem refazer o filtro da imagem a cada quadro. */
+    html:is(.perf-balanced, .perf-lite) .gift-card:hover .gift-card__media img,
+    html:is(.perf-balanced, .perf-lite) .couple-photo:hover img {
+        filter: none;
+    }
+
+    /* lite: botões deslizam com o cartão, sem recorte (clip-path) animado. */
+    html.perf-lite.page-reveal-ready .gift-grid__item .gift-card__button,
+    html.perf-lite.page-reveal-ready .gift-grid__item.is-visible .gift-card__button {
+        clip-path: none;
+        transition:
+            translate 900ms var(--ease-soft) var(--child-delay, 0ms),
+            transform 700ms var(--ease-soft),
+            box-shadow 700ms var(--ease-soft),
+            filter 700ms var(--ease-soft),
+            background-color 500ms var(--ease-soft),
+            border-color 500ms var(--ease-soft),
+            color 500ms var(--ease-soft);
+    }
+
+    /* lite: sequência interna mais curta (4 passos em ~300 ms em vez de ~520 ms). */
+    html.perf-lite.page-reveal-ready .gift-grid__item.is-visible .gift-card__title { --child-delay: 50ms; }
+    html.perf-lite.page-reveal-ready .gift-grid__item.is-visible .gift-card__price { --child-delay: 130ms; }
+    html.perf-lite.page-reveal-ready .gift-grid__item.is-visible .gift-card__button--pix { --child-delay: 210ms; }
+    html.perf-lite.page-reveal-ready .gift-grid__item.is-visible .gift-card__button--external { --child-delay: 290ms; }
+}
+
+/* Aba em segundo plano: congela animações em andamento (ex.: o spinner do loader). */
+html.page-hidden *,
+html.page-hidden *::before,
+html.page-hidden *::after {
+    animation-play-state: paused !important;
 }

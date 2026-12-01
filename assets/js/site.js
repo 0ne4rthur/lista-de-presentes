@@ -39,6 +39,11 @@
     }
 })();
 
+/* Aba em segundo plano: congela animações em andamento e retoma ao voltar (sem reiniciá-las). */
+document.addEventListener("visibilitychange", () => {
+    document.documentElement.classList.toggle("page-hidden", document.hidden);
+});
+
 /* Revelação progressiva: começa depois que a tela inicial de carregamento sai. */
 (() => {
     "use strict";
@@ -73,12 +78,14 @@
             threshold: 0.01
         });
 
+        /* Em "lite" o escalonamento usa só 2 colunas de atraso: menos itens em movimento ao mesmo tempo. */
+        const staggerColumns = root.classList.contains("perf-lite") ? 2 : (desktopPointer.matches ? 4 : 2);
+        const staggerStep = staggerColumns === 4 ? 85 : 55;
+
         let itemIndex = 0;
         revealTargets.forEach((element) => {
             const isCard = element.classList.contains("gift-grid__item");
-            const delay = desktopPointer.matches
-                ? (itemIndex % 4) * 85
-                : (itemIndex % 2) * 55;
+            const delay = (itemIndex % staggerColumns) * staggerStep;
 
             if (isCard) {
                 element.style.setProperty("--reveal-delay", `${delay}ms`);
@@ -333,9 +340,16 @@ const QrPix = (() => {
     const size = matrix.length;
     const quiet = 4;
     const path = [];
+    // Módulos escuros vizinhos na mesma linha viram um único retângulo: o desenho é idêntico,
+    // mas o SVG fica bem menor e é mais barato de interpretar e rasterizar.
     for (let y = 0; y < size; y++) {
-      for (let x = 0; x < size; x++) {
-        if (matrix[y][x]) path.push(`M${x + quiet},${y + quiet}h1v1h-1z`);
+      let x = 0;
+      while (x < size) {
+        if (!matrix[y][x]) { x++; continue; }
+        let run = 1;
+        while (x + run < size && matrix[y][x + run]) run++;
+        path.push(`M${x + quiet},${y + quiet}h${run}v1h-${run}z`);
+        x += run;
       }
     }
     const full = size + quiet * 2;
@@ -477,6 +491,29 @@ const PIX_CONFIG = Object.freeze({
         copyStatus.classList.toggle("is-error", isError);
     }
 
+    /* O QR Code é calculado uma vez por presente e guardado: o cálculo acontece quando o dedo ou o
+       mouse chega ao botão (antes do clique), e não no meio da animação de abertura do modal. */
+    const pixCache = new Map();
+
+    function preparePix(amount, txid) {
+        const key = `${amount}|${txid}`;
+        let entry = pixCache.get(key);
+        if (!entry) {
+            const payload = createPixPayload(amount, txid);
+            entry = { payload, svg: QrPix.toSvg(payload) };
+            pixCache.set(key, entry); // erros de configuração não entram no cache (a função lança antes)
+        }
+        return entry;
+    }
+
+    function warmPix(event) {
+        const trigger = event.target instanceof Element ? event.target.closest("[data-pix-open]") : null;
+        if (!trigger) return;
+        try {
+            preparePix(Number(trigger.dataset.amount), trigger.dataset.txid || trigger.dataset.giftName || "Presente");
+        } catch (error) { /* o erro é exibido ao abrir o modal */ }
+    }
+
     function openPixModal(trigger) {
         if (dialog.open) return;
         returnFocusElement = trigger;
@@ -497,9 +534,8 @@ const PIX_CONFIG = Object.freeze({
         setCopyStatus("");
 
         try {
-            const payload = createPixPayload(amount, txid);
-            const qrSvg = QrPix.toSvg(payload);
-            qrContainer.innerHTML = qrSvg;
+            const { payload, svg } = preparePix(amount, txid);
+            qrContainer.innerHTML = svg;
             pixCodeField.value = payload;
             currentPixCode = payload;
             copyButton.disabled = false;
@@ -511,6 +547,7 @@ const PIX_CONFIG = Object.freeze({
         }
 
         modalPanel.scrollTop = 0;
+        document.documentElement.classList.add("modal-open");
         dialog.showModal();
         requestAnimationFrame(() => closeButton?.focus());
     }
@@ -551,6 +588,10 @@ const PIX_CONFIG = Object.freeze({
             pixCodeField.select();
         }
     }
+
+    document.addEventListener("pointerover", warmPix, { passive: true });
+    document.addEventListener("touchstart", warmPix, { passive: true });
+    document.addEventListener("focusin", warmPix);
 
     /* Abre o modal somente pelos botões de pagamento Pix. */
     document.addEventListener("click", (event) => {
@@ -596,6 +637,7 @@ const PIX_CONFIG = Object.freeze({
     });
 
     dialog.addEventListener("close", () => {
+        document.documentElement.classList.remove("modal-open");
         clearTimeout(closeTimer);
         dialog.classList.remove("is-closing");
         isClosing = false;
