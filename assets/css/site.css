@@ -1639,41 +1639,47 @@ html.page-hidden *::after {
 }
 
 
-/* Selo A&A: camada global atrás do cabeçalho, da foto e dos cards. */
+/* Selo A&A: centralizado em uma camada própria, atrás do conteúdo. */
+body {
+    isolation: isolate;
+}
+
 body::after {
     position: fixed;
     z-index: 0;
-    inset: 0;
+    top: 50%;
+    left: 50%;
     width: min(72vw, 560px);
-    aspect-ratio: 1;
-    margin: auto;
-    background: url("../images/selo-aa.png") center / contain no-repeat;
+    height: min(72vw, 560px);
+    margin: 0;
+    transform: translate(-50%, -50%);
+    background-image: url("../images/selo-aa.png");
+    background-position: center;
+    background-size: contain;
+    background-repeat: no-repeat;
     opacity: 0.18;
     content: "";
     pointer-events: none;
 }
 
-/* O selo fica abaixo da faixa, do título, da foto do casal e do conteúdo. */
+/* Mantém todos os elementos de conteúdo acima do selo. */
 .hero,
 .couple-photo,
-main.container {
+main.container,
+.site-footer {
     position: relative;
     z-index: 1;
 }
 
-/* Restaura integralmente o fundo original da faixa superior. */
-.hero {
-    background: linear-gradient(135deg, #000000, #494949);
-}
-
-/* Cards com transparência real para deixar o monograma aparecer por trás. */
+/* Transparência aplicada diretamente à superfície dos cards. */
 .gift-card {
-    background: rgba(255, 255, 255, 0.70);
+    background-color: rgba(255, 255, 255, 0.70);
 }
 
 @media (max-width: 600px) {
     body::after {
         width: min(78vw, 390px);
+        height: min(78vw, 390px);
         opacity: 0.16;
     }
 }
