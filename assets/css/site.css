@@ -1601,3 +1601,39 @@ html.page-hidden *::after {
         background-color: #f1f1f1;
     }
 }
+
+/* ==========================================================================
+   MODAL PIX COM "REDUZIR MOVIMENTO"
+   Antes o modal abria e fechava de uma vez. Agora faz só um fade (sem deslizar,
+   escalar nem borrar o fundo), em abertura e fechamento.
+   ========================================================================== */
+@keyframes pix-modal-fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes pix-modal-fade-out {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pix-modal[open] {
+        animation: pix-modal-fade-in 260ms ease-out both;
+    }
+
+    .pix-modal.is-closing {
+        animation: pix-modal-fade-out 240ms ease-in both;
+        pointer-events: none;
+    }
+
+    .pix-modal::backdrop {
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        animation: pix-backdrop-fade-in 260ms ease-out both;
+    }
+
+    .pix-modal.is-closing::backdrop {
+        animation: pix-backdrop-fade-out 240ms ease-in both;
+    }
+}
