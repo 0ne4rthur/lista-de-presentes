@@ -1653,7 +1653,7 @@ body::after {
     pointer-events: none;
 }
 
-/* Cabeçalho e conteúdo ficam acima do selo; o fundo preto deixa o dourado aparecer suavemente. */
+/* O selo fica abaixo da faixa, do título, da foto do casal e do conteúdo. */
 .hero,
 .couple-photo,
 main.container {
@@ -1661,17 +1661,14 @@ main.container {
     z-index: 1;
 }
 
+/* Restaura integralmente o fundo original da faixa superior. */
 .hero {
-    background: linear-gradient(
-        135deg,
-        rgb(0 0 0 / 86%),
-        rgb(35 35 35 / 86%)
-    );
+    background: linear-gradient(135deg, #000000, #494949);
 }
 
-/* Cards translúcidos: o selo aparece discretamente sem comprometer a leitura. */
+/* Cards com transparência real para deixar o monograma aparecer por trás. */
 .gift-card {
-    background: rgba(255, 255, 255, 0.84);
+    background: rgba(255, 255, 255, 0.70);
 }
 
 @media (max-width: 600px) {
