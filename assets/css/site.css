@@ -1647,21 +1647,27 @@ main.container {
 
 main.container::before {
     position: fixed;
-    z-index: -1;
+    z-index: 0;
     inset: 0;
     width: min(72vw, 560px);
     aspect-ratio: 1;
     margin: auto;
     background: url("../images/selo-aa.png") center / contain no-repeat;
-    opacity: 1;
+    opacity: 0.18;
     content: "";
     pointer-events: none;
+}
+
+/* Todo o conteúdo do main permanece acima do selo. */
+main.container > * {
+    position: relative;
+    z-index: 1;
 }
 
 @media (max-width: 600px) {
     main.container::before {
         width: min(78vw, 390px);
-        opacity: 1;
+        opacity: 0.16;
     }
 }
 
