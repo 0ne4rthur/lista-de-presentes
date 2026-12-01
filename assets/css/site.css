@@ -1637,3 +1637,51 @@ html.page-hidden *::after {
         animation: pix-backdrop-fade-out 240ms ease-in both;
     }
 }
+
+/* ==========================================================================
+   MARCA D'ÁGUA "A&A"
+   Monograma dourado (vetor, assets/images/monograma.svg) fixo no centro da tela,
+   por cima do conteúdo e bem sutil: o centro do fundo floral fica quase sempre
+   atrás dos cards, então só uma camada fixa por cima o mantém visível.
+   - "multiply" faz o dourado aparecer no branco sem clarear texto e botões escuros.
+   - Nível econômico (perf-lite): dourado comum, sem mistura de cores (mais leve).
+   - Não captura toque nem clique; entra em fade junto com a página.
+   Para ajustar a intensidade, mude só --watermark-opacity.
+   ========================================================================== */
+:root {
+    --watermark-opacity: 0.5;
+}
+
+html.perf-lite {
+    --watermark-opacity: 0.3;
+}
+
+body::after {
+    position: fixed;
+    z-index: 2;
+    top: 50%;
+    left: 50%;
+    width: min(68vw, 460px);
+    aspect-ratio: 742 / 340;
+    background: url("../images/monograma.svg") center / contain no-repeat;
+    content: "";
+    mix-blend-mode: multiply;
+    opacity: var(--watermark-opacity);
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+}
+
+html.perf-lite body::after {
+    mix-blend-mode: normal;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    html.page-reveal-ready body::after {
+        opacity: 0;
+    }
+
+    html.page-reveal-ready.page-entered body::after {
+        opacity: var(--watermark-opacity);
+        transition: opacity 1800ms ease 500ms;
+    }
+}
