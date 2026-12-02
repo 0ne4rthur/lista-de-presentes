@@ -73,9 +73,9 @@
             z-index: -1;
             inset: 0;
             background-image: url("../images/floral-background.webp");
-            background-position: center top;
-            background-size: cover;
-            background-repeat: no-repeat;
+            background-position: left top;
+            background-size: 720px 760px;
+            background-repeat: repeat;
             content: "";
             pointer-events: none;
         }
