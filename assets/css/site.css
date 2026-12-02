@@ -1686,7 +1686,7 @@ main.container,
 .seal-ribbons::after {
     position: absolute;
     top: 50%;
-    width: calc((100vw - min(72vw, 560px)) / 2 + 28px);
+    width: calc((100vw - min(72vw, 560px)) / 2 + 104px);
     height: 30px;
     transform: translateY(-50%);
     border-top: 1px solid rgb(112 75 20 / 68%);
@@ -1721,7 +1721,7 @@ main.container,
 @media (max-width: 600px) {
     .seal-ribbons::before,
     .seal-ribbons::after {
-        width: calc((100vw - min(78vw, 390px)) / 2 + 18px);
+        width: calc((100vw - min(78vw, 390px)) / 2 + 72px);
         height: 22px;
     }
 
