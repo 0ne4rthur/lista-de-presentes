@@ -1640,7 +1640,7 @@ html.page-hidden *::after {
 
 /* ==========================================================================
    MARCA D'ÁGUA "A&A"
-   Monograma dourado (vetor, assets/images/monograma.svg) fixo no centro da tela,
+   Selo de lacre dourado com as iniciais A&A em relevo (vetor, assets/images/selo.svg), fixo no centro da tela,
    por cima do conteúdo e bem sutil: o centro do fundo floral fica quase sempre
    atrás dos cards, então só uma camada fixa por cima o mantém visível.
    - "multiply" faz o dourado aparecer no branco sem clarear texto e botões escuros.
@@ -1649,11 +1649,11 @@ html.page-hidden *::after {
    Para ajustar a intensidade, mude só --watermark-opacity.
    ========================================================================== */
 :root {
-    --watermark-opacity: 0.5;
+    --watermark-opacity: 0.6;
 }
 
 html.perf-lite {
-    --watermark-opacity: 0.3;
+    --watermark-opacity: 0.45;
 }
 
 body::after {
@@ -1661,9 +1661,9 @@ body::after {
     z-index: 2;
     top: 50%;
     left: 50%;
-    width: min(68vw, 460px);
-    aspect-ratio: 742 / 340;
-    background: url("../images/monograma.svg") center / contain no-repeat;
+    width: min(56vw, 320px);
+    aspect-ratio: 1;
+    background: url("../images/selo.svg") center / contain no-repeat;
     content: "";
     mix-blend-mode: multiply;
     opacity: var(--watermark-opacity);
