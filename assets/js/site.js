@@ -365,6 +365,8 @@ const QrPix = (() => {
 const PIX_CONFIG = Object.freeze({
     key: "d5e30fe7-2a9a-4deb-b7e5-2db449927ede",
     receiverName: "ARTHUR ABREU SCHIMANSKI D",
+    /* Apenas exibição no modal; o código Pix usa receiverName (limite de 25 caracteres). */
+    receiverDisplayName: "ARTHUR ABREU SCHIMANSKI DA SILVA",
     merchantCity: "SAO PAULO"
 });
 
@@ -527,7 +529,7 @@ const PIX_CONFIG = Object.freeze({
         const txid = trigger.dataset.txid || giftName;
 
         giftNameElement.textContent = giftName;
-        receiverElement.textContent = PIX_CONFIG.receiverName || "Nome do recebedor não configurado";
+        receiverElement.textContent = PIX_CONFIG.receiverDisplayName || PIX_CONFIG.receiverName || "Nome do recebedor não configurado";
         amountElement.textContent = Number.isFinite(amount) ? money.format(amount) : "Valor não informado";
         pixCodeField.value = "";
         currentPixCode = "";
