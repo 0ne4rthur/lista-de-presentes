@@ -1673,7 +1673,7 @@ main.container,
     z-index: 2;
 }
 
-/* Duas pontas de cetim dourado partem das laterais do selo. */
+/* Cetim dourado com caimento, brilho e dobras orgânicas. */
 .seal-ribbons {
     position: fixed;
     z-index: 0;
@@ -1687,42 +1687,56 @@ main.container,
     position: absolute;
     top: 50%;
     width: calc((100vw - min(72vw, 560px)) / 2 + 104px);
-    height:  120px;
+    height: 120px;
     transform: translateY(-50%);
-    border-top: 1px solid rgb(112 75 20 / 68%);
-    border-bottom: 1px solid rgb(112 75 20 / 72%);
     background:
+        linear-gradient(112deg,
+            transparent 0 8%,
+            rgb(92 58 12 / 28%) 9%,
+            rgb(255 246 211 / 42%) 11%,
+            transparent 15% 35%,
+            rgb(112 73 18 / 18%) 38%,
+            rgb(255 247 218 / 38%) 42%,
+            transparent 48% 72%,
+            rgb(91 57 13 / 20%) 76%,
+            rgb(255 244 204 / 34%) 80%,
+            transparent 85%),
         linear-gradient(180deg,
-            #80601f 0%,
-            #bd9139 8%,
-            #f5e2a8 19%,
-            #d9b45f 32%,
-            #fff3c9 47%,
-            #e2c16f 59%,
-            #bd8d35 76%,
-            #f0d58b 88%,
-            #80601f 100%);
-    box-shadow:
-        0 4px 10px rgb(55 37 12 / 28%),
-        0 1px 2px rgb(255 255 255 / 60%),
-        inset 0 3px 3px rgb(255 255 255 / 72%),
-        inset 0 -4px 5px rgb(91 60 12 / 38%);
+            #76531b 0%,
+            #b98731 7%,
+            #e8c875 17%,
+            #fff0bd 29%,
+            #d5ad56 42%,
+            #fff5d4 51%,
+            #e4c16e 63%,
+            #b9822c 79%,
+            #f0d58c 91%,
+            #76531b 100%);
+    clip-path: polygon(
+        0 17%, 7% 12%, 15% 16%, 24% 10%, 34% 15%,
+        44% 9%, 54% 15%, 64% 10%, 74% 16%, 84% 11%,
+        93% 16%, 100% 12%, 100% 86%, 92% 91%, 82% 85%,
+        72% 92%, 62% 86%, 52% 92%, 42% 85%, 32% 91%,
+        22% 84%, 12% 90%, 5% 84%, 0 88%);
+    filter: drop-shadow(0 5px 5px rgb(55 37 12 / 25%));
     content: "";
 }
 
 .seal-ribbons::before {
     left: 0;
+    transform: translateY(-50%) rotate(-1.4deg);
 }
 
 .seal-ribbons::after {
     right: 0;
+    transform: translateY(-50%) rotate(1.4deg) scaleX(-1);
 }
 
 @media (max-width: 600px) {
     .seal-ribbons::before,
     .seal-ribbons::after {
         width: calc((100vw - min(78vw, 390px)) / 2 + 72px);
-        height:  88px;
+        height: 88px;
     }
 
     body::after {
