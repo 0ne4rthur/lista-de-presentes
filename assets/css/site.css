@@ -1659,7 +1659,7 @@ body::after {
     background-position: center;
     background-size: contain;
     background-repeat: no-repeat;
-    opacity: 0.18;
+    opacity: 0.28;
     content: "";
     pointer-events: none;
 }
@@ -1682,6 +1682,6 @@ main.container,
     body::after {
         width: min(78vw, 390px);
         height: min(78vw, 390px);
-        opacity: 0.16;
+        opacity: 0.25;
     }
 }
