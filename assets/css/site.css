@@ -1682,6 +1682,6 @@ main.container,
     body::after {
         width: min(78vw, 390px);
         height: min(78vw, 390px);
-        opacity: 0.55;
+        opacity: 0.58;
     }
 }
