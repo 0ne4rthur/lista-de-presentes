@@ -1673,7 +1673,7 @@ main.container,
     z-index: 2;
 }
 
-/* Fitas de cetim dourado: partem das laterais do selo e alcançam as bordas. */
+/* Fita contínua de cetim dourado, passando por trás do selo A&A. */
 .seal-ribbons {
     position: fixed;
     z-index: 0;
@@ -1682,58 +1682,60 @@ main.container,
     pointer-events: none;
 }
 
-.seal-ribbons__left,
-.seal-ribbons__right {
+.seal-ribbons::before {
     position: absolute;
     top: 50%;
-    width: calc(50% - min(36vw, 280px));
-    height: 16px;
-    transform: translateY(-50%);
-    border: 1px solid rgb(126 82 12 / 52%);
-    border-radius: 3px;
-    background:
-        linear-gradient(
-            180deg,
-            #8c5b12 0%,
-            #f6df98 13%,
-            #d6ad50 29%,
-            #fff0b0 45%,
-            #c18a27 63%,
-            #f4d77f 82%,
-            #8b5a12 100%
-        );
-    box-shadow:
-        0 2px 5px rgb(75 47 8 / 28%),
-        inset 0 1px 1px rgb(255 255 255 / 88%),
-        inset 0 -2px 3px rgb(91 55 5 / 38%);
-}
-
-.seal-ribbons__left {
-    left: 0;
-}
-
-.seal-ribbons__right {
     right: 0;
+    left: 0;
+    height: 20px;
+    transform: translateY(-50%);
+    border-top: 1px solid rgb(112 75 20 / 58%);
+    border-bottom: 1px solid rgb(112 75 20 / 62%);
+    background:
+        linear-gradient(180deg,
+            #8a641f 0%,
+            #c79b43 8%,
+            #f5e2a8 19%,
+            #d9b45f 32%,
+            #fff1c4 47%,
+            #e2c16f 59%,
+            #c29438 76%,
+            #f0d58b 88%,
+            #8d6725 100%);
+    box-shadow:
+        0 3px 8px rgb(55 37 12 / 25%),
+        0 1px 2px rgb(255 255 255 / 55%),
+        inset 0 2px 2px rgb(255 255 255 / 68%),
+        inset 0 -3px 4px rgb(91 60 12 / 34%);
+    content: "";
 }
 
-.seal-ribbons__left::after,
-.seal-ribbons__right::after {
+.seal-ribbons::after {
     position: absolute;
-    top: 2px;
+    top: calc(50% - 6px);
     right: 0;
     left: 0;
     height: 2px;
-    border-radius: inherit;
-    background: linear-gradient(90deg, transparent, rgb(255 255 235 / 82%), transparent);
+    transform: translateY(-50%);
+    background: linear-gradient(90deg,
+        rgb(255 249 224 / 12%) 0%,
+        rgb(255 250 229 / 70%) 18%,
+        rgb(255 255 242 / 88%) 50%,
+        rgb(255 250 229 / 70%) 82%,
+        rgb(255 249 224 / 12%) 100%);
+    box-shadow: 0 1px 2px rgb(105 73 19 / 22%);
     content: "";
-    opacity: 0.9;
+    opacity: 0.82;
 }
 
 @media (max-width: 600px) {
-    .seal-ribbons__left,
-    .seal-ribbons__right {
-        width: calc(50% - min(39vw, 195px));
-        height: 12px;
+    .seal-ribbons::before {
+        height: 15px;
+    }
+
+    .seal-ribbons::after {
+        top: calc(50% - 4px);
+        height: 1px;
     }
 }
 
