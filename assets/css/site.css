@@ -1687,7 +1687,7 @@ main.container,
     position: absolute;
     top: 50%;
     width: calc((100vw - min(72vw, 560px)) / 2 + 104px);
-    height: 30px;
+    height:  120px;
     transform: translateY(-50%);
     border-top: 1px solid rgb(112 75 20 / 68%);
     border-bottom: 1px solid rgb(112 75 20 / 72%);
@@ -1722,7 +1722,7 @@ main.container,
     .seal-ribbons::before,
     .seal-ribbons::after {
         width: calc((100vw - min(78vw, 390px)) / 2 + 72px);
-        height: 22px;
+        height:  88px;
     }
 
     body::after {
