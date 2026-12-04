@@ -1677,3 +1677,36 @@ main.container,
 .gift-card {
     background-color: rgba(255, 255, 255, 0.42);
 }
+
+
+/* Cartão de apresentação da história do casal, logo após a fotografia. */
+.story-card {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: min(calc(100% - var(--page-gutter) - var(--page-gutter)), 56.25rem);
+    margin: clamp(1.5rem, 3.5vw, 2.5rem) auto 0;
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    border: 1px solid var(--color-border);
+    border-radius: var(--card-radius);
+    background: rgba(255, 255, 255, 0.58);
+    box-shadow: var(--soft-shadow);
+    text-align: center;
+}
+
+.story-card p {
+    max-width: 58ch;
+    margin: 0;
+    color: var(--color-heading);
+    font-size: clamp(1.05rem, 2vw, 1.25rem);
+    line-height: 1.8;
+    text-wrap: pretty;
+}
+
+.section-payment-note {
+    margin: 0.85rem auto 0;
+    color: var(--color-muted);
+    font-size: 0.95rem;
+    text-wrap: pretty;
+}
