@@ -1713,6 +1713,13 @@ main.container,
     font-size: clamp(1.05rem, 2vw, 1.25rem);
     line-height: 1.8;
     text-wrap: pretty;
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: none;
+}
+
+.story-card__nowrap {
+    white-space: nowrap;
 }
 
 .section-payment-note {
