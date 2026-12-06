@@ -156,15 +156,19 @@
             z-index: 1;
             width: min(calc(100% - var(--page-gutter) - var(--page-gutter)), 56.25rem);
             margin: clamp(-3.5rem, -5vw, -2rem) auto 0;
+            aspect-ratio: 4 / 2.67;
+            overflow: hidden;
+            border-radius: clamp(1rem, 2vw, 1.5rem);
+            box-shadow: 0 0.625rem 1.875rem rgb(0 0 0 / 15%);
         }
 
         .couple-photo img {
+            display: block;
             width: 100%;
-            height: auto;
-            aspect-ratio: 16 / 9;
-            border-radius: clamp(1rem, 2vw, 1.5rem);
-            box-shadow: 0 0.625rem 1.875rem rgb(0 0 0 / 15%);
+            height: 100%;
             object-fit: cover;
+            object-position: center top;
+            transform-origin: center top;
         }
 
         .container {
@@ -1413,7 +1417,7 @@ html.modal-open {
     }
 
     .couple-photo:hover img {
-        transform: scale(1.008);
+        transform: none;
         box-shadow: 0 1.1rem 2.8rem rgb(0 0 0 / 19%);
         filter: saturate(1.035);
     }
