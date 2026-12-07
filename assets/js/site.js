@@ -67,6 +67,7 @@ document.addEventListener("visibilitychange", () => {
             entries.forEach((entry) => {
                 if (entry.isIntersecting) {
                     entry.target.classList.add("is-visible");
+                    if (!desktopPointer.matches) observer.unobserve(entry.target);
                 } else {
                     // Ao sair da área observada por cima ou por baixo, prepara a próxima entrada.
                     entry.target.classList.remove("is-visible");

@@ -27,7 +27,7 @@
         }
 
         html {
-            min-width: 320px;
+            min-width: 0;
             scroll-behavior: smooth;
             scroll-padding-block: 1rem;
             scrollbar-width: thin;
@@ -82,7 +82,7 @@
 
         body {
             position: relative;
-            min-width: 320px;
+            min-width: 0;
             margin: 0;
             background: transparent;
             color: var(--color-text);
@@ -1810,4 +1810,111 @@ html.story-reveal-ready .story-card { transition: opacity 750ms ease, transform 
 @media (prefers-reduced-motion: reduce) {
     html.story-reveal-ready .story-card:not(.is-visible) { transform: none; }
     html.story-reveal-ready .story-card { transition: none; }
+}
+
+/* Layout mobile: preserva a moldura inteira, sem rolagem horizontal. */
+@media (max-width: 760px) {
+    html { scrollbar-gutter: auto; }
+    :root { --page-gutter: clamp(0.75rem, 4vw, 1.25rem); }
+    .wedding-intro {
+        min-height: 100vh;
+        min-height: 100svh;
+        padding-bottom: max(1rem, env(safe-area-inset-bottom));
+    }
+    .wedding-intro .hero {
+        padding: clamp(1.5rem, 5svh, 3rem) var(--page-gutter) 3.5rem;
+    }
+    .hero__title {
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        column-gap: 0.25em;
+        row-gap: 0.15em;
+        font-size: clamp(1.5rem, 7vw, 2.65rem);
+        margin: 0;
+        line-height: 1.2;
+    }
+    .hero__title > span { white-space: nowrap; }
+    .wedding-intro .couple-photo {
+        width: min(calc(100% - var(--page-gutter) - var(--page-gutter)), 32rem);
+        margin: -1.75rem auto 0;
+        flex-shrink: 0;
+    }
+    .story-card {
+        width: calc(100% - var(--page-gutter) - var(--page-gutter));
+        padding: clamp(1rem, 4.5vw, 1.75rem);
+        margin: 1rem auto 0;
+        gap: 1rem;
+    }
+    .story-card p {
+        width: 100%;
+        min-width: 0;
+        font-size: clamp(1rem, 3.8vw, 1.15rem);
+        line-height: 1.65;
+        overflow-wrap: anywhere;
+    }
+    .story-card__verse cite { display: block; margin-top: 0.35rem; white-space: normal; }
+    .container { padding-block: 2.25rem 3rem; }
+    .section-header { margin-block-end: 1.5rem; }
+    .section-title { font-size: clamp(1.6rem, 5.8vw, 2.1rem); }
+    .section-header .section-description {
+        padding: 1rem;
+        font-size: 1rem;
+        line-height: 1.6;
+    }
+    .section-header .section-payment-note {
+        max-width: 100%;
+        font-size: 0.94rem;
+        overflow-wrap: anywhere;
+    }
+    .gift-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.85rem; }
+    .gift-card { border-radius: 1rem; }
+    .gift-card__media { aspect-ratio: 5 / 4; }
+    .gift-card__body { padding: 0.85rem 0.65rem; min-width: 0; }
+    .gift-card__title { font-size: clamp(0.95rem, 3.4vw, 1.1rem); min-height: 2.6em; margin-bottom: 0.5rem; }
+    .gift-card__price { font-size: clamp(1.15rem, 4.4vw, 1.45rem); margin-bottom: 0.75rem; }
+    .gift-card__actions { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
+    .gift-card__button { min-height: 48px; padding: 0.65rem 0.4rem; font-size: 0.92rem; touch-action: manipulation; }
+    .pix-modal {
+        width: min(35rem, calc(100% - max(0.5rem, env(safe-area-inset-left)) - max(0.5rem, env(safe-area-inset-right))));
+        max-height: calc(100vh - 1rem);
+        max-height: calc(100dvh - max(0.5rem, env(safe-area-inset-top)) - max(0.5rem, env(safe-area-inset-bottom)));
+        margin: auto auto max(0.5rem, env(safe-area-inset-bottom));
+    }
+    .pix-modal__panel {
+        max-height: calc(100vh - 1rem);
+        max-height: calc(100dvh - max(0.5rem, env(safe-area-inset-top)) - max(0.5rem, env(safe-area-inset-bottom)));
+        padding: 0.9rem;
+        padding-bottom: max(1rem, env(safe-area-inset-bottom));
+    }
+    .pix-modal__header > div { min-width: 0; }
+    .pix-modal__details { grid-template-columns: minmax(0, 1fr); gap: 0.2rem; }
+    .pix-modal__details dd { text-align: left; margin-bottom: 0.45rem; }
+    .pix-modal__qr-frame { width: min(100%, 15.5rem); }
+    .pix-modal__code-section { grid-template-columns: minmax(0, 1fr); }
+    .pix-modal__code { min-width: 0; font-size: 16px; }
+    .site-footer { margin-top: 2rem; padding: 2rem var(--page-gutter) max(2rem, env(safe-area-inset-bottom)); }
+}
+@media (max-width: 390px) {
+    .gift-grid { grid-template-columns: minmax(0, 1fr); }
+    .gift-card__body { padding: 1rem; }
+    .gift-card__title { min-height: auto; font-size: 1.1rem; }
+    .gift-card__media { aspect-ratio: 16 / 10; }
+    .gift-card__actions { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 760px) and (max-height: 480px) and (orientation: landscape) {
+    .wedding-intro .hero { padding-block: 1rem 2.5rem; }
+    .wedding-intro .couple-photo { width: min(calc(100% - 2rem), 70vh, 24rem); margin-top: -1.25rem; }
+    .pix-modal__qr-frame { width: min(100%, 12rem); }
+}
+@media (hover: none), (pointer: coarse) {
+    /* Evita sumir com botoes enquanto o visitante rola rapidamente. */
+    html.page-reveal-ready .gift-grid__item .gift-card__title,
+    html.page-reveal-ready .gift-grid__item .gift-card__price,
+    html.page-reveal-ready .gift-grid__item .gift-card__button {
+        opacity: 1;
+        clip-path: none;
+        translate: none;
+        transition-delay: 0ms;
+    }
 }
