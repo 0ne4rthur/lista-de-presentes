@@ -179,7 +179,7 @@
             position: absolute;
             inset: 0;
             background: url("../../images/moldura-floral.webp") center / contain no-repeat;
-            mix-blend-mode: multiply;
+            filter: url("#floral-remove-white");
             pointer-events: none;
         }
 
