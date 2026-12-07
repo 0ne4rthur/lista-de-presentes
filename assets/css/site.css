@@ -154,21 +154,33 @@
         .couple-photo {
             position: relative;
             z-index: 1;
-            width: min(calc(100% - var(--page-gutter) - var(--page-gutter)), 56.25rem);
+            width: min(calc(100% - var(--page-gutter) - var(--page-gutter)), 38rem);
             margin: clamp(-3.5rem, -5vw, -2rem) auto 0;
-            aspect-ratio: 4 / 2.67;
+            aspect-ratio: 1;
+            isolation: isolate;
             overflow: hidden;
-            border-radius: clamp(1rem, 2vw, 1.5rem);
-            box-shadow: 0 0.625rem 1.875rem rgb(0 0 0 / 15%);
         }
 
         .couple-photo img {
             display: block;
-            width: 100%;
-            height: 100%;
+            position: absolute;
+            left: 16.5%;
+            top: 15%;
+            width: 67%;
+            height: 69%;
+            border-radius: 50%;
             object-fit: cover;
-            object-position: center top;
-            transform-origin: center top;
+            object-position: center 42%;
+            transform-origin: center;
+        }
+
+        .couple-photo::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: url("../../images/moldura-floral.webp") center / contain no-repeat;
+            mix-blend-mode: multiply;
+            pointer-events: none;
         }
 
         .container {
@@ -1418,8 +1430,8 @@ html.modal-open {
 
     .couple-photo:hover img {
         transform: none;
-        box-shadow: 0 1.1rem 2.8rem rgb(0 0 0 / 19%);
-        filter: saturate(1.035);
+        box-shadow: none;
+        filter: none;
     }
 
     .pix-modal__close:hover {
