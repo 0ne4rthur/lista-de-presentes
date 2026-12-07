@@ -178,8 +178,7 @@
             content: "";
             position: absolute;
             inset: 0;
-            background: url("../../images/moldura-floral.webp") center / contain no-repeat;
-            filter: url("#floral-remove-white");
+            background: url("../../images/moldura-floral-transparente.svg") center / contain no-repeat;
             pointer-events: none;
         }
 
