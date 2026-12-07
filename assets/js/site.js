@@ -721,3 +721,24 @@ const PIX_CONFIG = Object.freeze({
     document.addEventListener("pointerup", () => release(true), { passive: true });
     document.addEventListener("pointercancel", () => release(false), { passive: true });
 })();
+
+/* Revela a historia apenas depois de rolar e entrar na area visivel. */
+(() => {
+    const card = document.querySelector(".story-card");
+    if (!card || !("IntersectionObserver" in window)) return;
+    let intersecting = false;
+    const reveal = () => {
+        if (intersecting && window.scrollY > 8) {
+            card.classList.add("is-visible");
+            observer.disconnect();
+            window.removeEventListener("scroll", reveal);
+        }
+    };
+    const observer = new IntersectionObserver(entries => {
+        intersecting = entries[0].isIntersecting;
+        reveal();
+    }, { threshold: 0.05 });
+    document.documentElement.classList.add("story-reveal-ready");
+    observer.observe(card);
+    window.addEventListener("scroll", reveal, { passive: true });
+})();

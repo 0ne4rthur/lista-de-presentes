@@ -178,7 +178,7 @@
             content: "";
             position: absolute;
             inset: 0;
-            background: url("../../images/moldura-floral-transparente.svg") center / contain no-repeat;
+            background: url("../../images/moldura-floral-colorida.svg") center / contain no-repeat;
             pointer-events: none;
         }
 
@@ -1788,4 +1788,26 @@ main.container,
     font-size: 0.96rem;
     font-weight: 500;
     line-height: 1.65;
+}
+
+/* A abertura ocupa pelo menos uma tela; a historia fica abaixo da dobra. */
+.wedding-intro {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    padding-bottom: clamp(1rem, 3vw, 2rem);
+}
+.wedding-intro .hero { flex: 0 0 auto; }
+.wedding-intro .couple-photo {
+    flex: 0 0 auto;
+    width: min(calc(100% - var(--page-gutter) - var(--page-gutter)), 38rem, max(16rem, calc(100svh - 13rem)));
+}
+.story-card { gap: 1.2rem; }
+.story-card__verse cite { font-style: normal; font-weight: 650; white-space: nowrap; }
+html.story-reveal-ready .story-card:not(.is-visible) { opacity: 0; transform: translateY(20px); }
+html.story-reveal-ready .story-card { transition: opacity 750ms ease, transform 750ms ease; }
+@media (prefers-reduced-motion: reduce) {
+    html.story-reveal-ready .story-card:not(.is-visible) { transform: none; }
+    html.story-reveal-ready .story-card { transition: none; }
 }
